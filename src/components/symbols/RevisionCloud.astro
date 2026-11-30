@@ -1,0 +1,18 @@
+---
+/** Scalloped revision cloud that fits any content: scallops are tiled gradients along each edge. */
+interface Props { as?: string; class?: string }
+const { as: Tag = 'div', class: cls } = Astro.props;
+---
+<Tag class:list={['cloud', cls]}><slot /></Tag>
+<style>
+  .cloud { position: relative; padding: 18px 22px; }
+  .cloud::before {
+    --r: 8px; --c: var(--redline);
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 100%, transparent calc(var(--r) - 1.5px), var(--c) calc(var(--r) - 1.5px) var(--r), transparent var(--r)) top / calc(var(--r) * 2) var(--r) repeat-x,
+      radial-gradient(circle at 50% 0, transparent calc(var(--r) - 1.5px), var(--c) calc(var(--r) - 1.5px) var(--r), transparent var(--r)) bottom / calc(var(--r) * 2) var(--r) repeat-x,
+      radial-gradient(circle at 100% 50%, transparent calc(var(--r) - 1.5px), var(--c) calc(var(--r) - 1.5px) var(--r), transparent var(--r)) left / var(--r) calc(var(--r) * 2) repeat-y,
+      radial-gradient(circle at 0 50%, transparent calc(var(--r) - 1.5px), var(--c) calc(var(--r) - 1.5px) var(--r), transparent var(--r)) right / var(--r) calc(var(--r) * 2) repeat-y;
+  }
+</style>

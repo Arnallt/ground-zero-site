@@ -1,0 +1,120 @@
+---
+import { getCollection } from 'astro:content';
+const eps = (await getCollection('episodes')).filter((e) => e.data.type === 'main');
+const goto = Object.fromEntries(eps.map((e) => [e.data.number, `/episodes/${e.id}/`]));
+---
+<gz-command data-goto={JSON.stringify(goto)}>
+  <dialog class="cmd" aria-label="Command search">
+    <label class="line"><span class="note prompt">Command:</span>
+      <input type="text" class="note" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="gz-cmd-list" aria-label="Search or type a command" />
+    </label>
+    <div class="msg note muted" aria-live="polite"></div>
+    <div id="gz-cmd-list" class="list" role="listbox" aria-label="Results"></div>
+  </dialog>
+</gz-command>
+
+<script>
+  const COMMANDS: [string, string][] = [
+    ['LAYER EVIDENCE', 'Show results on every episode'], ['LAYER ADVICE', 'Hide results, advice only'],
+    ['GOTO 03', 'Jump to episode 03'], ['RFI', 'Submit a request for information'], ['INDEX', 'Cover sheet'],
+    ['REVISIONS', 'Revision schedule'], ['SEASON', 'Season 01'], ['LISTEN', 'Listen and watch'], ['HELP', 'List commands'],
+  ];
+  const ROUTES: Record<string, string> = { RFI: '/rfi/', INDEX: '/', REVISIONS: '/revisions/', SEASON: '/season/01/', LISTEN: '/listen/' };
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+  class GzCommand extends HTMLElement {
+    dlg!: HTMLDialogElement; input!: HTMLInputElement; list!: HTMLElement; msg!: HTMLElement;
+    pf: any; timer = 0; seq = 0; sel = -1;
+    connectedCallback() {
+      this.dlg = this.querySelector('dialog')!; this.input = this.querySelector('input')!;
+      this.list = this.querySelector('.list')!; this.msg = this.querySelector('.msg')!;
+      document.addEventListener('click', (e) => { if ((e.target as Element).closest?.('[data-command-open]')) this.open(); });
+      document.addEventListener('keydown', (e) => {
+        const t = e.target as HTMLElement;
+        const typing = t.matches?.('input, textarea, select, [contenteditable]');
+        if ((e.key === '/' && !typing && !e.ctrlKey && !e.metaKey) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); this.open(); }
+      });
+      this.dlg.addEventListener('click', (e) => { if (e.target === this.dlg) this.dlg.close(); });
+      this.input.addEventListener('input', () => { clearTimeout(this.timer); this.timer = window.setTimeout(() => this.run(), 120); });
+      this.input.addEventListener('keydown', (e) => this.key(e));
+      this.list.addEventListener('click', (e) => {
+        const r = (e.target as HTMLElement).closest<HTMLElement>('[data-cmd]');
+        if (r) { this.input.value = r.dataset.cmd!; this.exec(r.dataset.cmd!); }
+      });
+    }
+    open() { if (!this.dlg.open) this.dlg.showModal(); this.input.value = ''; this.run(); this.input.focus(); }
+    opts() { return [...this.list.querySelectorAll<HTMLElement>('[role=option]')]; }
+    pick(i: number) {
+      const o = this.opts(); if (!o.length) return;
+      this.sel = (i + o.length) % o.length;
+      o.forEach((el, j) => { el.setAttribute('aria-selected', String(j === this.sel)); if (j === this.sel) el.scrollIntoView({ block: 'nearest' }); });
+      this.input.setAttribute('aria-activedescendant', o[this.sel].id);
+    }
+    key(e: KeyboardEvent) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); this.pick(this.sel + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); this.pick(this.sel - 1); }
+      else if (e.key === 'Enter') {
+        e.preventDefault();
+        const o = this.opts()[this.sel];
+        if (o) { const h = o.dataset.href, c = o.dataset.cmd; if (h) location.href = h; else if (c) { this.input.value = c; this.exec(c); } return; }
+        this.exec(this.input.value);
+      }
+    }
+    exec(raw: string) {
+      const c = raw.trim().toUpperCase().replace(/\s+/g, ' ');
+      const g = c.match(/^GOTO 0*(\d+)$/);
+      if (g) { const h = JSON.parse(this.dataset.goto || '{}')[+g[1]]; if (h) location.href = h; else this.say(`No sheet ${g[1].padStart(2, '0')}.`); return; }
+      if (ROUTES[c]) { location.href = ROUTES[c]; return; }
+      if (c === 'LAYER EVIDENCE' || c === 'LAYER ADVICE') {
+        const on = c.endsWith('EVIDENCE');
+        if (on) document.documentElement.setAttribute('data-layer-evidence', ''); else document.documentElement.removeAttribute('data-layer-evidence');
+        try { localStorage.setItem('gz-layer-evidence', on ? '1' : '0'); } catch {}
+        this.say(`Layer A-EVIDENCE ${on ? 'ON' : 'OFF'}.`); return;
+      }
+      if (c === 'HELP') { this.hints(); return; }
+      this.say(`Unknown command: "${raw.trim()}". Type HELP.`);
+    }
+    say(t: string) { this.list.innerHTML = ''; this.msg.textContent = t; }
+    hints() {
+      this.msg.textContent = 'Commands';
+      this.list.innerHTML = COMMANDS.map(([c, d], i) => `<div class="row" role="option" id="gz-o${i}" data-cmd="${c}" aria-selected="false"><span class="note">CMD</span><span class="note">${c}</span><span class="muted">${d}</span></div>`).join('');
+      this.sel = -1;
+    }
+    async run() {
+      const q = this.input.value.trim(), n = ++this.seq; this.sel = -1;
+      if (!q) return this.hints();
+      const up = q.toUpperCase();
+      const cmdHits = COMMANDS.filter(([c]) => c.startsWith(up) && up.length > 1 || c === up);
+      // @ts-ignore pagefind exists only after build
+      if (!this.pf) { try { this.pf = await import(/* @vite-ignore */ '/pagefind/pagefind.js'); } catch { this.pf = false; } }
+      let rows = '';
+      if (this.pf) {
+        const res = (await this.pf.search(q)).results.slice(0, 8);
+        const data = await Promise.all(res.map((r: any) => r.data()));
+        if (n !== this.seq) return;
+        rows = data.map((d: any, i: number) => `<a class="row" role="option" id="gz-r${i}" href="${esc(d.url)}" data-href="${esc(d.url)}" aria-selected="false"><span class="note">${String(i + 1).padStart(2, '0')}</span><span class="note">${esc(d.meta?.title ?? d.url)}</span><span class="ex">${d.excerpt}</span></a>`).join('');
+      }
+      const cmds = cmdHits.map(([c, d], i) => `<div class="row" role="option" id="gz-c${i}" data-cmd="${c}" aria-selected="false"><span class="note">CMD</span><span class="note">${c}</span><span class="muted">${d}</span></div>`).join('');
+      this.list.innerHTML = cmds + rows;
+      this.msg.textContent = !this.pf ? 'INDEX BUILDS WITH THE SITE' : '';
+      if (!cmds && !rows) this.msg.textContent = /^[A-Z]+( \d+)?$/.test(up) || !this.pf ? `Unknown command: "${q}". Type HELP.` : 'No sheets match.';
+      this.pick(0);
+      this.input.setAttribute('aria-expanded', String(!!this.list.children.length));
+    }
+  }
+  customElements.define('gz-command', GzCommand);
+</script>
+
+<style is:global>
+  gz-command dialog.cmd { position: fixed; top: 12vh; margin: 0 auto; width: min(720px, 100vw - 32px); max-height: 75vh; padding: 0; background: var(--vellum); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 0; overflow: auto; }
+  gz-command dialog.cmd::backdrop { background: color-mix(in srgb, var(--night) 60%, transparent); }
+  gz-command .line { display: flex; align-items: center; gap: 10px; padding: 0 16px; min-height: 56px; border-bottom: var(--pen-025) solid var(--ink); }
+  gz-command input { flex: 1; min-width: 0; min-height: 44px; background: none; border: 0; outline: 0; color: var(--ink); caret-color: var(--ink); caret-shape: block; }
+  gz-command .msg { padding: 8px 16px; }
+  gz-command .msg:empty { display: none; }
+  gz-command .row { display: grid; grid-template-columns: 40px minmax(90px, 1fr) 2fr; gap: 12px; align-items: baseline; padding: 10px 16px; min-height: 44px; border-bottom: var(--pen-025) solid var(--ink-15); }
+  gz-command .row[aria-selected='true'], gz-command .row:hover { background: var(--vellum-2); }
+  gz-command .ex { font-size: var(--fs-14); }
+  gz-command mark { background: none; color: var(--teal-text); }
+  @media (max-width: 600px) { gz-command .row { grid-template-columns: 32px 1fr; } gz-command .row > :nth-child(3) { grid-column: 2; } }
+</style>

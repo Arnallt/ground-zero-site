@@ -1,0 +1,50 @@
+---
+import '../styles/tokens.css';
+import '../styles/base.css';
+import SheetFrame from '../components/sheet/SheetFrame.astro';
+import TitleBlock from '../components/sheet/TitleBlock.astro';
+import GzCommand from '../components/islands/GzCommand.astro';
+
+interface Props { title: string; sheet: string; description?: string; rev?: string; status?: string }
+const { title, sheet, description = 'Ground Zero is a business show following the real-time build of RITON. Experts are invited to work, not just talk.', rev, status } = Astro.props;
+const fullTitle = sheet === 'G-001' ? 'Ground Zero — Business Under Construction' : `${title} — Ground Zero`;
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#F3F0E8" />
+    <script is:inline>try{var p=localStorage.getItem('gz-print');if(p)document.documentElement.dataset.print=p;if(localStorage.getItem('gz-layer-evidence')==='1')document.documentElement.dataset.layerEvidence='';}catch(e){}</script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <SheetFrame />
+    <TitleBlock sheet={sheet} rev={rev} status={status} />
+    <GzCommand />
+    <main id="main" data-pagefind-body>
+      <slot />
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <p class="display foot-mark">Business under construction.</p>
+        <p class="note">Ground Zero · Following the real-time build of RITON · Drawing set {sheet}</p>
+      </div>
+    </footer>
+  </body>
+</html>
+<style>
+  main { position: relative; z-index: 1; overflow-x: clip; padding-inline: calc(var(--gutter) + 16px); }
+  .foot { position: relative; z-index: 41; background: var(--night); color: #E8E4D8; padding: var(--s-12) calc(var(--gutter) + 16px) 180px; margin-top: var(--s-12); }
+  .foot-mark { font-size: var(--fs-64); margin-bottom: var(--s-3); }
+  .foot .note { color: color-mix(in srgb, #E8E4D8 64%, var(--night)); }
+  @media (max-width: 767px) { main { padding-inline: 16px; } .foot { padding: var(--s-8) 16px var(--s-8); } }
+</style>

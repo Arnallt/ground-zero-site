@@ -1,0 +1,115 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Sheet from '../../layouts/Sheet.astro';
+import Level from '../../components/symbols/Level.astro';
+import EpisodeRow from '../../components/episode/EpisodeRow.astro';
+import { floors, pad } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const seasons = await getCollection('seasons');
+  return seasons.map((season) => ({ params: { n: pad(season.data.number) }, props: { season } }));
+}
+
+interface Props { season: CollectionEntry<'seasons'> }
+const { season } = Astro.props;
+const { objective, startingPoint, constraints, roadmap, successMeasures, progress, title } = season.data;
+const eps = await floors(season.id);
+const pct = Math.round(progress * 100);
+---
+<Sheet title="Season 01 · 0 → 1" sheet="S01-000" description={objective}>
+  <header class="head">
+    <h1 class="display big">{title}</h1>
+    <p class="lede">From building something to building a business.</p>
+  </header>
+
+  <section class="section" aria-labelledby="obj-h">
+    <h2 id="obj-h" class="sr-only">Objective</h2>
+    <p class="note">+1.00 OBJECTIVE</p>
+    <svg class="centre" width="100%" height="8" role="img" aria-label="Season objective centre line, +1.00">
+      <line x1="0" x2="100%" y1="4" y2="4" stroke="currentColor" stroke-width="1.5" stroke-dasharray="14 4 2 4" />
+    </svg>
+    <p class="objective">{objective}</p>
+  </section>
+
+  <section class="section" aria-label="Season brief">
+    <div class="grid">
+      <div class="cell">
+        <p class="note">Starting point</p>
+        <p>{startingPoint}</p>
+      </div>
+      <div class="cell">
+        <p class="note">Constraints</p>
+        <ul class="list">
+          {constraints.map((c) => <li>{c}</li>)}
+        </ul>
+      </div>
+      <div class="cell">
+        <p class="note">Roadmap</p>
+        <ol class="list">
+          {roadmap.map((r, i) => <li><span class="note muted">{pad(i + 1)}</span> {r}</li>)}
+        </ol>
+      </div>
+      <div class="cell">
+        <p class="note">Success measures</p>
+        <ul class="list">
+          {successMeasures.map((m) => <li>{m}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Progress">
+    <Level value={"+" + progress.toFixed(2)} label="NOW" />
+    <svg class="bar" width="100%" height="12" role="img" aria-label={`Progress ${pct} per cent: solid to date, dashed remaining`}>
+      <line x1="0" x2={`${pct}%`} y1="6" y2="6" stroke="currentColor" stroke-width="2" />
+      <line x1={`${pct}%`} x2="100%" y1="6" y2="6" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4" />
+    </svg>
+    <p class="note muted">{pct}% done · {100 - pct}% remaining</p>
+  </section>
+
+  <section class="section" aria-labelledby="reg-h">
+    <h2 id="reg-h" class="h2">Episode register</h2>
+    <p class="note muted">Solid = released · dashed = upcoming · Δ = revised by evidence</p>
+    <div class="reg-wrap">
+      <table class="register">
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Floor</span></th>
+            <th scope="col">Question</th>
+            <th scope="col">Guest</th>
+            <th scope="col">Duration</th>
+            <th scope="col">Status</th>
+            <th scope="col">Revisions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {eps.map((ep) => <EpisodeRow ep={ep} />)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</Sheet>
+
+<style>
+  .head { padding-top: var(--s-8); }
+  .big { font-size: var(--fs-176); }
+  .lede { font-size: var(--fs-28); margin-top: var(--s-3); max-width: 28ch; line-height: 1.25; }
+  .section { padding-block: var(--s-8); }
+  .h2 { font-size: var(--fs-40); margin-bottom: var(--s-2); }
+  .centre { display: block; color: var(--ink); margin: var(--s-2) 0; overflow: visible; }
+  .objective { font-size: var(--fs-28); line-height: 1.35; max-width: 40ch; margin-top: var(--s-2); }
+  .grid { display: grid; grid-template-columns: 1fr; }
+  .cell { border-top: var(--pen-025) solid var(--ink); padding: var(--s-3) 0 var(--s-4); }
+  .cell p { margin-top: var(--s-1); }
+  .list { display: grid; gap: var(--s-1); margin-top: var(--s-1); }
+  .list li { max-width: var(--measure); }
+  .bar { display: block; color: var(--ink); margin: var(--s-2) 0; overflow: visible; }
+  .reg-wrap { container-type: inline-size; width: 100%; }
+  @container (max-width: 720px) { th:nth-child(3), th:nth-child(4), th:nth-child(6) { display: none; } }
+  @media (min-width: 768px) {
+    .grid { grid-template-columns: 1fr 1fr; column-gap: 0; }
+    .cell:nth-child(odd) { padding-right: var(--s-3); }
+    .cell:nth-child(even) { padding-left: var(--s-3); border-left: var(--pen-025) solid var(--ink); }
+  }
+</style>

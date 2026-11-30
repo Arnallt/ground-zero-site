@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ground Zero · Business Under Construction</title>
+<meta name="description" content="Experts help build a real company, RITON, on camera. Weeks later we check whether their advice worked.">
+<meta name="theme-color" content="#FF5A1F">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23FF5A1F'/><rect x='6' y='12' width='20' height='12' fill='%231A0F0A'/><rect x='9' y='8' width='5' height='4' fill='%231A0F0A'/><rect x='18' y='8' width='5' height='4' fill='%231A0F0A'/></svg>">
+<link rel="preload" href="fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/" } }</script>
+<style>
+@font-face { font-family: "Mona"; src: url(fonts/mona.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: block; }
+/* Colours come from the material: fluorescent orange Perspex, black studio, frosted acrylic. */
+:root {
+  --orange: #FF5A1F; --black: #120F0D; --frost: #DCE2DF; --tar: #1A0F0A; --bone: #F2EDE6;
+  --gut: clamp(20px, 4.5vw, 72px);
+  --sc-canvas: var(--orange); --sc-ink: var(--tar); --sc-ink-soft: var(--tar);
+  --sc-accent: var(--tar); --sc-accent-ink: var(--orange);
+  --sc-font-display: "Mona", system-ui, sans-serif; --sc-font-text: "Mona", system-ui, sans-serif;
+}
+body { background: var(--orange); color: var(--tar); font-family: "Mona", system-ui, sans-serif; font-stretch: 100%; }
+h1, h2, p, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#scene { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; display: block; }
+main { position: relative; z-index: 1; }
+.stage { padding: var(--gut); }
+.big { font-weight: 860; font-stretch: 75%; text-transform: uppercase; line-height: .86; letter-spacing: -0.01em; }
+.lead { font-size: clamp(1.15rem, 1rem + .6vw, 1.5rem); line-height: 1.32; max-width: 26ch; font-weight: 520; text-wrap: pretty; }
+.small { font-size: .82rem; line-height: 1.45; font-weight: 500; }
+
+.btn { display: inline-flex; align-items: center; gap: 18px; min-height: 64px; padding: 0 28px; background: var(--tar); color: var(--orange); text-decoration: none;
+  font-weight: 860; font-stretch: 75%; font-size: 1.35rem; text-transform: uppercase; letter-spacing: .01em; transition: transform 260ms cubic-bezier(.22,1,.36,1); }
+.btn i { display: block; width: 26px; height: 3px; background: currentColor; transition: transform 260ms cubic-bezier(.22,1,.36,1); transform-origin: left; }
+.btn:hover { transform: translateY(-3px); }
+.btn:hover i { transform: scaleX(1.5); }
+.btn:active { transform: translateY(1px); }
+:focus-visible { outline: 3px solid var(--tar); outline-offset: 4px; }
+
+/* hero */
+.hero .stage { display: flex; flex-direction: column; justify-content: flex-end; gap: 26px; }
+.hero .lead { max-width: 24ch; }
+/* build */
+.build .stage { color: var(--bone); display: grid; grid-template-rows: auto 1fr auto; }
+.build .top { max-width: 30ch; font-weight: 520; }
+.ep { display: grid; gap: 10px; max-width: 600px; }
+.ep-no { font-weight: 860; font-stretch: 75%; font-size: 1.1rem; letter-spacing: .04em; display: flex; gap: 14px; align-items: center; }
+.ep-no b { font-weight: 860; color: var(--orange); }
+.ep-st { padding: 3px 8px; border: 2px solid currentColor; font-size: .8rem; }
+.ep-st.out { background: var(--orange); border-color: var(--orange); color: var(--black); }
+.ep-q { font-size: clamp(1.8rem, 1rem + 2.6vw, 3.1rem); font-weight: 700; font-stretch: 85%; line-height: 1.02; letter-spacing: -0.015em; text-wrap: balance; min-height: 2.04em; }
+/* test */
+.test .stage { display: flex; flex-direction: column; justify-content: center; gap: clamp(18px, 3vh, 34px); }
+.test h2 { font-size: clamp(1.15rem, 1rem + .6vw, 1.5rem); font-weight: 520; max-width: 30ch; line-height: 1.32; }
+.adv { display: grid; gap: clamp(14px, 2.4vh, 26px); max-width: min(760px, 60vw); }
+.adv li { display: grid; gap: 6px; }
+.adv .t { font-size: clamp(1.3rem, .9rem + 1.6vw, 2.3rem); font-weight: 650; font-stretch: 88%; line-height: 1.08; letter-spacing: -0.01em; position: relative; width: fit-content; }
+.adv .v { font-weight: 860; font-stretch: 75%; text-transform: uppercase; font-size: 1.05rem; letter-spacing: .04em; display: flex; gap: 10px; align-items: baseline; }
+.adv .v span { font-weight: 520; font-stretch: 100%; text-transform: none; letter-spacing: 0; }
+.adv .off .t { opacity: .45; }
+.strike { position: absolute; left: -4px; right: -4px; top: 52%; height: .16em; background: var(--orange); transform-origin: left; transform: scaleX(0); }
+.v.rev { color: #C93A0B; }
+.test .small { opacity: .7; }
+/* close */
+.close .stage { display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; }
+.close h2 { font-size: clamp(3rem, 1rem + 7vw, 7.5rem); }
+.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--tar); }
+
+@media (max-width: 860px) {
+  .hero .stage { gap: 18px; padding-bottom: 28px; }
+  .build .stage { padding-bottom: 28px; }
+  .ep-q { font-size: 1.6rem; }
+  .test .stage { justify-content: flex-start; padding-top: 72px; }
+  .adv { max-width: none; }
+  .adv .t { font-size: 1.2rem; }
+  .btn { min-height: 56px; font-size: 1.15rem; }
+  .close .stage { padding-bottom: 24px; }
+}
+
+/* No WebGL: the page still reads, with flat grounds and the wordmark in the DOM. */
+.gl-fallback { display: none; }
+.no-gl .gl-fallback { display: block; font-size: 24vw; margin-bottom: auto; }
+.no-gl .hero { background: var(--orange); } .no-gl .build { background: var(--black); }
+.no-gl .test { background: var(--frost); } .no-gl .close { background: var(--orange); }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<main>
+  <section class="hero" data-sc-act="pin" data-sc-span="1.3" aria-labelledby="h1">
+    <div data-sc-stage class="stage">
+      <h1 id="h1" class="sr-only">Ground Zero</h1>
+      <p class="big gl-fallback" aria-hidden="true">Ground Zero</p>
+      <p class="lead" data-sc-cue="0 0.75 0">Experts help build a real company on camera. Weeks later, we check if they were right.</p>
+      <p data-sc-cue="0 0.75 0"><a class="btn" href="#watch">Watch Episode 01 <i></i></a></p>
+    </div>
+  </section>
+
+  <section class="build" data-sc-act="pin" data-sc-span="3.2" aria-labelledby="h-build">
+    <div data-sc-stage class="stage">
+      <h2 id="h-build" class="top lead" data-sc-cue="0.02 1 0.1 0.02">Season 01. One company, eleven episodes, one goal: its first paying customer.</h2>
+      <div></div>
+      <div class="ep" aria-hidden="true" data-sc-cue="0.02 1 0.1 0.02">
+        <p class="ep-no"><b>EP01</b><span class="ep-st out">Out now</span></p>
+        <p class="ep-q">Who would actually pay for this?</p>
+      </div>
+      <ol class="sr-only">
+        <li>Episode 1, out now: Who would actually pay for this?</li><li>Episode 2: How do you make people care about what you’re building?</li>
+        <li>Episode 3: Can posting on LinkedIn actually build a business?</li><li>Episode 4: How do you get people talking about your business?</li>
+        <li>Episode 5: How do you get into rooms you’re not invited to?</li><li>Episode 6: Can you get customers by messaging strangers?</li>
+        <li>Episode 7: What makes someone say yes?</li><li>Episode 8: How much should you charge?</li>
+        <li>Episode 9: What should a founder actually spend their time on?</li><li>Episode 10: Can we get someone to pay for this?</li>
+        <li>Finale: Did we make it?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="test" data-sc-act="pin" data-sc-span="2.4" aria-labelledby="h-test">
+    <div data-sc-stage class="stage">
+      <h2 id="h-test" data-sc-cue="0 1 0.1 0.02">The follow-up. Episode 01’s advice, after we actually used it.</h2>
+      <ol class="adv">
+        <li data-sc-cue="0.08 1 0.15 0.02"><p class="t">Interview people who already pay to solve the problem.</p><p class="v">Held <span>14 interviews, sharpest objections from existing buyers.</span></p></li>
+        <li class="off" data-sc-cue="0.28 1 0.15 0.02"><p class="t">Ask about the last time it happened, never the future.</p><p class="v">Not tested <span>Next round.</span></p></li>
+        <li data-sc-cue="0.48 1 0.12 0.02"><p class="t">Twenty conversations before writing any copy.<span class="strike" id="strike"></span></p><p class="v rev">Revised <span>Patterns repeated after twelve. We stopped there.</span></p></li>
+      </ol>
+      <p class="small" data-sc-cue="0.48 1 0.12 0.02">Episode 01 results shown are sample content.</p>
+    </div>
+  </section>
+
+  <section class="close" id="watch" data-sc-act="pin" data-sc-span="1.2" aria-labelledby="h-close">
+    <div data-sc-stage class="stage">
+      <h2 id="h-close" class="big" data-sc-cue="0.1">Episode 01<br>is out.</h2>
+      <p class="lead" data-sc-cue="0.15">Follow RITON from zero to its first paying customer.</p>
+      <p data-sc-cue="0.2"><a class="btn" href="#watch">Watch Episode 01 <i></i></a></p>
+      <p class="small" data-sc-cue="0.2">YouTube, Spotify and Apple Podcasts links coming soon.</p>
+      <footer class="foot small" data-sc-cue="0.2"><span>Ground Zero. Business under construction.</span><span>New episode every few weeks.</span></footer>
+    </div>
+  </section>
+</main>
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

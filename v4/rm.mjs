@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core';
+const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+const errs = []; p.on('pageerror', e => errs.push(String(e)));
+await p.goto('http://localhost:4700', { waitUntil: 'networkidle' }); await p.waitForTimeout(800);
+const H = await p.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+await p.evaluate(y => scrollTo(0, y), Math.round(H * 0.84)); await p.waitForTimeout(600);
+await p.screenshot({ path: 'lab/rm.png' });
+console.log('reduced:', errs.join(' ') || 'no errors', await p.evaluate(() => document.documentElement.classList.contains('lenis')));
+await b.close();

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ground Zero · Business Under Construction</title>
+<meta name="description" content="A show where experts help build a real company, RITON, on camera. Weeks later we check whether their advice worked.">
+<meta name="theme-color" content="#DCDEDA">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M0 3 30 0 32 30 2 32z' fill='%23E0462B'/><path d='M8 23h16' stroke='%23131210' stroke-width='4'/></svg>">
+<link rel="preload" href="fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/jerome.webp" imagesrcset="img/jerome-s.webp 950w, img/jerome.webp 1900w" imagesizes="(max-width: 760px) 60vw, 60vw" fetchpriority="high">
+<style>
+@font-face { font-family: "Mona Sans"; src: url(fonts/mona.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+:root {
+  --stone: #DCDEDA; --ochre: #D9A21B; --sky: #A9BFC9; --night: #100F0E; --red: #E0462B; --ink: #131210;
+  --gut: clamp(18px, 2.8vw, 44px); --vh: 1vh;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+}
+@supports (height: 1lvh) { :root { --vh: 1lvh; } }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--night); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: 450 clamp(17px, 1.35vw, 21px)/1.4 "Mona Sans", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, p, ol, ul, li { margin: 0; padding: 0; list-style: none; font-weight: inherit; }
+h1, h2 { text-wrap: balance; }
+img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+::selection { background: var(--ink); color: var(--stone); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+/* ---- bar ---- */
+.bar { position: fixed; z-index: 20; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 72px; padding: 0 var(--gut); pointer-events: none; color: var(--ink); transition: color 200ms ease; }
+.bar.dark { color: var(--stone); }
+.bar > * { pointer-events: auto; }
+.mark { justify-self: start; color: inherit; text-decoration: none; font-weight: 700; letter-spacing: -.02em; padding: 12px 0; }
+.nav { display: flex; gap: 2px; }
+.nav button { appearance: none; border: 0; background: none; color: inherit; font: 500 15px/1 "Mona Sans", Arial, sans-serif; padding: 15px 13px; min-height: 44px; cursor: pointer; opacity: .78; transition: opacity 160ms ease; }
+.nav button[aria-current] { opacity: 1; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+@media (hover: hover) and (pointer: fine) { .nav button:hover { opacity: 1; } }
+.btn { display: inline-flex; align-items: center; gap: .6em; min-height: 44px; padding: 0 18px; background: var(--ink); color: #fff; font: 600 16px/1 "Mona Sans", Arial, sans-serif; letter-spacing: -.01em; text-decoration: none; transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease; -webkit-tap-highlight-color: transparent; }
+.bar .btn { justify-self: end; }
+.bar.dark .btn { background: var(--stone); color: var(--ink); }
+.btn svg { width: 1em; height: 1em; transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .btn:hover svg { transform: translateX(4px); } }
+.btn:active { transform: scale(.97); }
+
+/* ---- sheets: each chapter is pinned, the next one slides over it ---- */
+main { position: relative; }
+.ch { position: relative; height: calc((200 + var(--scrub)) * var(--vh)); }
+.ch + .ch { margin-top: calc(-100 * var(--vh)); }
+.ch:last-child { height: calc((100 + var(--scrub)) * var(--vh)); }
+.stage { position: sticky; top: 0; height: calc(100 * var(--vh)); background: var(--bg); }
+.stage::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 22px; background: var(--bg); clip-path: polygon(0 62%, 23% 18%, 41% 44%, 68% 0, 86% 37%, 100% 8%, 100% 100%, 0 100%); }
+.in { position: absolute; inset: 0; overflow: hidden; }
+.in > * { position: absolute; }
+.cut { will-change: transform; }
+.mega { font-weight: 720; letter-spacing: -.05em; line-height: .8; white-space: nowrap; }
+.lead { font-weight: 560; letter-spacing: -.025em; line-height: 1.08; }
+.plate { left: var(--gut); bottom: max(20px, env(safe-area-inset-bottom)); font-size: 13px; line-height: 1.35; opacity: .72; max-width: 46ch; }
+
+/* 1 title */
+#top { --bg: var(--stone); --scrub: 10; --h: min(calc(73.2 * var(--vh)), 53.2vw); --w: calc(var(--h) * 1.1743); --bleed: 1.5vw; --line: calc(100vw + var(--bleed) - var(--w) * .993 - var(--gut)); }
+#top .mega { left: calc(var(--gut) - .05em); top: calc(88px + 2 * var(--vh)); font-size: min(14.2vw, calc(30 * var(--vh))); }
+#top .tag { left: var(--gut); bottom: calc(var(--h) * .651 + 16px); font-size: min(calc(var(--line) * .068), calc(6 * var(--vh))); white-space: nowrap; }
+#top .rule { left: var(--gut); bottom: calc(var(--h) * .651 - 7px); width: var(--line); height: 14px; color: var(--red); }
+#top .rule path { fill: currentColor; }
+#top .sub { left: var(--gut); top: calc(100 * var(--vh) - var(--h) * .651 + 30px); width: min(29em, 32vw); text-wrap: pretty; }
+#top .cut { width: var(--w); right: calc(var(--bleed) * -1); bottom: 0; }
+
+/* 2 company */
+#company { --bg: var(--ochre); --scrub: 90; --h: min(calc(70 * var(--vh)), 46vw); }
+#company .mega { left: calc(var(--gut) - .06em); top: calc(92px + 5 * var(--vh)); font-size: min(31.4vw, calc(58 * var(--vh))); }
+#company .one { left: var(--gut); top: 84px; font-size: min(2.1vw, 34px); }
+#company .cut { width: calc(var(--h) * 1.287); right: var(--gut); bottom: 0; }
+#company .goal { left: var(--gut); bottom: calc(11 * var(--vh)); width: calc(100vw - var(--gut) * 3.2 - var(--h) * 1.287); font-size: min(2.9vw, calc(5.2 * var(--vh))); }
+.u { position: relative; display: inline-block; white-space: nowrap; }
+.u i { position: absolute; left: 0; right: 0; bottom: -.14em; height: .1em; background: var(--uc, var(--red)); transform-origin: left; }
+#company .u { --uc: var(--ink); }
+
+/* 3 season */
+#season { --bg: var(--sky); --scrub: 200; --h: min(calc(86 * var(--vh)), 50vw); }
+#season .head { left: var(--gut); top: 92px; }
+#season h2 { font-size: min(5.6vw, calc(9 * var(--vh))); line-height: .9; }
+#season .head p { margin-top: .5em; }
+#season ol { left: var(--gut); bottom: calc(8.5 * var(--vh)); width: min(45vw, 720px); font-size: min(1.42vw, calc(2.3 * var(--vh)), 22px); }
+#season li { display: grid; grid-template-columns: 3.4em 1fr auto; gap: .4em; align-items: baseline; line-height: 1.2; padding: calc(.82 * var(--vh)) 0; font-weight: 560; letter-spacing: -.01em; }
+#season li b { font-weight: 450; }
+#season li em { font-style: normal; font-weight: 700; background: var(--red); color: var(--ink); padding: .1em .5em .16em; }
+.tower { right: calc(var(--gut) * .4); bottom: -2.5vh; width: calc(var(--h) * 1.13); aspect-ratio: 1900 / 1681; }
+.tower img { position: absolute; inset: 0; will-change: transform; }
+
+/* 4 follow-up */
+#followup { --bg: var(--night); --scrub: 190; --h: min(calc(84 * var(--vh)), 56vw); --w: calc(var(--h) * 1.0436); color: var(--stone); }
+#followup .head { left: var(--gut); top: 82px; z-index: 2; right: calc(var(--w) * .6); }
+#followup h2 { font-size: min(5.6vw, calc(9 * var(--vh))); line-height: .9; }
+#followup .head p { margin-top: .5em; }
+#followup .cut { width: var(--w); right: -3vw; bottom: 0; }
+/* the finger sits 46.8% up the picture: the first row starts level with it, then the list climbs */
+#followup ul { --step: calc(13.4 * var(--vh)); left: var(--gut); right: calc(var(--w) * .985 - 3vw + 18px); top: calc(100 * var(--vh) - var(--h) * .468 - var(--step) * .4); }
+#followup li { height: var(--step); }
+#followup .adv { font-size: min(1.95vw, calc(3.1 * var(--vh))); letter-spacing: -.02em; line-height: 1.16; font-weight: 500; text-wrap: balance; }
+#followup .ver { margin-top: .35em; font-size: min(1.95vw, calc(3.1 * var(--vh))); letter-spacing: -.02em; line-height: 1.16; font-weight: 700; }
+.ok { color: #8FC27A; } .wait { color: #A9BFC9; } .rev { color: #F07A3C; }
+.strike { position: relative; } .strike i { position: absolute; left: -.06em; right: -.06em; top: .56em; height: .12em; background: #F07A3C; transform-origin: left; }
+#followup .plate { z-index: 2; }
+
+/* 5 watch */
+#watch { --bg: var(--red); --scrub: 20; --h: min(calc(72 * var(--vh)), 50vw); --w: calc(var(--h) * .815); --r: max(7vw, 100px); }
+#watch .mega { left: calc(var(--gut) - .05em); top: calc(88px + 6 * var(--vh)); font-size: min(13vw, calc(25 * var(--vh))); line-height: .86; }
+#watch .cut { width: var(--w); right: var(--r); bottom: 0; }
+#watch .go { right: calc(var(--r) + var(--w) * .146); bottom: calc(var(--h) * .883 + 10px); transform: translateX(50%); }
+#watch .go .btn { min-height: 64px; padding: 0 28px; font-size: 20px; white-space: nowrap; background: var(--stone); color: var(--ink); }
+#watch .end { left: var(--gut); bottom: calc(15 * var(--vh)); width: min(26em, 44vw); font-size: min(2.1vw, 32px); }
+#watch .end small { display: block; margin-top: .9em; font-size: 16px; font-weight: 500; letter-spacing: 0; line-height: 1.4; }
+#watch .plate { max-width: 46vw; opacity: .9; }
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .bar { height: 64px; grid-template-columns: 1fr auto; }
+  .nav { display: none; }
+  .plate { font-size: 12px; max-width: 60vw; }
+  .in > .plate { bottom: max(14px, env(safe-area-inset-bottom)); }
+  #top { --h: min(91vw, calc(48 * var(--vh))); --bleed: 24vw; }
+  #top .mega { font-size: 24.5vw; top: 88px; white-space: normal; line-height: .84; }
+  #top .sub { top: calc(122px + 50vw); width: auto; font-size: max(17px, 2.8vw); right: var(--gut); }
+  #top .tag { font-size: 6.2vw; bottom: auto; top: calc(104px + 41vw); }
+  #top .plate, #company .plate { display: none; }
+  #company { --h: 66vw; }
+  #company .one { font-size: 22px; top: 80px; }
+  #company .mega { font-size: 31.4vw; top: 122px; }
+  #company .cut { right: -2vw; width: min(104vw, calc(64 * var(--vh))); }
+  #company .goal { width: auto; right: var(--gut); bottom: auto; top: calc(142px + 29vw); font-size: min(7.4vw, 50px); }
+  #season { --h: 72vw; }
+  #season .head { top: 80px; }
+  #season h2, #followup h2 { font-size: 13vw; }
+  #season ol { width: auto; right: var(--gut); top: calc(112px + 24vw); bottom: auto; font-size: min(max(15px, 2.4vw), calc(1.75 * var(--vh))); }
+  #season li { padding: calc(.5 * var(--vh)) 0; grid-template-columns: 2.9em 1fr auto; }
+  #season .tower { right: 9vw; width: min(82vw, calc(44 * var(--vh))); }
+  #season .plate, #followup .plate span { display: none; }
+  #followup { --h: min(92vw, calc(48 * var(--vh))); }
+  #followup .head { top: 80px; right: var(--gut); }
+  #followup .cut { right: -14vw; }
+  #followup ul { right: var(--gut); top: calc(110px + 24vw); --step: auto; display: grid; gap: calc(2.2 * var(--vh)); }
+  #followup .adv, #followup .ver { font-size: min(max(19px, 3.4vw), calc(2.4 * var(--vh))); }
+  #followup .ver { margin-top: .15em; }
+  #watch { --h: min(92vw, calc(42 * var(--vh))); --r: 2vw; }
+  #watch .mega { font-size: 19.5vw; top: 88px; }
+  #watch .end { width: auto; right: var(--gut); bottom: auto; top: calc(96px + 36vw); font-size: max(19px, 3.6vw); }
+  #watch .go { right: auto; left: var(--gut); transform: none; bottom: calc(var(--h) * .883 + 14px); right: var(--gut); text-align: right; }
+  #watch .go .btn { min-height: 58px; }
+  #watch .plate { display: none; }
+}
+
+/* short phones: smaller pictures, so no copy sits on them */
+@media (max-width: 760px) and (max-height: 720px) {
+  #top { --h: calc(39 * var(--vh)); } #top .sub { top: calc(112px + 48vw); font-size: 16px; }
+  #company .cut { width: min(104vw, calc(62 * var(--vh))); } #company .goal { font-size: 6.6vw; top: calc(132px + 26vw); }
+  #season ol { top: calc(100px + 18vw); } #season .tower { width: calc(36 * var(--vh)); right: calc(50vw - 18 * var(--vh)); }
+  #followup { --h: calc(37 * var(--vh)); } #followup ul { top: calc(104px + 24vw); gap: calc(1.2 * var(--vh)); } #followup .head p { font-size: 15px; margin-top: .3em; }
+  #followup .plate { max-width: 30vw; }
+  #watch { --h: calc(35 * var(--vh)); } #watch .end { font-size: 17px; } #watch .end small { margin-top: .4em; font-size: 14px; }
+}
+
+/* Reduced motion: plain stacked pages in their finished state. */
+@media (prefers-reduced-motion: reduce) {
+  .ch, .ch:last-child { height: calc(100 * var(--vh)); } .ch + .ch { margin-top: 0; } .stage { position: relative; }
+  .btn, .btn svg, .bar, .nav button { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 761px) and (min-aspect-ratio: 1001/1000) { #followup ul { transform: translateY(calc(var(--step) * -2)); } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="#top">Ground Zero</a>
+  <nav class="nav" aria-label="Chapters">
+    <button data-go="top">Title</button><button data-go="company">The company</button><button data-go="season">Season 01</button><button data-go="followup">Follow-up</button><button data-go="watch">Watch</button>
+  </nav>
+  <a class="btn" href="#watch">Watch EP01 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
+</header>
+
+<main>
+  <section class="ch" id="top"><div class="stage"><div class="in">
+    <h1 class="mega">Ground Zero</h1>
+    <p class="tag lead">Business under construction.</p>
+    <svg class="rule" viewBox="0 0 600 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8.6C70 5.2 150 7.4 240 5.6 340 3.9 470 7 600 4.8V8C480 10.4 350 7.6 246 9.4 150 11 70 9.2 1 12Z"/></svg>
+    <p class="sub">A show. Experts help build a real company on camera. Weeks later, we check whether they were right.</p>
+    <p class="plate">Caravaggio, Saint Jerome Writing, c.&nbsp;1605</p>
+    <div class="cut"><img src="img/jerome.webp" srcset="img/jerome-s.webp 950w, img/jerome.webp 1900w" sizes="(max-width: 760px) 60vw, 60vw" width="1900" height="1618" alt="" fetchpriority="high"></div>
+  </div></div></section>
+
+  <section class="ch" id="company"><div class="stage"><div class="in">
+    <h2><span class="one lead" style="position:absolute;white-space:nowrap">One real company:</span><span class="mega" style="position:absolute">RITON</span></h2>
+    <div class="cut"><img src="img/massys2.webp" srcset="img/massys2-s.webp 1000w, img/massys2.webp 2000w" sizes="(max-width: 760px) 60vw, 60vw" width="2000" height="1554" alt="" fetchpriority="low"></div>
+    <p class="goal lead">Zero customers, so far. Eleven episodes, one goal: its <span class="u">first paying<i></i></span> <span class="u">customer.<i></i></span></p>
+    <p class="plate">Quentin Massys, The Moneylender and his Wife, 1514</p>
+  </div></div></section>
+
+  <section class="ch" id="season"><div class="stage"><div class="in">
+    <div class="head"><h2 class="lead">Season 01</h2><p>Every episode adds a floor.</p></div>
+    <div class="tower cut" aria-hidden="true"><img src="img/babel.webp" srcset="img/babel-s.webp 950w, img/babel.webp 1900w" sizes="(max-width: 760px) 45vw, 55vw" width="1900" height="1681" alt="" fetchpriority="low"></div>
+    <ol>
+      <li><b>EP01</b><span>Who would actually pay for this?</span><em>Out now</em></li>
+      <li><b>EP02</b><span>How do you make people care about what you’re building?</span></li>
+      <li><b>EP03</b><span>Can posting on LinkedIn actually build a business?</span></li>
+      <li><b>EP04</b><span>How do you get people talking about your business?</span></li>
+      <li><b>EP05</b><span>How do you get into rooms you’re not invited to?</span></li>
+      <li><b>EP06</b><span>Can you get customers by messaging strangers?</span></li>
+      <li><b>EP07</b><span>What makes someone say yes?</span></li>
+      <li><b>EP08</b><span>How much should you charge?</span></li>
+      <li><b>EP09</b><span>What should a founder actually spend their time on?</span></li>
+      <li><b>EP10</b><span>Can we get someone to pay for this?</span></li>
+      <li><b>Finale</b><span>Did we make it?</span></li>
+    </ol>
+    <p class="plate">Pieter Bruegel the Elder, The Tower of Babel, 1563</p>
+  </div></div></section>
+
+  <section class="ch" id="followup"><div class="stage"><div class="in">
+    <div class="cut"><img src="img/thomas.webp" srcset="img/thomas-s.webp 850w, img/thomas.webp 1700w" sizes="(max-width: 760px) 50vw, 55vw" width="1700" height="1629" alt="" fetchpriority="low"></div>
+    <ul>
+      <li><p class="adv">Interview people who already pay to solve it.</p><p class="ver ok">Worked: we held 14.</p></li>
+      <li><p class="adv">Ask about the last time it happened, never the future.</p><p class="ver wait">Not tested yet.</p></li>
+      <li><p class="adv"><span class="strike">Twenty<i></i></span> conversations before any copy.</p><p class="ver rev">Revised to twelve: the patterns repeated.</p></li>
+    </ul>
+    <div class="head"><h2 class="lead">The follow-up</h2><p>Weeks later: did Episode 01’s advice work?</p></div>
+    <p class="plate">Results shown are sample content. <span>Caravaggio, The Incredulity of Saint Thomas, c.&nbsp;1602</span></p>
+  </div></div></section>
+
+  <section class="ch" id="watch"><div class="stage"><div class="in">
+    <h2 class="mega">Episode 01<br>is out.</h2>
+    <p class="end lead">Follow RITON from zero to its first paying customer.<small>YouTube, Spotify and Apple Podcasts links coming soon.</small></p>
+    <div class="cut"><img src="img/leonardo.webp" srcset="img/leonardo-s.webp 650w, img/leonardo.webp 1300w" sizes="(max-width: 760px) 40vw, 38vw" width="1300" height="1596" alt="" fetchpriority="low"></div>
+    <div class="go"><a class="btn" href="#watch">Watch Episode 01 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a></div>
+    <p class="plate">Leonardo da Vinci, Saint John the Baptist, c.&nbsp;1513. All paintings are in the public domain.</p>
+  </div></div></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Sheet from '../../layouts/Sheet.astro';
+import Stamp from '../../components/symbols/Stamp.astro';
+import { allEpisodes, epHref, isoDate, pad, seasonCode, sheetNo } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const guests = await getCollection('guests');
+  return guests.map((guest, i) => ({
+    params: { guest: guest.id },
+    props: { guest, bSheet: `B-1${pad(i + 1)}` },
+  }));
+}
+
+interface Props { guest: CollectionEntry<'guests'>; bSheet: string }
+const { guest, bSheet } = Astro.props;
+const { name, role, company, blueprint, blueprintTitle, blueprintNote } = guest.data;
+const title = blueprintTitle ?? name;
+const ep = (await allEpisodes()).find((e) => e.data.guest?.id === guest.id);
+---
+<Sheet title={title} sheet={bSheet} description={blueprintNote ?? `Blueprint by ${name}, ${role}, ${company}.`}>
+  <nav class="crumbs note" aria-label="Breadcrumb">
+    <a class="link" href="/plan-chest/">Plan Chest</a>
+  </nav>
+
+  <div class="layout">
+    <figure class="scan">
+      {blueprint ? (
+        <img src={blueprint} alt={`Blueprint: ${title}`} />
+      ) : (
+        <div class="ph">
+          <p class="note">Blueprint pinned after recording</p>
+        </div>
+      )}
+      <figcaption class="note muted">{bSheet} · {title}</figcaption>
+    </figure>
+
+    <div class="aside">
+      <p class="note muted">{bSheet}</p>
+      <h1 class="display">{title}</h1>
+      <p class="guest note">{name} · {role} · {company}</p>
+      {blueprintNote && <p class="explain">{blueprintNote}</p>}
+      {ep && (
+        <p class="ep">
+          <a class="link" href={epHref(ep)}>Floor {sheetNo(ep)}: {ep.data.question}</a>
+          {ep.data.sample && <span class="note tag-sample">Sample content</span>}
+        </p>
+      )}
+      <div class="stamp">
+        <Stamp
+          ep={ep?.data.number}
+          season={ep ? seasonCode(ep.data.season.id) : 'S01'}
+          date={ep?.data.releaseDate ? isoDate(ep.data.releaseDate) : ''}
+          status="CHECKED"
+          size={132}
+        />
+      </div>
+    </div>
+  </div>
+</Sheet>
+
+<style>
+  .crumbs { padding-top: var(--s-8); margin-bottom: var(--s-3); }
+  .layout { display: grid; gap: var(--s-6); align-items: start; }
+  .scan { margin: 0; }
+  .scan img { width: 100%; height: auto; border: var(--pen-050) solid var(--ink); background: var(--vellum-2); }
+  .scan figcaption { margin-top: var(--s-1); }
+  .ph {
+    aspect-ratio: 1.414 / 1; display: grid; place-items: center; text-align: center;
+    border: var(--pen-050) dashed var(--ink); padding: var(--s-3);
+  }
+  .aside h1 { font-size: var(--fs-64); margin: var(--s-1) 0 var(--s-2); }
+  .guest { margin-bottom: var(--s-3); }
+  .explain { font-size: var(--fs-17); max-width: var(--measure); }
+  .ep { margin-top: var(--s-3); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+  .stamp { margin-top: var(--s-4); }
+  @media (min-width: 900px) {
+    .layout { grid-template-columns: 1.6fr 1fr; }
+  }
+</style>

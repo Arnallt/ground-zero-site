@@ -1,0 +1,16 @@
+---
+/** ▼ ±0.00 datum mark: the logo. */
+interface Props { level?: string; size?: number; label?: boolean }
+const { level = '±0.00', size = 28, label = true } = Astro.props;
+---
+<span class="datum" style={`--h:${size}px`}>
+  <svg viewBox="0 0 32 28" width={size * 32 / 28} height={size} aria-hidden="true">
+    <path d="M6 4 H26 L16 20 Z" fill="currentColor" />
+    <path d="M0 24 H32" stroke="currentColor" stroke-width="3" />
+  </svg>
+  {label && <span class="note">{level}</span>}
+</span>
+<style>
+  .datum { display: inline-flex; align-items: flex-end; gap: 6px; line-height: 1; }
+  .datum .note { padding-bottom: 1px; }
+</style>

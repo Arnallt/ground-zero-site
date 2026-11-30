@@ -1,0 +1,62 @@
+---
+import Sheet from '../layouts/Sheet.astro';
+---
+<Sheet title="Listen & Watch" sheet="L-100" description="Where to watch and listen to Ground Zero. YouTube is the primary home, with audio on podcast platforms.">
+  <header class="intro">
+    <h1>Listen & Watch</h1>
+    <p class="lead">Ground Zero is a video-first show. Full episodes on YouTube; audio everywhere else.</p>
+  </header>
+
+  <section class="block" aria-labelledby="platforms">
+    <h2 id="platforms" class="sr-only">Platforms</h2>
+    <div class="table-wrap">
+      <table class="register">
+        <caption class="sr-only">Where to watch and listen</caption>
+        <thead>
+          <tr>
+            <th scope="col">Platform</th>
+            <th scope="col">Format</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="name">YouTube</th>
+            <td>Primary. Full video episodes.</td>
+            <td><span class="tbc" aria-disabled="true"><span class="swatch" aria-hidden="true"></span><span class="note">LINK TBC</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row" class="name">Spotify</th>
+            <td>Audio episodes.</td>
+            <td><span class="tbc" aria-disabled="true"><span class="swatch" aria-hidden="true"></span><span class="note">LINK TBC</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row" class="name">Apple Podcasts</th>
+            <td>Audio episodes.</td>
+            <td><span class="tbc" aria-disabled="true"><span class="swatch" aria-hidden="true"></span><span class="note">LINK TBC</span></span></td>
+          </tr>
+          <tr>
+            <th scope="row" class="name">RSS</th>
+            <td>Feed for any podcast app.</td>
+            <td><span class="tbc" aria-disabled="true"><span class="swatch" aria-hidden="true"></span><span class="note">LINK TBC</span></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Sheet>
+
+<style>
+  .intro { padding-top: var(--s-8); }
+  .intro h1 { font-size: var(--fs-112); margin-bottom: var(--s-3); }
+  .lead { font-family: var(--font-body); font-size: var(--fs-21); line-height: 1.4; max-width: 40ch; margin-bottom: var(--s-8); }
+  .block { margin-bottom: var(--s-12); }
+  .table-wrap { overflow-x: auto; }
+  .name { font-family: var(--font-display); font-size: var(--fs-28); text-transform: uppercase; letter-spacing: .02em; color: var(--ink); border-bottom: var(--pen-025) solid var(--ink-15); padding: 14px 12px; }
+  .tbc { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-60); }
+  .swatch { display: inline-block; width: 12px; height: 12px; border: var(--pen-025) dashed var(--ink-60); }
+  @media (max-width: 767px) {
+    .intro h1 { font-size: var(--fs-64); }
+    .lead { font-size: var(--fs-21); }
+  }
+</style>

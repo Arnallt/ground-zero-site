@@ -1,0 +1,191 @@
+---
+import Sheet from '../layouts/Sheet.astro';
+import Datum from '../components/symbols/Datum.astro';
+import Callout from '../components/symbols/Callout.astro';
+import RevisionDelta from '../components/symbols/RevisionDelta.astro';
+import RevisionCloud from '../components/symbols/RevisionCloud.astro';
+import Dimension from '../components/symbols/Dimension.astro';
+import Level from '../components/symbols/Level.astro';
+import NorthArrow from '../components/symbols/NorthArrow.astro';
+import Stamp from '../components/symbols/Stamp.astro';
+
+const colours = [
+  ['--vellum', '#F3F0E8', 'Page'],
+  ['--vellum-2', '#EAE5DA', 'Panels, zebra'],
+  ['--ink', '#0E2433', 'Text, primary lines'],
+  ['--ink-60', '64% ink', 'Secondary text'],
+  ['--ink-15', '15% ink', 'Hairlines'],
+  ['--teal', '#1F8A8A', 'Line work, active'],
+  ['--teal-text', '#17696A', 'Teal as text'],
+  ['--redline', '#C2462E', 'Revisions, evidence'],
+  ['--redline-text', '#A63A24', 'Redline as text'],
+  ['--brass', '#B08D57', 'Stamps only'],
+  ['--night', '#0B1C28', 'Dark sheets'],
+] as const;
+
+const type = [
+  ['176', '--fs-176', 'RITON'],
+  ['112', '--fs-112', 'BUILD'],
+  ['64', '--fs-64', 'FLOOR 03'],
+  ['40', '--fs-40', 'SHEET S01-03'],
+  ['28', '--fs-28', 'DRAWING REGISTER'],
+] as const;
+
+const pens = [
+  ['--pen-013', '0.5 px', 'Construction, grid'],
+  ['--pen-025', '1 px', 'Hairlines, dimensions'],
+  ['--pen-050', '1.5 px', 'Object outlines'],
+  ['--pen-070', '2 px', 'Section cut, active floor'],
+  ['--pen-100', '3 px', 'Datum line only'],
+] as const;
+---
+<Sheet title="Kit" sheet="K-000" description="Drawing kit: colour tokens, type, pen widths, line types and symbols for Ground Zero.">
+  <Fragment slot="head"><meta name="robots" content="noindex" /></Fragment>
+
+  <header class="head">
+    <h1 class="display">Kit</h1>
+    <p class="intro">Reference for the drawing kit: every token and symbol the site is built from.</p>
+  </header>
+
+  <section class="section" aria-labelledby="k-colour">
+    <h2 id="k-colour" class="h2">Colour</h2>
+    <div class="swatches">
+      {colours.map(([token, hex, use]) => (
+        <div class="swatch">
+          <span class="chip" style={`background: var(${token})`} aria-hidden="true"></span>
+          <span class="note">{token}</span>
+          <span class="note muted">{hex}</span>
+          <span class="muted use">{use}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="k-type">
+    <h2 id="k-type" class="h2">Type</h2>
+    {type.map(([size, token, sample]) => (
+      <div class="spec">
+        <p class="note muted">Display {size}</p>
+        <p class="display" style={`font-size: var(${token})`}>{sample}</p>
+      </div>
+    ))}
+    <div class="spec">
+      <p class="note muted">Note · 12 px</p>
+      <p class="note">Sheet S01-03 · Dimension · Callout</p>
+    </div>
+    <div class="spec">
+      <p class="note muted">Body · 17 px</p>
+      <p>Show notes, descriptions and transcripts are set in body type, with a measure of about sixty-eight characters.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="k-pen">
+    <h2 id="k-pen" class="h2">Pen widths</h2>
+    {pens.map(([token, px, use]) => (
+      <div class="pen">
+        <span class="note">{px}</span>
+        <span class="pen-line" style={`border-top: var(${token}) solid var(--ink)`} aria-hidden="true"></span>
+        <span class="note muted">{use}</span>
+      </div>
+    ))}
+  </section>
+
+  <section class="section" aria-labelledby="k-lines">
+    <h2 id="k-lines" class="h2">Line types</h2>
+    <div class="pen">
+      <span class="note">Released</span>
+      <span class="pen-line" style="border-top: var(--pen-070) solid var(--ink)" aria-hidden="true"></span>
+      <span class="note muted">Solid: built</span>
+    </div>
+    <div class="pen">
+      <span class="note">Upcoming</span>
+      <span class="pen-line" style="border-top: var(--pen-070) dashed var(--ink)" aria-hidden="true"></span>
+      <span class="note muted">Dashed: not yet built</span>
+    </div>
+    <div class="pen">
+      <span class="note">Objective</span>
+      <svg class="pen-svg" width="100%" height="8" role="img" aria-label="Dash-dot line: season objective">
+        <line x1="0" x2="100%" y1="4" y2="4" stroke="currentColor" stroke-width="1.5" stroke-dasharray="14 4 2 4" />
+      </svg>
+      <span class="note muted">Dash-dot: objective</span>
+    </div>
+    <div class="pen">
+      <span class="note">Revised</span>
+      <span class="pen-line" style="border-top: var(--pen-070) solid var(--redline)" aria-hidden="true"></span>
+      <span class="note muted">Red: revised by evidence</span>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="k-sym">
+    <h2 id="k-sym" class="h2">Symbols</h2>
+    <div class="symbols">
+      <figure><Datum /><figcaption class="note muted">Datum ±0.00</figcaption></figure>
+      <figure><Callout n={3} /><figcaption class="note muted">Callout, released</figcaption></figure>
+      <figure><Callout n={4} dashed /><figcaption class="note muted">Callout, upcoming</figcaption></figure>
+      <figure><Callout n={5} delta /><figcaption class="note muted">Callout, follow-up</figcaption></figure>
+      <figure><RevisionDelta rev="A" /><figcaption class="note muted">Revision delta</figcaption></figure>
+      <figure class="wide">
+        <RevisionCloud><p>Claim revised by evidence: twenty conversations were not enough.</p></RevisionCloud>
+        <figcaption class="note muted">Revision cloud</figcaption>
+      </figure>
+      <figure><Dimension label="Replies" value="4 / 60" /><figcaption class="note muted">Dimension</figcaption></figure>
+      <figure><Level value="+0.30" label="NOW" /><figcaption class="note muted">Level</figcaption></figure>
+      <figure><NorthArrow /><figcaption class="note muted">North arrow</figcaption></figure>
+      <figure><Stamp ep={1} season="S01" date="2026-11-10" status="CHECKED" size={120} /><figcaption class="note muted">Stamp</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="k-ctrl">
+    <h2 id="k-ctrl" class="h2">Controls</h2>
+    <div class="controls">
+      <button type="button" class="btn">Primary button</button>
+      <a class="link" href="/revisions/">Secondary link</a>
+      <div class="field">
+        <label for="kit-subject">Subject</label>
+        <input id="kit-subject" type="text" placeholder="Type here" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="k-table">
+    <h2 id="k-table" class="h2">Register</h2>
+    <div class="reg-wrap">
+      <table class="register">
+        <thead>
+          <tr><th scope="col">Floor</th><th scope="col">Question</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="note">03</td><td>Can LinkedIn build a business?</td><td class="note">Released</td></tr>
+          <tr><td class="note">04</td><td>Get people talking</td><td class="note muted">Upcoming</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Sheet>
+
+<style>
+  .head { padding-top: var(--s-8); }
+  .head h1 { font-size: var(--fs-64); }
+  .intro { font-size: var(--fs-21); max-width: 40ch; margin-top: var(--s-2); line-height: 1.4; }
+  .section { padding-block: var(--s-8); border-top: var(--pen-025) solid var(--ink-15); }
+  .h2 { font-size: var(--fs-40); margin-bottom: var(--s-4); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--s-3); }
+  .swatch { display: grid; gap: 4px; }
+  .chip { display: block; height: 72px; border: var(--pen-025) solid var(--ink-15); margin-bottom: var(--s-1); }
+  .use { font-size: var(--fs-14); }
+  .spec { display: grid; gap: var(--s-1); padding-block: var(--s-3); border-top: var(--pen-013) solid var(--ink-15); }
+  .spec p { margin: 0; max-width: none; }
+  .pen { display: flex; align-items: center; gap: var(--s-2); padding-block: var(--s-2); }
+  .pen > .note:first-child { flex: none; width: 120px; }
+  .pen > .note.muted { flex: none; max-width: 24ch; }
+  .pen-line, .pen-svg { flex: 1; display: block; color: var(--ink); height: 0; min-width: 40px; }
+  .pen-svg { height: 8px; overflow: visible; }
+  .symbols { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--s-4) var(--s-3); align-items: start; }
+  .symbols figure { margin: 0; display: grid; gap: var(--s-2); justify-items: start; }
+  .symbols .wide { grid-column: span 2; }
+  .controls { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: flex-end; }
+  .field { min-width: 240px; }
+  .field input { width: 100%; }
+  .reg-wrap { container-type: inline-size; width: 100%; }
+  @container (max-width: 480px) { .symbols .wide { grid-column: auto; } }
+</style>

@@ -1,0 +1,13 @@
+node_modules
+.astro
+_site
+.playwright-mcp
+.env*
+__pycache__
+*.blend1
+
+# kept private: planning documents
+/docs/
+/*.pdf
+/skills-and-plugins.md
+/skillspector-results.tsv

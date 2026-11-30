@@ -1,0 +1,1939 @@
+{
+  "doc": {
+    "height": 11363,
+    "vh": 844,
+    "acts": [
+      "pin",
+      "scrub",
+      "pin",
+      "pin",
+      "flow",
+      "pin"
+    ],
+    "world": null
+  },
+  "report": [
+    {
+      "i": 0,
+      "y": 7,
+      "pct": 0,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Most shows ask experts how they built it",
+          "dir": "dark-on-light",
+          "worst": 8.22,
+          "mean": 13.91
+        },
+        {
+          "t": "Ground Zero asks them to help build one.",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        },
+        {
+          "t": "Watch Episode 01",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        }
+      ],
+      "cues": [
+        {
+          "t": "Most shows ask experts how they built it.",
+          "o": 1
+        },
+        {
+          "t": "Ground Zero asks them to help build one.",
+          "o": 1
+        },
+        {
+          "t": "Watch Episode 01",
+          "o": 1
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 0.05,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        0,
+        1175,
+        3200,
+        5901,
+        10343
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 1,
+      "y": 72,
+      "pct": 1,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Most shows ask experts how they built it",
+          "dir": "dark-on-light",
+          "worst": 8.22,
+          "mean": 13.91
+        },
+        {
+          "t": "Ground Zero asks them to help build one.",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        },
+        {
+          "t": "Watch Episode 01",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        }
+      ],
+      "cues": [
+        {
+          "t": "Most shows ask experts how they built it.",
+          "o": 1
+        },
+        {
+          "t": "Ground Zero asks them to help build one.",
+          "o": 1
+        },
+        {
+          "t": "Watch Episode 01",
+          "o": 1
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 0.05,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        0,
+        1110,
+        3135,
+        5836,
+        10278
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 2,
+      "y": 137,
+      "pct": 1,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Most shows ask experts how they built it",
+          "dir": "dark-on-light",
+          "worst": 8.22,
+          "mean": 13.91
+        },
+        {
+          "t": "Ground Zero asks them to help build one.",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        },
+        {
+          "t": "Watch Episode 01",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        }
+      ],
+      "cues": [
+        {
+          "t": "Most shows ask experts how they built it.",
+          "o": 1
+        },
+        {
+          "t": "Ground Zero asks them to help build one.",
+          "o": 1
+        },
+        {
+          "t": "Watch Episode 01",
+          "o": 1
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 0,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        0,
+        1045,
+        3070,
+        5771,
+        10213
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 3,
+      "y": 201,
+      "pct": 2,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Most shows ask experts how they built it",
+          "dir": "dark-on-light",
+          "worst": 8.22,
+          "mean": 13.91
+        },
+        {
+          "t": "Ground Zero asks them to help build one.",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        },
+        {
+          "t": "Watch Episode 01",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        }
+      ],
+      "cues": [
+        {
+          "t": "Most shows ask experts how they built it.",
+          "o": 1
+        },
+        {
+          "t": "Ground Zero asks them to help build one.",
+          "o": 1
+        },
+        {
+          "t": "Watch Episode 01",
+          "o": 0.98
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 0,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        0,
+        981,
+        3006,
+        5707,
+        10149
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 4,
+      "y": 266,
+      "pct": 3,
+      "settled": true,
+      "contrast": [],
+      "cues": [
+        {
+          "t": "Most shows ask experts how they built it.",
+          "o": 0.04
+        },
+        {
+          "t": "Ground Zero asks them to help build one.",
+          "o": 0.04
+        },
+        {
+          "t": "Watch Episode 01",
+          "o": 0.05
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 0,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        0,
+        916,
+        2941,
+        5642,
+        10084
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 5,
+      "y": 331,
+      "pct": 3,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 0,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        0,
+        851,
+        2876,
+        5577,
+        10019
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 6,
+      "y": 844,
+      "pct": 8,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 1.69,
+          "dur": 8,
+          "vis": 0.6
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "none"
+      ],
+      "act": "scrub",
+      "stages": [
+        -506,
+        338,
+        2363,
+        5064,
+        9506
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 7,
+      "y": 971,
+      "pct": 9,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 2.05,
+          "dur": 8,
+          "vis": 0.75
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "none"
+      ],
+      "act": "scrub",
+      "stages": [
+        -633,
+        211,
+        2236,
+        4937,
+        9379
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 8,
+      "y": 1097,
+      "pct": 10,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 2.38,
+          "dur": 8,
+          "vis": 0.9
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "none"
+      ],
+      "act": "scrub",
+      "stages": [
+        -759,
+        85,
+        2110,
+        4811,
+        9253
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 9,
+      "y": 1205,
+      "pct": 11,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 2.66,
+          "dur": 8,
+          "vis": 1
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "none"
+      ],
+      "act": "scrub",
+      "stages": [
+        -867,
+        0,
+        2002,
+        4703,
+        9145
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 10,
+      "y": 1432,
+      "pct": 14,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 3.21,
+          "dur": 8,
+          "vis": 1
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "none"
+      ],
+      "act": "scrub",
+      "stages": [
+        -1094,
+        0,
+        1775,
+        4476,
+        8918
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 11,
+      "y": 1659,
+      "pct": 16,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 3.72,
+          "dur": 8,
+          "vis": 1
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "none"
+      ],
+      "act": "scrub",
+      "stages": [
+        -1321,
+        0,
+        1548,
+        4249,
+        8691
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 12,
+      "y": 1886,
+      "pct": 18,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 4.23,
+          "dur": 8,
+          "vis": 1
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "none"
+      ],
+      "act": "scrub",
+      "stages": [
+        -1548,
+        0,
+        1321,
+        4022,
+        8464
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 13,
+      "y": 2113,
+      "pct": 20,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 4.74,
+          "dur": 8,
+          "vis": 1
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "none"
+      ],
+      "act": "scrub",
+      "stages": [
+        -1775,
+        0,
+        1094,
+        3795,
+        8237
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 14,
+      "y": 2340,
+      "pct": 22,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 5.3,
+          "dur": 8,
+          "vis": 1
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(100% 0px 0px)"
+      ],
+      "act": "scrub",
+      "stages": [
+        -2002,
+        0,
+        867,
+        3568,
+        8010
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 15,
+      "y": 2448,
+      "pct": 23,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "EP01 · The challenge Sample content Who ",
+          "dir": "dark-on-light",
+          "worst": 13.97,
+          "mean": 13.97
+        }
+      ],
+      "cues": [
+        {
+          "t": "EP01 · The challenge Sample content Who would ",
+          "o": 1
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 5.56,
+          "dur": 8,
+          "vis": 0.9
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(100% 0px 0px)"
+      ],
+      "act": "scrub",
+      "stages": [
+        -2110,
+        -85,
+        759,
+        3460,
+        7902
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 16,
+      "y": 2575,
+      "pct": 24,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "EP01 · The challenge Sample content Who ",
+          "dir": "dark-on-light",
+          "worst": 13.97,
+          "mean": 13.97
+        }
+      ],
+      "cues": [
+        {
+          "t": "EP01 · The challenge Sample content Who would ",
+          "o": 1
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 5.9,
+          "dur": 8,
+          "vis": 0.749
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(100% 0px 0px)"
+      ],
+      "act": "scrub",
+      "stages": [
+        -2237,
+        -212,
+        632,
+        3333,
+        7775
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 17,
+      "y": 2701,
+      "pct": 26,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "EP01 · The challenge Sample content Who ",
+          "dir": "dark-on-light",
+          "worst": 13.97,
+          "mean": 13.97
+        }
+      ],
+      "cues": [
+        {
+          "t": "EP01 · The challenge Sample content Who would ",
+          "o": 1
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 6.26,
+          "dur": 8,
+          "vis": 0.6
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(100% 0px 0px)"
+      ],
+      "act": "scrub",
+      "stages": [
+        -2363,
+        -338,
+        506,
+        3207,
+        7649
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 18,
+      "y": 3227,
+      "pct": 31,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "EP01 · The challenge Sample content Who ",
+          "dir": "dark-on-light",
+          "worst": 13.97,
+          "mean": 13.97
+        },
+        {
+          "t": "Starting point An early-stage employee-i",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        }
+      ],
+      "cues": [
+        {
+          "t": "EP01 · The challenge Sample content Who would ",
+          "o": 1
+        },
+        {
+          "t": "Starting point An early-stage employee-insight",
+          "o": 1
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(100% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -2889,
+        -864,
+        0,
+        2681,
+        7123
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 19,
+      "y": 3422,
+      "pct": 33,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "EP01 · The challenge Sample content Who ",
+          "dir": "dark-on-light",
+          "worst": 13.97,
+          "mean": 13.97
+        },
+        {
+          "t": "Starting point An early-stage employee-i",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        }
+      ],
+      "cues": [
+        {
+          "t": "EP01 · The challenge Sample content Who would ",
+          "o": 1
+        },
+        {
+          "t": "Starting point An early-stage employee-insight",
+          "o": 1
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(100% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -3084,
+        -1059,
+        0,
+        2486,
+        6928
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 20,
+      "y": 3616,
+      "pct": 34,
+      "settled": true,
+      "contrast": [],
+      "cues": [
+        {
+          "t": "EP01 · The challenge Sample content Who would ",
+          "o": 0.7
+        },
+        {
+          "t": "Starting point An early-stage employee-insight",
+          "o": 0.7
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(100% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -3278,
+        -1253,
+        0,
+        2292,
+        6734
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 21,
+      "y": 3811,
+      "pct": 36,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "The working session Guests aren’t here t",
+          "dir": "dark-on-light",
+          "worst": 13.97,
+          "mean": 13.97
+        },
+        {
+          "t": "Experiment · EP01Agreed on air Speak to ",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        }
+      ],
+      "cues": [
+        {
+          "t": "The working session Guests aren’t here to talk",
+          "o": 1
+        },
+        {
+          "t": "Experiment · EP01Agreed on air Speak to a targ",
+          "o": 1
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(46.91% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -3473,
+        -1448,
+        0,
+        2097,
+        6539
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 22,
+      "y": 4005,
+      "pct": 38,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "The working session Guests aren’t here t",
+          "dir": "dark-on-light",
+          "worst": 13.97,
+          "mean": 13.97
+        },
+        {
+          "t": "Experiment · EP01Agreed on air Speak to ",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        }
+      ],
+      "cues": [
+        {
+          "t": "The working session Guests aren’t here to talk",
+          "o": 1
+        },
+        {
+          "t": "Experiment · EP01Agreed on air Speak to a targ",
+          "o": 1
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -3667,
+        -1642,
+        0,
+        1903,
+        6345
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 23,
+      "y": 4200,
+      "pct": 40,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "The working session Guests aren’t here t",
+          "dir": "dark-on-light",
+          "worst": 13.97,
+          "mean": 13.97
+        },
+        {
+          "t": "Experiment · EP01Agreed on air Speak to ",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        }
+      ],
+      "cues": [
+        {
+          "t": "The working session Guests aren’t here to talk",
+          "o": 1
+        },
+        {
+          "t": "Experiment · EP01Agreed on air Speak to a targ",
+          "o": 1
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -3862,
+        -1837,
+        0,
+        1708,
+        6150
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 24,
+      "y": 5952,
+      "pct": 57,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Follow-up · 24 Nov 2026 What happened wh",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        }
+      ],
+      "cues": [
+        {
+          "t": "Follow-up · 24 Nov 2026 What happened when we ",
+          "o": 1
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -5614,
+        -3589,
+        -1732,
+        0,
+        4398
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 25,
+      "y": 6373,
+      "pct": 61,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Follow-up · 24 Nov 2026 What happened wh",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        },
+        {
+          "t": "Advice 1 · Held 10of 20 interviews done ",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        }
+      ],
+      "cues": [
+        {
+          "t": "Follow-up · 24 Nov 2026 What happened when we ",
+          "o": 1
+        },
+        {
+          "t": "Advice 1 · Held 10of 20 interviews done Buyers",
+          "o": 1
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -6035,
+        -4010,
+        -2153,
+        0,
+        3977
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 26,
+      "y": 6794,
+      "pct": 65,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Follow-up · 24 Nov 2026 What happened wh",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        },
+        {
+          "t": "Advice 1 · Held 14of 20 interviews done ",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        },
+        {
+          "t": "Advice 3 · Revised 15interviews needed P",
+          "dir": "light-on-dark",
+          "worst": 13.75,
+          "mean": 13.75
+        }
+      ],
+      "cues": [
+        {
+          "t": "Follow-up · 24 Nov 2026 What happened when we ",
+          "o": 1
+        },
+        {
+          "t": "Advice 1 · Held 14of 20 interviews done Buyers",
+          "o": 1
+        },
+        {
+          "t": "Advice 3 · Revised 15interviews needed Pattern",
+          "o": 1
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -6456,
+        -4431,
+        -2574,
+        0,
+        3556
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 27,
+      "y": 7216,
+      "pct": 69,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Follow-up · 24 Nov 2026 What happened wh",
+          "dir": "light-on-dark",
+          "worst": 4.6,
+          "mean": 13.51
+        },
+        {
+          "t": "Advice 1 · Held 14of 20 interviews done ",
+          "dir": "light-on-dark",
+          "worst": 8.04,
+          "mean": 13.66
+        },
+        {
+          "t": "Advice 3 · Revised 12interviews needed P",
+          "dir": "light-on-dark",
+          "worst": 13.54,
+          "mean": 13.75
+        }
+      ],
+      "cues": [
+        {
+          "t": "Follow-up · 24 Nov 2026 What happened when we ",
+          "o": 1
+        },
+        {
+          "t": "Advice 1 · Held 14of 20 interviews done Buyers",
+          "o": 1
+        },
+        {
+          "t": "Advice 3 · Revised 12interviews needed Pattern",
+          "o": 1
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -6878,
+        -4853,
+        -2996,
+        0,
+        3134
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 28,
+      "y": 7637,
+      "pct": 73,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Follow-up · 24 Nov 2026 What happened wh",
+          "dir": "light-on-dark",
+          "worst": 4.6,
+          "mean": 13.51
+        },
+        {
+          "t": "Advice 1 · Held 14of 20 interviews done ",
+          "dir": "light-on-dark",
+          "worst": 8.04,
+          "mean": 13.66
+        },
+        {
+          "t": "Advice 3 · Revised 12interviews needed P",
+          "dir": "light-on-dark",
+          "worst": 13.54,
+          "mean": 13.75
+        }
+      ],
+      "cues": [
+        {
+          "t": "Follow-up · 24 Nov 2026 What happened when we ",
+          "o": 1
+        },
+        {
+          "t": "Advice 1 · Held 14of 20 interviews done Buyers",
+          "o": 1
+        },
+        {
+          "t": "Advice 3 · Revised 12interviews needed Pattern",
+          "o": 1
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -7299,
+        -5274,
+        -3417,
+        0,
+        2713
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 29,
+      "y": 8058,
+      "pct": 77,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Follow-up · 24 Nov 2026 What happened wh",
+          "dir": "light-on-dark",
+          "worst": 4.6,
+          "mean": 13.51
+        },
+        {
+          "t": "Advice 1 · Held 14of 20 interviews done ",
+          "dir": "light-on-dark",
+          "worst": 8.04,
+          "mean": 13.66
+        },
+        {
+          "t": "Advice 3 · Revised 12interviews needed P",
+          "dir": "light-on-dark",
+          "worst": 13.54,
+          "mean": 13.75
+        }
+      ],
+      "cues": [
+        {
+          "t": "Follow-up · 24 Nov 2026 What happened when we ",
+          "o": 1
+        },
+        {
+          "t": "Advice 1 · Held 14of 20 interviews done Buyers",
+          "o": 1
+        },
+        {
+          "t": "Advice 3 · Revised 12interviews needed Pattern",
+          "o": 1
+        }
+      ],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -7720,
+        -5695,
+        -3838,
+        0,
+        2292
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 30,
+      "y": 8147,
+      "pct": 77,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -7809,
+        -5784,
+        -3927,
+        -45,
+        2203
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 31,
+      "y": 8579,
+      "pct": 82,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "flow",
+      "stages": [
+        -8241,
+        -6216,
+        -4359,
+        -477,
+        1771
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 32,
+      "y": 9011,
+      "pct": 86,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "flow",
+      "stages": [
+        -8673,
+        -6648,
+        -4791,
+        -909,
+        1339
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 33,
+      "y": 9442,
+      "pct": 90,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "flow",
+      "stages": [
+        -9104,
+        -7079,
+        -5222,
+        -1340,
+        908
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 34,
+      "y": 9874,
+      "pct": 94,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "flow",
+      "stages": [
+        -9536,
+        -7511,
+        -5654,
+        -1772,
+        476
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 35,
+      "y": 10305,
+      "pct": 98,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -9967,
+        -7942,
+        -6085,
+        -2203,
+        45
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 36,
+      "y": 10353,
+      "pct": 98,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -10015,
+        -7990,
+        -6133,
+        -2251,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 37,
+      "y": 10386,
+      "pct": 99,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -10048,
+        -8023,
+        -6166,
+        -2284,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 38,
+      "y": 10418,
+      "pct": 99,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -10080,
+        -8055,
+        -6198,
+        -2316,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 39,
+      "y": 10451,
+      "pct": 99,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -10113,
+        -8088,
+        -6231,
+        -2349,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 40,
+      "y": 10483,
+      "pct": 100,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -10145,
+        -8120,
+        -6263,
+        -2381,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 41,
+      "y": 10515,
+      "pct": 100,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -10177,
+        -8152,
+        -6295,
+        -2413,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    },
+    {
+      "i": 42,
+      "y": 10519,
+      "pct": 100,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [
+        {
+          "painted": true,
+          "t": 7.97,
+          "dur": 8,
+          "vis": 0
+        }
+      ],
+      "rails": [],
+      "wipes": [
+        "inset(0% 0px 0px)"
+      ],
+      "act": "pin",
+      "stages": [
+        -10181,
+        -8156,
+        -6299,
+        -2417,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#F3F0E8"
+    }
+  ],
+  "consoleErrors": [],
+  "failed": []
+}

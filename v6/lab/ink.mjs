@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core';
+import fs from 'fs';
+const b = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto('http://localhost:4900', { waitUntil: 'networkidle' }); await p.waitForTimeout(3500);
+const H = await p.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+await p.evaluate(y => scrollTo(0, y), Math.round(H * .75)); await p.waitForTimeout(2500);
+const d = await p.evaluate(() => __gz.ink.toDataURL('image/png'));
+fs.writeFileSync('lab/ink.png', Buffer.from(d.split(',')[1], 'base64'));
+await b.close();

@@ -1,0 +1,30 @@
+---
+/** Brass approval stamp. Rotation seeded by episode number so it's stable. */
+interface Props { ep?: number; season?: string; date?: string; status?: string; size?: number }
+const { ep = 0, season = 'S01', date = '', status = 'CHECKED', size = 148 } = Astro.props;
+const rot = ((ep * 37) % 7) - 3 + (ep % 2 ? 3 : -3) * 0.6; // −6…+6
+const id = `stamp-${season}-${ep}`;
+const epLabel = ep ? `EP ${String(ep).padStart(2, '0')}` : season;
+---
+<svg class="stamp" viewBox="0 0 160 160" width={size} height={size} style={`--rot:${rot.toFixed(1)}deg`} role="img" aria-label={`Stamp: ${epLabel} ${season} ${status} ${date}`}>
+  <defs>
+    <path id={`${id}-ring`} d="M80 80 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0" />
+    <filter id={`${id}-ink`}><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed={ep + 3} /><feDisplacementMap in="SourceGraphic" scale="2.2" /></filter>
+  </defs>
+  <g filter={`url(#${id}-ink)`} fill="none" stroke="currentColor">
+    <circle cx="80" cy="80" r="74" stroke-width="2.5" />
+    <circle cx="80" cy="80" r="46" stroke-width="1.2" />
+    <text class="ring"><textPath href={`#${id}-ring`}>GROUND ZERO · BUSINESS UNDER CONSTRUCTION · </textPath></text>
+    <text x="80" y="76" text-anchor="middle" class="big">{epLabel}</text>
+    <text x="80" y="92" text-anchor="middle" class="sm">{ep ? `/ ${season}` : ''}</text>
+    <path d="M44 100 H116" stroke-width="1" />
+    <text x="80" y="113" text-anchor="middle" class="sm">{status}{date ? ` ${date}` : ''}</text>
+  </g>
+</svg>
+<style>
+  .stamp { color: var(--brass); transform: rotate(var(--rot)); overflow: visible; }
+  text { fill: currentColor; stroke: none; font-family: var(--font-note); }
+  .ring { font-size: 10.5px; letter-spacing: .12em; }
+  .big { font-family: var(--font-display); font-size: 24px; letter-spacing: .04em; }
+  .sm { font-size: 8px; letter-spacing: .1em; }
+</style>

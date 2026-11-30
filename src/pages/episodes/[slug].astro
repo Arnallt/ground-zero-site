@@ -1,0 +1,215 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Sheet from '../../layouts/Sheet.astro';
+import Callout from '../../components/symbols/Callout.astro';
+import RevisionDelta from '../../components/symbols/RevisionDelta.astro';
+import Stamp from '../../components/symbols/Stamp.astro';
+import GzPlayer from '../../components/islands/GzPlayer.astro';
+import GzLayers from '../../components/islands/GzLayers.astro';
+import AdviceList from '../../components/episode/AdviceList.astro';
+import ExperimentCard from '../../components/episode/ExperimentCard.astro';
+import { allEpisodes, floors, followupsOf, guestOf, sheetNo, epHref, isoDate, seasonCode, DEPARTMENTS } from '../../lib/data';
+
+export const getStaticPaths = (async () => {
+  const eps = await allEpisodes();
+  return eps.map((ep) => ({ params: { slug: ep.id }, props: { ep } }));
+}) satisfies GetStaticPaths;
+
+const { ep } = Astro.props;
+const d = ep.data;
+const all = await allEpisodes();
+const guest = await guestOf(ep);
+const sheet = sheetNo(ep);
+const season = seasonCode(d.season.id);
+const released = d.status === 'released';
+const followup = d.type === 'followup';
+const parent = d.parent ? all.find((e) => e.id === d.parent!.id) : undefined;
+const followups = followup ? [] : await followupsOf(ep);
+const fl = await floors(d.season.id);
+const idx = fl.findIndex((e) => e.id === (parent ?? ep).id);
+const prev = idx > 0 ? fl[idx - 1] : undefined;
+const next = idx >= 0 ? fl[idx + 1] : undefined;
+const date = isoDate(d.releaseDate);
+const parts = [['Challenge', 5], ['Principles', 10], ['Audit', 15], ['Working', '10–15'], ['Experiment', 5], ['Rituals', 5]] as const;
+const weight = [5, 10, 15, 12.5, 5, 5];
+const origin = Astro.site ? Astro.site.origin : '';
+const ld = {
+  '@context': 'https://schema.org', '@type': 'PodcastEpisode',
+  name: d.question, url: origin + epHref(ep), episodeNumber: d.number,
+  ...(d.releaseDate && { datePublished: date }),
+  ...(d.duration && { timeRequired: `PT${Math.round(d.duration / 60)}M` }),
+  ...(d.audioUrl && { associatedMedia: { '@type': 'AudioObject', contentUrl: d.audioUrl } }),
+  partOfSeries: { '@type': 'PodcastSeries', name: 'Ground Zero' },
+  ...(guest && { actor: { '@type': 'Person', name: guest.data.name } }),
+};
+---
+<Sheet title={d.question} sheet={sheet} description={d.learn ?? `${d.topic}: ${d.question}`}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
+    <noscript><style>.ev{display:block !important}</style></noscript>
+  </Fragment>
+
+  <article class="ep">
+    <header class="hd">
+      <div class="cal"><Callout n={d.number} sheet={season} size={96} dashed={!released} delta={followup} /><p class="note">SHEET {sheet}</p></div>
+      <div>
+        <p class="note muted">{d.department} — {DEPARTMENTS[d.department].toUpperCase()} · {d.topic.toUpperCase()}</p>
+        {followup && parent && (
+          <p class="note rev"><RevisionDelta rev={1} size={18} /><span class="leader" aria-hidden="true"></span><a class="link" href={epHref(parent)}>REVISES {sheetNo(parent)}</a></p>
+        )}
+        <h1 class="display">{d.question}</h1>
+        <p class="meta note">
+          <span>{guest ? `${guest.data.name} · ${guest.data.role}, ${guest.data.company}` : `Guest TBC — ${d.guestBrief ?? 'to be announced'}`}</span>
+          <span>{released ? `RELEASED ${date}` : 'UPCOMING'}</span>
+          {d.duration && <span>{Math.round(d.duration / 60)} MIN</span>}
+          {d.sample && <span class="note tag-sample">Sample content</span>}
+        </p>
+      </div>
+    </header>
+
+    {released ? (
+      <section class="zone">
+        <p class="note zl">A — LISTEN</p>
+        <div class="zc">
+          {d.youtubeId ? (
+            <lite-youtube videoid={d.youtubeId} playlabel={`Play: ${d.question}`}></lite-youtube>
+          ) : (
+            <div class="video"><p class="note muted">VIDEO · RELEASES WITH THE EPISODE</p></div>
+          )}
+          <GzPlayer slug={ep.id} audioUrl={d.audioUrl} duration={d.duration} chapters={d.chapters} />
+        </div>
+      </section>
+    ) : (
+      <section class="zone">
+        <p class="note zl">A — STATUS</p>
+        <div class="zc">
+          <div class="nyb"><p class="note">NOT YET BUILT</p><p class="muted">This floor is still on the drawing board. No player until the episode is recorded.</p></div>
+          {d.learn && <div class="blk"><h2 class="note muted">WHAT YOU’LL LEARN</h2><p>{d.learn}</p></div>}
+          {d.working && <div class="blk"><h2 class="note muted">WORKING SESSION</h2><p>{d.working}</p></div>}
+          {d.buildsOn && <div class="blk"><h2 class="note muted">HOW IT BUILDS ON THE SEASON</h2><p>{d.buildsOn}</p></div>}
+          <div class="blk"><h2 class="note muted">GUEST BRIEF</h2><p>{d.guestBrief ?? 'TBC'}</p></div>
+        </div>
+      </section>
+    )}
+
+    <section class="zone">
+      <p class="note zl">B — STRUCTURE</p>
+      <div class="zc">
+        <ol class="six" aria-label="Episode structure in minutes">
+          {parts.map(([n, m], i) => <li style={`flex:${weight[i]}`}><span class="note">{n}</span><span class="note muted">{m} MIN</span></li>)}
+        </ol>
+      </div>
+    </section>
+
+    {d.advice.length > 0 && (
+      <section class="zone">
+        <p class="note zl">C — ADVICE</p>
+        <div class="zc">
+          <GzLayers defaultEvidence={followup} />
+          <AdviceList advice={d.advice} results={d.results} />
+        </div>
+      </section>
+    )}
+
+    {(d.working || d.artefact) && released && (
+      <section class="zone">
+        <p class="note zl">D — WORKING SESSION</p>
+        <div class="zc">
+          {d.working && <p class="lead">{d.working}</p>}
+          {d.artefact && (
+            <div class="ba" role="group" aria-label={d.artefact.label}>
+              <div><p class="note muted">BEFORE</p><p>{d.artefact.before}</p></div>
+              <div><p class="note muted">AFTER</p><p>{d.artefact.after}</p></div>
+              <p class="note muted cap">{d.artefact.label}</p>
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    {d.experiment && (
+      <section class="zone">
+        <p class="note zl">E — EXPERIMENT</p>
+        <div class="zc"><ExperimentCard {...d.experiment} upcoming={!released} /></div>
+      </section>
+    )}
+
+    <section class="zone">
+      <p class="note zl">F — GUEST BLUEPRINT</p>
+      <div class="zc bp">
+        {guest?.data.blueprint ? (
+          <figure><img src={guest.data.blueprint} alt={guest.data.blueprintTitle ?? `${guest.data.name}'s blueprint`} loading="lazy" />
+            {guest.data.blueprintNote && <figcaption class="note muted">{guest.data.blueprintTitle} — {guest.data.blueprintNote}</figcaption>}</figure>
+        ) : (
+          <div class="a3"><p class="note muted">BLUEPRINT · PINNED AFTER RECORDING</p></div>
+        )}
+        {released ? <Stamp ep={d.number} season={season} date={date} status="RELEASED" /> : <p class="note muted">NOT ISSUED</p>}
+      </div>
+    </section>
+
+    {followups.length > 0 && (
+      <section class="zone">
+        <p class="note zl">G — REVISIONS</p>
+        <ul class="zc fu">
+          {followups.map((f) => (
+            <li><RevisionDelta rev={1} size={18} /><a class="link" href={epHref(f)}>{sheetNo(f)} — {f.data.question}</a>
+              <span class="note muted">{f.data.status === 'released' ? isoDate(f.data.releaseDate) : 'UPCOMING'}</span></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <nav class="floors" aria-label="Adjacent floors">
+      {prev ? <a href={epHref(prev)} class="fl"><Callout n={prev.data.number} sheet={season} size={56} dashed={prev.data.status !== 'released'} /><span><span class="note muted">← PREVIOUS FLOOR</span><br />{prev.data.question}</span></a> : <span></span>}
+      {next ? <a href={epHref(next)} class="fl r"><span><span class="note muted">NEXT FLOOR →</span><br />{next.data.question}</span><Callout n={next.data.number} sheet={season} size={56} dashed={next.data.status !== 'released'} /></a> : <span></span>}
+    </nav>
+  </article>
+</Sheet>
+
+<style>
+  .ep { padding-block: var(--s-8) var(--s-12); }
+  .hd { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s-3); padding-bottom: var(--s-6); }
+  .cal { grid-column: 1 / 4; display: flex; flex-direction: column; gap: var(--s-1); }
+  .hd > div:last-child { grid-column: 4 / 13; }
+  h1 { font-size: var(--fs-112); text-wrap: balance; margin: var(--s-2) 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px var(--s-3); align-items: center; }
+  .rev { display: flex; align-items: center; gap: 8px; margin: var(--s-1) 0; }
+  .leader { width: 48px; border-top: var(--pen-025) solid var(--redline); }
+  .zone { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s-3); border-top: var(--pen-025) solid var(--ink); padding-block: var(--s-6); }
+  .zl { grid-column: 1 / 4; margin: 0; color: var(--ink-60); }
+  .zc { grid-column: 4 / 13; min-width: 0; display: flex; flex-direction: column; gap: var(--s-4); }
+  .video { aspect-ratio: 16/9; border: var(--pen-050) dashed var(--ink-60); display: grid; place-items: center; }
+  lite-youtube { border: var(--pen-050) solid var(--ink); max-width: none; }
+  .nyb { border: var(--pen-050) dashed var(--ink-60); padding: var(--s-3); }
+  .nyb p { margin: 0; }
+  .blk h2 { margin: 0 0 8px; font-weight: 400; }
+  .blk p, .lead { margin: 0; max-width: var(--measure); }
+  .six { list-style: none; display: flex; margin: 0; padding: 0; }
+  .six li { display: flex; flex-direction: column; gap: 4px; padding: 8px 6px 8px 8px; border-left: var(--pen-025) solid var(--ink); border-bottom: var(--pen-025) solid var(--ink); min-width: 0; }
+  .six li:last-child { border-right: var(--pen-025) solid var(--ink); }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); border: var(--pen-050) solid var(--ink); padding: var(--s-3); }
+  .ba p { margin: 0; } .cap { grid-column: 1 / -1; }
+  .bp { flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; }
+  .bp figure { margin: 0; flex: 1 1 320px; } .bp img { width: 100%; height: auto; }
+  .a3 { flex: 1 1 320px; aspect-ratio: 1.414; max-width: 560px; border: var(--pen-050) dashed var(--ink-60); display: grid; place-items: center; text-align: center; padding: var(--s-2); }
+  .fu { list-style: none; padding: 0; margin: 0; }
+  .fu li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+  .floors { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); border-top: var(--pen-050) solid var(--ink); padding-top: var(--s-4); }
+  .fl { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; color: var(--ink); }
+  .fl.r { justify-content: flex-end; text-align: right; }
+  .fl:hover { color: var(--teal-text); }
+  @media (max-width: 767px) {
+    .hd, .zone { display: block; }
+    .cal { flex-direction: row; align-items: center; margin-bottom: var(--s-2); }
+    .zl { margin-bottom: var(--s-2); }
+    .floors { grid-template-columns: 1fr; }
+    .fl.r { justify-content: flex-start; text-align: left; flex-direction: row-reverse; }
+    .six { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .six li { border-top: var(--pen-025) solid var(--ink); }
+    .ba { grid-template-columns: 1fr; }
+  }
+</style>
+<script>
+  import 'lite-youtube-embed/src/lite-yt-embed.css';
+  import 'lite-youtube-embed/src/lite-yt-embed.js';
+</script>

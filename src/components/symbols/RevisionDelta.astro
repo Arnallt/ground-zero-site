@@ -1,0 +1,12 @@
+---
+interface Props { rev: string | number; size?: number }
+const { rev, size = 22 } = Astro.props;
+---
+<svg class="delta" viewBox="0 0 24 22" width={size * 24 / 22} height={size} role="img" aria-label={`Revision ${rev}`}>
+  <path d="M12 1.5 L22.5 20.5 H1.5 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+  <text x="12" y="17" text-anchor="middle">{rev}</text>
+</svg>
+<style>
+  .delta { color: var(--redline); flex: none; display: inline-block; vertical-align: middle; }
+  text { fill: var(--redline-text); font: 9px var(--font-note); }
+</style>

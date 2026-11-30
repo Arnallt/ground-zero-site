@@ -1,0 +1,74 @@
+---
+import Sheet from '../layouts/Sheet.astro';
+import { allEpisodes, epHref, sheetNo } from '../lib/data';
+import { getEntry } from 'astro:content';
+import { blockCell } from '../drawing/isometric';
+
+const SLOTS = 11;
+const eps = (await allEpisodes()).filter((e) => e.data.status === 'released' && e.data.guest);
+const first = new Map<string, (typeof eps)[number]>();
+for (const e of eps) if (!first.has(e.data.guest!.id)) first.set(e.data.guest!.id, e);
+const guests = await Promise.all([...first].map(async ([id, ep]) => ({ g: (await getEntry('guests', id))!, ep })));
+const blocks = guests.map(({ g, ep }, i) => ({ g, ep, cell: blockCell(i, g.data.position) }));
+const ghosts = Array.from({ length: Math.max(0, SLOTS - blocks.length) }, (_, i) => blockCell(blocks.length + i));
+const sample = eps.some((e) => e.data.sample);
+---
+<Sheet title="The Sculpture" sheet="X-100" description="Every guest signs an acrylic block. The stack grows through the season.">
+  <section class="section">
+    <h1 class="display">The Sculpture</h1>
+    {sample && <span class="note tag-sample">Sample content</span>}
+    <p class="intro">Each guest signs an acrylic block when they finish their episode. The stack grows through the season: {blocks.length} of {SLOTS} built.</p>
+
+    <div class="stage" role="group" aria-label="Isometric stack of acrylic blocks, one per guest">
+      <div class="stack">
+        {blocks.map(({ g, ep, cell }) => (
+          <a class="blk" href={epHref(ep)} style={`--x:${cell.x};--y:${cell.y};--z:${cell.z};--c:${g.data.blockColour ?? 'var(--teal)'}`} aria-label={`${g.data.name}, ${sheetNo(ep)}`}>
+            <i class="f top"><span class="note">{g.data.name}</span></i><i class="f left"></i><i class="f right"></i>
+            <span class="cap note">{g.data.name} · {sheetNo(ep)}</span>
+          </a>
+        ))}
+        {ghosts.map((cell) => (
+          <div class="blk ghost" style={`--x:${cell.x};--y:${cell.y};--z:${cell.z}`} aria-hidden="true">
+            <i class="f top"><span class="note">TBC</span></i><i class="f left"></i><i class="f right"></i>
+          </div>
+        ))}
+      </div>
+    </div>
+    <p class="note muted">Solid = built. Dashed = not yet built, {ghosts.length} to go.</p>
+
+    <h2 class="note">Guests, in order of appearance</h2>
+    <table class="register">
+      <thead><tr><th>Block</th><th>Guest</th><th>Role</th><th>Episode</th></tr></thead>
+      <tbody>
+        {blocks.map(({ g, ep }, i) => (
+          <tr><td class="note">{String(i + 1).padStart(2, '0')}</td><td>{g.data.name}</td><td class="muted">{g.data.role}, {g.data.company}</td><td><a class="link note" href={epHref(ep)}>{sheetNo(ep)}</a></td></tr>
+        ))}
+        {ghosts.length > 0 && <tr><td class="note muted" colspan="4">{ghosts.length} further blocks not yet built. TBC.</td></tr>}
+      </tbody>
+    </table>
+  </section>
+</Sheet>
+
+<style>
+  .section { padding-top: var(--s-8); }
+  .section h1 { font-size: var(--fs-112); margin-bottom: var(--s-3); }
+  .intro { font-size: var(--fs-21); line-height: 1.4; max-width: 40ch; margin-block: var(--s-2) var(--s-8); }
+  @media (max-width: 767px) { .section h1 { font-size: var(--fs-64); } }
+  .stage { --s: clamp(36px, 10vw, 64px); position: relative; height: calc(var(--s) * 7); overflow: hidden; margin-block: var(--s-4); perspective: none; }
+  .stack { position: absolute; left: 50%; top: 58%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(54.7deg) rotateZ(45deg) translate(calc(var(--s) * -1.5), calc(var(--s) * -1.5)); }
+  .blk { --lift: 0px; position: absolute; left: 0; top: 0; width: var(--s); height: var(--s); transform-style: preserve-3d; display: block; transform: translate3d(calc(var(--x) * var(--s)), calc(var(--y) * var(--s)), calc(var(--z) * var(--s) + var(--lift))); transition: transform var(--t-mid) var(--ease-out); }
+  a.blk:hover, a.blk:focus-visible { --lift: 8px; outline: none; z-index: 2; }
+  .f { position: absolute; inset: 0; display: block; border: 1px solid color-mix(in srgb, #fff 70%, transparent); backdrop-filter: blur(6px); }
+  .top { background: color-mix(in srgb, var(--c, transparent) 38%, transparent); transform: translateZ(var(--s)); display: grid; place-items: center; text-align: center; overflow: hidden; }
+  .top .note { font-size: 7px; letter-spacing: .04em; line-height: 1.1; color: var(--ink); padding: 2px; }
+  .left { background: color-mix(in srgb, var(--c, transparent) 52%, transparent); transform-origin: 50% 100%; transform: rotateX(-90deg); }
+  .right { background: color-mix(in srgb, var(--c, transparent) 24%, transparent); transform-origin: 100% 50%; transform: rotateY(90deg); }
+  .ghost .f { border: 1px dashed var(--ink-60); background: none; backdrop-filter: none; }
+  .ghost .top .note { color: var(--ink-60); }
+  a.blk:focus-visible .top { outline: 2px dashed var(--teal); outline-offset: -3px; }
+  .cap { position: absolute; left: 0; top: 0; white-space: nowrap; padding: 4px 8px; background: var(--vellum); border: var(--pen-025) solid var(--ink); opacity: 0; pointer-events: none; transform: translate3d(0, 0, calc(var(--s) + 20px)) rotateZ(-45deg) rotateX(-54.7deg); transition: opacity var(--t-fast) var(--ease-out); }
+  a.blk:hover .cap, a.blk:focus-visible .cap { opacity: 1; }
+  h2.note { margin-top: var(--s-6); }
+  .register td, .register th { overflow-wrap: anywhere; }
+  @media (prefers-reduced-motion: reduce) { .blk, .cap { transition: none; } }
+</style>

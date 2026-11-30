@@ -1,0 +1,119 @@
+---
+import Sheet from '../layouts/Sheet.astro';
+import Stamp from '../components/symbols/Stamp.astro';
+
+const today = new Date().toISOString().slice(0, 10);
+const types = [
+  'Question for an expert',
+  'Site issue: a problem in my business',
+  'Asset for review',
+  'Implementation report',
+  'Apply to join a follow-up',
+];
+---
+<Sheet title="Submit an RFI" sheet="RFI" description="Send Ground Zero a question, a site issue, an asset for review or an application to join a follow-up.">
+  <header class="intro">
+    <dl class="cells">
+      <div><dt class="note">RFI NO.</dt><dd class="note">ASSIGNED ON RECEIPT</dd></div>
+      <div><dt class="note">DATE</dt><dd class="note"><time datetime={today}>{today}</time></dd></div>
+      <div><dt class="note">TO:</dt><dd class="note">GROUND ZERO</dd></div>
+    </dl>
+    <h1>Submit an RFI</h1>
+    <p class="lead">Ask an expert a question, report a site issue, send something for review, or apply to join a follow-up. Every RFI is read.</p>
+  </header>
+
+  <form id="rfi-form" class="rfi-form" method="post" action="https://formspree.io/f/PLACEHOLDER">
+    <!-- Replace PLACEHOLDER with the real Formspree form id before launch. -->
+    <input type="hidden" name="_next" value="/rfi/?received=1" />
+    <div class="hp" aria-hidden="true">
+      <label>Leave this field empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="rfi-type">Type</label>
+        <select id="rfi-type" name="type">
+          {types.map((t) => <option>{t}</option>)}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="rfi-subject">Subject</label>
+        <input id="rfi-subject" name="subject" type="text" required maxlength="120" />
+        <span class="err">Δ Add a subject of up to 120 characters.</span>
+      </div>
+
+      <div class="field full">
+        <label for="rfi-description">Description</label>
+        <textarea id="rfi-description" name="description" rows="8" required maxlength="4000"></textarea>
+        <span class="err">Δ Describe the request in up to 4000 characters.</span>
+      </div>
+
+      <div class="field">
+        <label for="rfi-attachment">Attachment link (optional)</label>
+        <input id="rfi-attachment" name="attachment" type="url" inputmode="url" placeholder="https://" />
+        <span class="hint note">Link to a file, such as a shared document. Uploads are not accepted.</span>
+        <span class="err">Δ Enter a full link, starting with https://</span>
+      </div>
+
+      <div class="field">
+        <label for="rfi-email">Respond to</label>
+        <input id="rfi-email" name="email" type="email" required autocomplete="email" />
+        <span class="err">Δ Enter an email address we can reply to.</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn" type="submit">Issue RFI</button>
+    </div>
+  </form>
+
+  <div id="rfi-received" class="received" hidden>
+    <Stamp season="RFI" status="RECEIVED" date={today} size={160} />
+    <h2>RFI received</h2>
+    <p>Your RFI has been received. It will be assigned a number and answered at the address you gave.</p>
+    <a class="link" href="/">Back to the index</a>
+  </div>
+</Sheet>
+
+<script>
+  if (new URLSearchParams(location.search).get('received') === '1') {
+    document.getElementById('rfi-form')?.setAttribute('hidden', '');
+    document.getElementById('rfi-received')?.removeAttribute('hidden');
+  }
+</script>
+
+<style>
+  .cells { display: grid; grid-template-columns: 1fr; gap: var(--s-2); margin: 0 0 var(--s-6); padding: 0; border-top: var(--pen-050) solid var(--ink); }
+  .cells > div { padding: 10px 0; border-bottom: var(--pen-025) solid var(--ink-15); display: grid; gap: 4px; }
+  .cells dt, .cells dd { margin: 0; }
+  .intro { padding-top: var(--s-8); }
+  .intro h1 { font-size: var(--fs-112); margin-bottom: var(--s-3); }
+  .lead { font-family: var(--font-body); font-size: var(--fs-21); line-height: 1.4; max-width: 40ch; margin-bottom: var(--s-8); }
+
+  .rfi-form[hidden], .received[hidden] { display: none; }
+  .grid { display: grid; gap: var(--s-4) var(--s-4); }
+  .full { grid-column: 1 / -1; }
+  .field textarea { border: 0; border-bottom: var(--pen-025) solid var(--ink); background: transparent; padding: 10px 0; resize: vertical; border-radius: 0; }
+  .field textarea:focus { outline: none; border-bottom: var(--pen-070) solid var(--teal); }
+  .hint { color: var(--ink-60); }
+  .err { display: none; color: var(--redline-text); font-size: var(--fs-14); }
+  .field input:user-invalid ~ .err,
+  .field textarea:user-invalid ~ .err { display: block; }
+  .actions { margin-top: var(--s-6); }
+
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  .received { display: grid; justify-items: start; gap: var(--s-2); max-width: 40ch; }
+  .received h2 { font-size: var(--fs-40); }
+
+  @media (min-width: 768px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .cells { grid-template-columns: repeat(3, 1fr); gap: 0; }
+    .cells > div { padding-right: var(--s-2); }
+  }
+  @media (max-width: 767px) {
+    .intro h1 { font-size: var(--fs-64); }
+    .lead { font-size: var(--fs-21); }
+  }
+</style>

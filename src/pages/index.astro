@@ -1,0 +1,131 @@
+---
+import { getEntry } from 'astro:content';
+import Sheet from '../layouts/Sheet.astro';
+import SectionHero from '../components/home/SectionHero.astro';
+import Callout from '../components/symbols/Callout.astro';
+import RevisionDelta from '../components/symbols/RevisionDelta.astro';
+import EpisodeRow from '../components/episode/EpisodeRow.astro';
+import { allEpisodes, floors, guestOf, epHref, isoDate, minutes, seasonCode, revisionSchedule, DEPARTMENTS } from '../lib/data';
+
+const season = await getEntry('seasons', 's01');
+const eps = await floors('s01');
+const released = (await allEpisodes()).filter((e) => e.data.status === 'released');
+const latest = [...released].sort((a, b) => (b.data.releaseDate?.getTime() ?? 0) - (a.data.releaseDate?.getTime() ?? 0))[0];
+const latestGuest = latest ? await guestOf(latest) : undefined;
+const revs = (await revisionSchedule()).slice(-5).reverse();
+---
+<Sheet title="Cover sheet" sheet="G-001" description="Ground Zero: a show about building a business from nothing to its first paying customer, with every claim tested.">
+  <SectionHero />
+
+  <!-- Legend / proof row -->
+  <ul class="legend note" aria-label="Legend">
+    <li><svg width="32" height="8" aria-hidden="true"><path d="M0 4 H32" stroke="currentColor" stroke-width="2" /></svg> Released</li>
+    <li><svg width="32" height="8" aria-hidden="true"><path d="M0 4 H32" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4" /></svg> Upcoming</li>
+    <li><RevisionDelta rev="" size={18} /> Revised by evidence</li>
+    <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M1.5 11 H20.5" stroke="currentColor" /></svg> Episode</li>
+  </ul>
+
+  <!-- 02 Latest -->
+  {latest && (
+    <section class="section" aria-labelledby="latest-h">
+      <p class="note muted">02 — Latest</p>
+      <div class="latest">
+        <div class="thumb">
+          {latest.data.youtubeId
+            ? <img src={`https://i.ytimg.com/vi/${latest.data.youtubeId}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" />
+            : <span class="note muted">Video · YouTube</span>}
+        </div>
+        <div class="info">
+          <div class="meta">
+            <Callout n={latest.data.number} sheet={seasonCode(latest.data.season.id)} size={56} />
+            <span class="note muted">{latest.data.department} · {DEPARTMENTS[latest.data.department]}</span>
+            {latest.data.sample && <span class="note tag-sample">Sample content</span>}
+          </div>
+          <h2 id="latest-h" class="q">{latest.data.question}</h2>
+          <p class="note muted">{latestGuest ? `With ${latestGuest.data.name}` : 'Guest TBC'} · {isoDate(latest.data.releaseDate)} · {minutes(latest.data.duration)}</p>
+          <p class="actions"><a class="btn" href={epHref(latest)}>Watch the episode</a> <a class="link note" href={epHref(latest)}>Read the sheet</a></p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 03 Season register -->
+  <section class="section" aria-labelledby="season-h">
+    <p class="note muted">03 — Season 01</p>
+    <h2 id="season-h" class="head">0 → 1</h2>
+    {season && <p class="objective note"><span class="muted">Objective —</span> {season.data.objective}</p>}
+    <div class="reg"><table class="register"><tbody>{eps.map((ep) => <EpisodeRow ep={ep} />)}</tbody></table></div>
+  </section>
+
+  <!-- 04 Revisions -->
+  <section class="section" aria-labelledby="rev-h">
+    <p class="note muted">04 — Revision schedule</p>
+    <h2 id="rev-h" class="head">Revisions</h2>
+    <div class="reg">
+      <table class="register revs">
+        <thead><tr><th>Rev</th><th>Date</th><th>Description</th><th>Episode</th><th>By</th></tr></thead>
+        <tbody>
+          {revs.map((r) => (
+            <tr>
+              <td class="note">{r.evidence ? <RevisionDelta rev={r.rev} /> : r.rev}</td>
+              <td class="note muted nowrap">{isoDate(r.date)}</td>
+              <td>{r.description}</td>
+              <td class="note nowrap">{r.episode ? <a class="link" href={epHref(r.episode)}>EP {String(r.episode.data.number).padStart(2, '0')}</a> : '—'}</td>
+              <td class="note muted nowrap">{r.by}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p><a class="link note" href="/revisions/">Full revision schedule</a></p>
+  </section>
+
+  <!-- 05 RFI -->
+  <section class="section rfi" aria-labelledby="rfi-h">
+    <p class="note muted">05 — Request for information</p>
+    <h2 id="rfi-h" class="head">Got a problem in your business? Issue an RFI.</h2>
+    <p class="muted">Send us the real problem. The best ones become experiments on the show.</p>
+    <p><a class="btn" href="/rfi/">Issue an RFI</a></p>
+  </section>
+
+  <!-- 06 Newsletter -->
+  <section class="section" aria-labelledby="nl-h">
+    <p class="note muted">06 — Build log</p>
+    <h2 id="nl-h" class="head">Follow the build</h2>
+    <!-- Placeholder Buttondown endpoint: swap in the real newsletter handle before launch. -->
+    <form class="nl" action="https://buttondown.com/api/emails/embed-subscribe/groundzero" method="post">
+      <div class="field">
+        <label for="nl-email">Respond to (email)</label>
+        <input id="nl-email" type="email" name="email" autocomplete="email" required />
+      </div>
+      <button class="btn" type="submit">Subscribe to the build log</button>
+    </form>
+  </section>
+</Sheet>
+
+<style>
+  .legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); padding-block: var(--s-3); border-block: var(--pen-025) solid var(--ink-15); }
+  .legend li { display: inline-flex; align-items: center; gap: 10px; }
+  .head { font-size: var(--fs-64); margin-top: var(--s-2); }
+  .section > .note:first-child { margin-bottom: var(--s-2); }
+  .latest { display: grid; gap: var(--s-6); grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; }
+  .thumb { aspect-ratio: 16 / 9; border: var(--pen-050) dashed var(--ink-60); display: grid; place-items: center; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+  .q { font-size: var(--fs-64); margin-block: var(--s-3); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); margin-top: var(--s-4); }
+  .objective { margin: var(--s-3) 0 var(--s-6); max-width: 80ch; padding-left: var(--s-2); border-left: var(--pen-025) dashed var(--teal); text-transform: none; letter-spacing: .02em; }
+  .reg { container-type: inline-size; margin-block: var(--s-4); }
+  .nowrap { white-space: nowrap; }
+  .revs td { vertical-align: top; }
+  @container (max-width: 600px) {
+    .revs thead { display: none; }
+    .revs tr { display: grid; grid-template-columns: 48px 1fr; column-gap: 12px; padding: 14px 0; border-bottom: var(--pen-025) solid var(--ink-15); }
+    .revs td { border: 0; padding: 2px 0; }
+    .revs td:nth-child(n+2) { grid-column: 2; }
+  }
+  .rfi p { margin-top: var(--s-3); }
+  .nl { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s-4); margin-top: var(--s-4); }
+  .nl .field { flex: 1 1 280px; max-width: 420px; }
+  @media (max-width: 767px) { .latest { grid-template-columns: 1fr; gap: var(--s-4); } }
+</style>

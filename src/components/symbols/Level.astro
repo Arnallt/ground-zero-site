@@ -1,0 +1,7 @@
+---
+/** Level marker on an elevation: ◁ +0.30 */
+interface Props { value: string; label?: string }
+const { value, label } = Astro.props;
+---
+<span class="level note"><svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M1 1 H13 L7 11 Z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 13 H13" stroke="currentColor"/></svg>{value}{label && <span class="muted"> {label}</span>}</span>
+<style>.level { display: inline-flex; align-items: center; gap: 6px; }</style>

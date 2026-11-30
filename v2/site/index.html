@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ground Zero · Business Under Construction</title>
+<meta name="description" content="A founder-led, video-first show. Experts help build a real company, RITON, and every piece of advice is tested and reported back.">
+<meta name="theme-color" content="#0B1C28">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='16' height='32' fill='%23F3F0E8'/><rect x='16' width='16' height='32' fill='%230B1C28'/><path d='M6 24h20M9 24V12h14v12' stroke='%23C2462E' stroke-width='2' fill='none'/></svg>">
+<link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/body.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+@font-face { font-family: "Display"; src: url(fonts/display.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Note"; src: url(fonts/note.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Body"; src: url(fonts/body.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+/* Brand: v1 "Working Drawings" tokens. Advice is the drawing on paper; evidence is the site print (cyanotype negative). */
+:root {
+  --vellum: #F3F0E8; --ink: #0E2433; --ink-60: #4A5A62; --ink-15: #D3D2CC;
+  --night: #0B1C28; --paper: #E8E4D8; --paper-60: #A3ACAE; --paper-15: #24363F;
+  --teal: #1F8A8A; --teal-text: #17696A; --teal-n: #6FD0CB;
+  --red: #C2462E; --red-text: #A63A24; --red-n: #EE8B76;
+  --brass: #B08D57;
+  --f-display: "Display", "Arial Narrow", sans-serif;
+  --f-note: "Note", ui-monospace, monospace;
+  --f-body: "Body", system-ui, sans-serif;
+  --gut: clamp(20px, 4vw, 64px);
+  --ease-out: cubic-bezier(.22,1,.36,1);
+
+  --sc-canvas: var(--vellum); --sc-surface: var(--vellum);
+  --sc-ink: var(--ink); --sc-ink-soft: var(--ink-60);
+  --sc-accent: var(--teal); --sc-accent-ink: var(--vellum);
+  --sc-font-display: var(--f-display); --sc-font-text: var(--f-body);
+}
+html, body { font-weight: 400; }
+body { background: var(--vellum); color: var(--ink); }
+h1, h2, h3, p, ol, ul, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: 12px; z-index: 50; background: var(--ink); color: var(--vellum); padding: 12px 16px; font: 13px var(--f-note); text-decoration: none; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+/* ---------- type ---------- */
+.hl, .h2 { font-family: var(--f-display); text-transform: uppercase; font-weight: 400; letter-spacing: -0.005em; text-wrap: balance; }
+.hl { font-size: clamp(2.6rem, 1rem + 4.4vw, 4.6rem); line-height: .94; max-width: 13ch; }
+.h2 { font-size: clamp(1.9rem, 1rem + 2.6vw, 3.2rem); line-height: .98; max-width: 16ch; }
+.note { font: 400 11px/1.5 var(--f-note); letter-spacing: .12em; text-transform: uppercase; }
+.lede { font-size: clamp(1.05rem, .95rem + .45vw, 1.3rem); line-height: 1.45; max-width: 36ch; text-wrap: pretty; }
+.body { font-size: 1rem; line-height: 1.55; max-width: 44ch; text-wrap: pretty; }
+.sample { display: inline-block; border: 1px dashed currentColor; padding: 2px 6px; margin-left: 8px; }
+.adv .muted { color: var(--ink-60); }
+.evi .muted { color: var(--paper-60); }
+
+/* ---------- the split stage ---------- */
+.stage { height: 100svh; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; background: var(--vellum); }
+.stage > .ground { position: absolute; inset: 0; background: var(--night); clip-path: inset(0 0 0 50%); }
+.pane { position: relative; padding: 96px var(--gut) 88px; display: flex; flex-direction: column; min-width: 0; }
+.adv { color: var(--ink); }
+.evi { color: var(--paper); }
+.seam { position: absolute; top: 0; bottom: 0; left: 50%; width: 9px; margin-left: -4px; pointer-events: none; z-index: 3;
+  background: repeating-linear-gradient(to bottom, var(--brass) 0 1px, transparent 1px 48px) center / 9px 100% no-repeat; opacity: .9; }
+.seam .side { position: absolute; top: 28px; white-space: nowrap; }
+.seam .l { right: 18px; color: var(--ink-60); }
+.seam .r { left: 18px; color: var(--paper-60); }
+.seam .tag { position: absolute; bottom: 28px; left: 4px; transform: translateX(-50%); background: var(--vellum); color: var(--ink); border: 1px solid var(--ink); padding: 7px 12px; white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .stage { grid-template-columns: 1fr; grid-template-rows: var(--cut, 50%) 1fr; }
+  .stage > .ground { clip-path: inset(var(--cut, 50%) 0 0 0); }
+  .pane { padding: 56px var(--gut) 20px; }
+  .evi { padding-top: 40px; padding-bottom: 28px; }
+  .seam { top: var(--cut, 50%); bottom: auto; left: 0; right: 0; width: auto; height: 9px; margin: -4px 0 0;
+    background: repeating-linear-gradient(to right, var(--brass) 0 1px, transparent 1px 40px) center / 100% 9px no-repeat; }
+  .seam .side { top: auto; }
+  .seam .l { left: var(--gut); right: auto; bottom: 14px; }
+  .seam .r { left: var(--gut); top: 14px; display: none; }
+  .seam .tag { left: auto; right: var(--gut); bottom: auto; top: 4px; transform: translateY(-50%); }
+}
+
+/* ---------- 1 · promise ---------- */
+.promise .adv { justify-content: flex-end; }
+.promise .evi { justify-content: flex-start; gap: 36px; }
+.promise .evi .hl { margin-top: 12vh; }
+.mark { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); z-index: 4; background: var(--vellum); border: 1px solid var(--ink); padding: 10px 16px 8px; text-align: center; color: var(--ink); }
+.mark b { display: block; font: 500 30px/0.9 var(--f-display); letter-spacing: .02em; font-weight: 500; }
+.mark span { display: block; margin-top: 6px; font: 9px/1 var(--f-note); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-60); }
+.promise .seam .side { top: auto; bottom: 28px; }
+.cta { display: inline-flex; align-items: center; gap: 14px; min-height: 48px; padding: 0 22px; border: 1px solid var(--paper); color: var(--paper); text-decoration: none; font: 12px var(--f-note); letter-spacing: .12em; text-transform: uppercase; align-self: flex-start;
+  transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out); }
+.cta::after { content: ""; width: 22px; height: 1px; background: currentColor; transition: transform 320ms var(--ease-out); transform-origin: left; }
+.cta:hover { background: var(--paper); color: var(--night); }
+.cta:hover::after { transform: scaleX(1.6); }
+@media (max-width: 860px) {
+  .promise .adv { padding-bottom: 28px; }
+  .promise .evi .hl { margin-top: 0; }
+  .promise .evi { gap: 24px; }
+  .mark { top: 14px; padding: 8px 12px 6px; }
+  .mark b { font-size: 22px; }
+  .promise .seam .side { display: none; }
+}
+
+/* ---------- 2 · season ---------- */
+.season .adv { gap: 22px; }
+.floors { display: grid; gap: 0; margin-top: 8px; counter-reset: f; }
+.floors li { display: grid; grid-template-columns: 46px 1fr auto; align-items: baseline; gap: 12px; padding: 7px 0; border-top: 1px solid var(--ink-15); color: var(--ink-60); transition: color 220ms var(--ease-out); }
+.floors li .q { font-size: .95rem; line-height: 1.3; }
+.floors li .st { display: inline-flex; align-items: center; gap: 8px; }
+.floors li .st::before { content: ""; width: 18px; border-top: 1px dashed currentColor; }
+.floors li.rel .st::before { border-top-style: solid; border-top-width: 2px; color: var(--teal); }
+.floors li.on { color: var(--ink); }
+.floors li.on .q { color: var(--ink); }
+.film { position: absolute; inset: 0; }
+.season .film img, .season .film video { object-fit: contain; }
+.season .evi { padding: 0; }
+@media (max-width: 860px) {
+  .season { --cut: 44%; }
+  .season .adv { gap: 10px; }
+  .season .adv .body { display: none; }
+  .floors { position: relative; min-height: 4.6em; border-top: 1px solid var(--ink-15); }
+  .floors li { position: absolute; inset: 0 0 auto; opacity: 0; border: 0; grid-template-columns: 40px 1fr; transition: opacity 220ms var(--ease-out); }
+  .floors li .st { grid-column: 2; }
+  .floors li.on { opacity: 1; }
+  .floors li .q { font-size: 1.1rem; }
+  .season .film img, .season .film video { object-fit: cover; }
+}
+
+/* ---------- 3 · in the room ---------- */
+.slot { display: grid; flex: 1; }
+.slot > * { grid-area: 1 / 1; align-self: start; display: flex; flex-direction: column; gap: 20px; }
+.room .slot > :last-child { align-self: end; }
+.sheet { border: 1px solid var(--paper-60); max-width: 520px; }
+.sheet > * { padding: 14px 18px; }
+.sheet > * + * { border-top: 1px solid var(--paper-15); }
+.sheet header { display: flex; justify-content: space-between; gap: 12px; }
+.sheet ol { counter-reset: a; display: grid; gap: 10px; }
+.sheet ol li { counter-increment: a; display: grid; grid-template-columns: 28px 1fr; line-height: 1.4; }
+.sheet ol li::before { content: counter(a, decimal-leading-zero); font: 11px/1.9 var(--f-note); color: var(--paper-60); }
+.sheet .metric { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+@media (max-width: 860px) {
+  .room { --cut: 46%; }
+  .room .adv .body { font-size: .95rem; }
+  .room .slot > :last-child { align-self: start; }
+  .sheet > * { padding: 10px 14px; }
+  .sheet .hyp { display: none; }
+  .sheet ol li { font-size: .92rem; }
+}
+
+/* ---------- 4 · the wait (authored silence) ---------- */
+.wait .stage, .rituals .stage { position: relative; }
+.wait .adv { justify-content: flex-end; align-items: flex-end; text-align: right; }
+.wait .evi { justify-content: flex-start; }
+.wait .evi .h2 { margin-top: 18vh; }
+
+/* ---------- 5 · results (peak) ---------- */
+.results .adv { gap: 22px; }
+.advice { display: grid; gap: 26px; margin-top: 10px; }
+.advice li { display: grid; grid-template-columns: 34px 1fr; column-gap: 8px; row-gap: 8px; }
+.advice .ix { font: 13px/1.6 var(--f-note); color: var(--ink-60); }
+.advice .t { font-size: clamp(1.1rem, .9rem + .7vw, 1.45rem); line-height: 1.35; max-width: 30ch; }
+.advice .t span { position: relative; }
+.verdict { grid-column: 2; display: flex; gap: 10px; align-items: center; opacity: 0; }
+.verdict::before { content: ""; width: 28px; border-top: 2px solid currentColor; }
+.verdict.held { color: var(--teal-text); }
+.verdict.untested { color: var(--ink-60); }
+.verdict.untested::before { border-top: 1px dashed currentColor; }
+.verdict.revised { margin-top: 16px; color: var(--red-text); font: 400 1.05rem/1.4 var(--f-body); letter-spacing: 0; text-transform: none; max-width: 34ch; }
+.verdict.revised::before { display: none; }
+.results .evi { gap: 26px; }
+.res { display: grid; gap: 6px; }
+.res .fig { font: 400 clamp(2.4rem, 1.4rem + 3vw, 4rem)/1 var(--f-display); display: flex; align-items: baseline; gap: 12px; }
+.res .fig small { font: 11px var(--f-note); letter-spacing: .12em; text-transform: uppercase; color: var(--paper-60); }
+.res.held .note { color: var(--teal-n); }
+.res.rev .note { color: var(--red-n); }
+.res .body { color: var(--paper-60); }
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; overflow: visible; }
+.ink path { fill: none; stroke: var(--red); stroke-linecap: round; stroke-linejoin: round; }
+.ink .pen { stroke-width: 2; }
+.ink .strike { stroke-width: 2.5; }
+.ink .cloud { stroke-width: 1.6; }
+.ink .delta path { fill: var(--vellum); stroke-width: 1.6; }
+.ink .delta text { font: 12px var(--f-note); fill: var(--red-text); text-anchor: middle; }
+@media (max-width: 860px) {
+  .results { --cut: 52%; }
+  .results .adv { gap: 10px; }
+  .advice { gap: 22px; margin-top: 0; }
+  .advice li { grid-template-columns: 24px 1fr; row-gap: 4px; }
+  .advice .t { font-size: 1rem; }
+  .verdict.revised { font-size: .92rem; }
+  .results .evi { gap: 12px; }
+  .results .evi .h2 { display: none; }
+  .res .fig { font-size: 2.1rem; }
+  .res .body { font-size: .88rem; line-height: 1.4; }
+}
+
+/* ---------- 6 · rituals ---------- */
+.rituals .stage { height: auto; min-height: 130svh; }
+.rituals .pane { padding-top: 18svh; padding-bottom: 18svh; gap: 22px; }
+.rituals .evi { padding-top: 30svh; }
+.drawing { margin-top: 28px; width: min(100%, 440px); }
+.drawing svg { width: 100%; height: auto; overflow: visible; }
+.drawing .ln { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.drawing .dash { stroke-dasharray: 5 4; }
+.adv .drawing { color: var(--ink); }
+.evi .drawing { color: var(--paper); }
+.blk { fill: rgba(176,141,87,.14); stroke: var(--brass); stroke-width: 1.3; }
+.blk.top { fill: rgba(176,141,87,.30); }
+.drop { transform: translateY(calc(-170px * (1 - clamp(0, (var(--sc-p, 1) - 0.3) / 0.25, 1)))); }
+@media (max-width: 860px) {
+  .rituals .stage { grid-template-rows: auto auto; min-height: 0; }
+  .rituals .stage > .ground { display: none; }
+  .rituals .evi { background: var(--night); padding-top: 72px; }
+  .rituals .adv { padding-bottom: 64px; }
+  .rituals .pane { padding-top: 72px; }
+  .rituals .seam { display: none; }
+}
+
+/* ---------- 7 · close: the divider sweeps, evidence takes the page ---------- */
+.close .stage { --k: clamp(0, (var(--sc-p, 1) - 0.06) / 0.5, 1); }
+.close:focus-within .stage { --k: 1; }
+.close .stage > .ground { clip-path: inset(0 0 0 calc(50% - 50% * var(--k))); z-index: 1; display: flex; flex-direction: column; justify-content: center; padding: 96px var(--gut) 40px; color: var(--paper); }
+.close .seam { transform: translateX(calc(-50vw * var(--k))); opacity: calc(1 - var(--k)); }
+.close .adv { justify-content: center; opacity: calc(1 - var(--k) * 1.4); transform: translateX(calc(-30vw * var(--k))); }
+.close .ground .h2 { font-size: clamp(2.4rem, 1rem + 4.6vw, 5.4rem); max-width: 14ch; }
+.close .ground .lede { margin-top: 22px; color: var(--paper-60); }
+.close .actions { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: 36px; }
+.platforms { display: flex; gap: 18px; flex-wrap: wrap; color: var(--paper-60); }
+.platforms span { display: inline-flex; gap: 8px; align-items: center; }
+.platforms span::before { content: ""; width: 14px; border-top: 1px dashed currentColor; }
+.foot { position: absolute; left: var(--gut); right: var(--gut); bottom: 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--paper-60); border-top: 1px solid var(--paper-15); padding-top: 14px; }
+.foot b { font: 500 18px/1 var(--f-display); color: var(--paper); letter-spacing: .03em; }
+@media (max-width: 860px) {
+  .close .stage > .ground { clip-path: inset(calc(50% - 50% * var(--k)) 0 0 0); padding-top: 64px; justify-content: flex-start; }
+  .close .seam { transform: translateY(calc(-50svh * var(--k))); }
+  .close .adv { transform: translateY(calc(-20svh * var(--k))); }
+  .close .ground .h2 { margin-top: 12svh; }
+  .foot { bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .close .stage { --k: 1; }
+  .drop { transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#watch">Skip to watch and listen</a>
+
+<main id="top">
+
+  <!-- 1 · PROMISE -->
+  <section class="promise" data-sc-act="pin" data-sc-span="1.4" aria-labelledby="h-promise">
+    <div data-sc-stage class="stage">
+      <div class="ground" aria-hidden="true"></div>
+      <h1 id="h-promise" class="sr-only">Ground Zero. Most business shows ask experts how they built it. Ground Zero asks them to help build one.</h1>
+      <div class="pane adv">
+        <p class="hl" aria-hidden="true" data-sc-cue="0 0.82 0" data-sc-kinetic="lines">Most shows ask experts how they built it.</p>
+      </div>
+      <div class="pane evi">
+        <p class="hl" aria-hidden="true" data-sc-cue="0 0.82 0" data-sc-kinetic="lines">Ground Zero asks them to help build one.</p>
+        <a class="cta" href="#watch" data-sc-cue="0 0.82 0">Watch Episode 01</a>
+      </div>
+      <p class="mark" aria-hidden="true"><b>GROUND ZERO</b><span>Business under construction</span></p>
+      <div class="seam" aria-hidden="true"><span class="side l note">Advice</span><span class="side r note">Evidence</span></div>
+    </div>
+  </section>
+
+  <!-- 2 · SEASON: the one scrub. Film rendered with Remotion (v2/film). -->
+  <section class="season" data-sc-act="scrub" data-sc-span="2.4" data-sc-dwell="0.2" aria-labelledby="h-season">
+    <div data-sc-stage class="stage">
+      <div class="ground" aria-hidden="true"></div>
+      <div class="pane adv">
+        <p class="note muted">Season 01 · 0 → 1</p>
+        <h2 id="h-season" class="h2">Can we turn what we’ve built into a real business?</h2>
+        <p class="body muted">RITON is an employee-insights product with no paying customers yet. Each episode, one expert works on one question. The season ends when someone pays.</p>
+        <ol class="floors" aria-label="Season 01 episodes">
+          <li class="rel"><span class="note">EP01</span><span class="q">Who would actually pay for this?</span><span class="st note">Released</span></li>
+          <li><span class="note">EP02</span><span class="q">How do you make people care about what you’re building?</span><span class="st note">Upcoming</span></li>
+          <li><span class="note">EP03</span><span class="q">Can posting on LinkedIn actually build a business?</span><span class="st note">Upcoming</span></li>
+          <li><span class="note">EP04</span><span class="q">How do you get people talking about your business?</span><span class="st note">Upcoming</span></li>
+          <li><span class="note">EP05</span><span class="q">How do you get into rooms you’re not invited to?</span><span class="st note">Upcoming</span></li>
+          <li><span class="note">EP06</span><span class="q">Can you get customers by messaging strangers?</span><span class="st note">Upcoming</span></li>
+          <li><span class="note">EP07</span><span class="q">What makes someone say yes?</span><span class="st note">Upcoming</span></li>
+          <li><span class="note">EP08</span><span class="q">How much should you charge?</span><span class="st note">Upcoming</span></li>
+          <li><span class="note">EP09</span><span class="q">What should a founder actually spend their time on?</span><span class="st note">Upcoming</span></li>
+          <li><span class="note">EP10</span><span class="q">Can we get someone to pay for this?</span><span class="st note">Upcoming</span></li>
+          <li><span class="note">EP11</span><span class="q">0 → 1: did we make it?</span><span class="st note">Finale</span></li>
+        </ol>
+      </div>
+      <div class="pane evi">
+        <div class="film">
+          <picture>
+            <source media="(max-width: 860px)" srcset="assets/rise-poster-m.webp">
+            <img class="sc-stage__poster" src="assets/rise-poster.webp" alt="Section drawing of RITON as a building: Episode 01 is the one solid floor, ten dashed floors above it, a tower crane beside it.">
+          </picture>
+          <video data-sc-scrub data-sc-src="assets/rise.mp4" data-sc-src-mobile="assets/rise-m.mp4" muted playsinline aria-hidden="true"></video>
+        </div>
+      </div>
+      <div class="seam" aria-hidden="true"><span class="side l note">Advice</span><span class="side r note">Evidence</span><span class="tag note">The season</span></div>
+    </div>
+  </section>
+
+  <!-- 3 · IN THE ROOM -->
+  <section class="room" data-sc-act="pin" data-sc-span="2.2" aria-labelledby="h-room">
+    <div data-sc-stage class="stage">
+      <div class="ground" aria-hidden="true"></div>
+      <div class="pane adv">
+        <div class="slot">
+          <div data-sc-cue="0 0.48 0 0.25">
+            <p class="note muted">EP01 · The challenge <span class="sample">Sample content</span></p>
+            <h2 id="h-room" class="h2" data-sc-kinetic="lines">Who would actually pay for this?</h2>
+          </div>
+          <div data-sc-cue="0.42 1 0.2 0.02">
+            <p class="note muted">The working session</p>
+            <p class="lede">Guests aren’t here to talk about their careers. They work on RITON: a customer-research specialist builds an ideal customer profile and an interview framework with the host, on camera.</p>
+          </div>
+        </div>
+      </div>
+      <div class="pane evi">
+        <div class="slot">
+          <div data-sc-cue="0 0.48 0 0.25">
+            <p class="note muted">Starting point</p>
+            <p class="lede">An early-stage employee-insights product. No paying customers yet.</p>
+          </div>
+          <div data-sc-cue="0.42 1 0.15 0.02">
+            <div class="sheet" data-sc-reveal="down" data-sc-reveal-at="0.44 0.74">
+              <header><span class="note">Experiment · EP01</span><span class="note muted">Agreed on air</span></header>
+              <p class="hyp body">Speak to a targeted group of potential customers and find recurring needs, buying motivations and objections.</p>
+              <ol>
+                <li>Recruit 20 HR leads at 50 to 500 person companies</li>
+                <li>Run the guest’s interview script</li>
+                <li>Tag needs, motivations and objections</li>
+              </ol>
+              <p class="metric"><span class="note muted">Measured by</span><span>Recurring needs found in 3+ interviews</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="seam" aria-hidden="true"><span class="side l note">Advice</span><span class="side r note">Evidence</span><span class="tag note">In the room</span></div>
+    </div>
+  </section>
+
+  <!-- 4 · THE WAIT: authored silence before the peak -->
+  <section class="wait" aria-label="The follow-up">
+    <div class="stage">
+      <div class="ground" aria-hidden="true"></div>
+      <div class="pane adv"><p class="note muted" data-sc-in>The guest leaves. The advice stays on paper.</p></div>
+      <div class="pane evi"><p class="h2" data-sc-in>Three to six weeks later, we report back.</p></div>
+      <div class="seam" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- 5 · RESULTS: the peak. Signature move: the redline crosses the seam. -->
+  <section class="results" id="results" data-sc-act="pin" data-sc-span="3.6" aria-labelledby="h-results">
+    <div data-sc-stage class="stage">
+      <div class="ground" aria-hidden="true"></div>
+      <div class="pane adv">
+        <p class="note muted">EP01 advice · Customer research <span class="sample">Sample content</span></p>
+        <ol class="advice">
+          <li id="a1"><span class="ix">1</span><p class="t"><span>Interview people who already pay to solve the problem, not people who might.</span></p><p class="verdict held note">Held</p></li>
+          <li id="a2"><span class="ix">2</span><p class="t"><span>Ask about the last time it happened, never about the future.</span></p><p class="verdict untested note">Not tested this round</p></li>
+          <li id="a3"><span class="ix">3</span><p class="t"><span>Twenty conversations before writing a line of copy.</span></p><p class="verdict revised">Revised by evidence: twelve was enough.</p></li>
+        </ol>
+      </div>
+      <div class="pane evi">
+        <div data-sc-cue="0 1 0 0.02">
+          <p class="note muted">Follow-up · 24 Nov 2026</p>
+          <h2 id="h-results" class="h2">What happened when we used it.</h2>
+        </div>
+        <div class="res held" data-sc-cue="0.1 1 0.12 0.02">
+          <p class="note">Advice 1 · Held</p>
+          <p class="fig"><span data-sc-count="0 14" data-sc-count-at="0.12 0.26">0</span><small>of 20 interviews done</small></p>
+          <p class="body">Buyers already paying for an HR survey tool gave the sharpest objections.</p>
+        </div>
+        <div class="res rev" id="r3" data-sc-cue="0.3 1 0.12 0.02">
+          <p class="note">Advice 3 · Revised</p>
+          <p class="fig"><span data-sc-count="20 12" data-sc-count-at="0.32 0.46">20</span><small>interviews needed</small></p>
+          <p class="body">Patterns repeated after twelve. The rest were cut to start messaging sooner.</p>
+        </div>
+      </div>
+      <svg class="ink" aria-hidden="true">
+        <path class="pen"/><g class="strikes"></g><path class="cloud"/>
+        <g class="delta"><path d="M0 -13 L12 9 H-12 Z"/><text y="6">A</text></g>
+      </svg>
+      <div class="seam" aria-hidden="true"><span class="side l note">Advice</span><span class="side r note">Evidence</span><span class="tag note">The follow-up</span></div>
+    </div>
+  </section>
+
+  <!-- 6 · RITUALS: parallax layers -->
+  <section class="rituals" data-sc-act="flow" aria-label="Guest rituals">
+    <div class="stage">
+      <div class="ground" aria-hidden="true"></div>
+      <div class="pane adv">
+        <p class="note muted" data-sc-in>The blueprint wall</p>
+        <h2 class="h2" data-sc-in>The blueprint represents the idea.</h2>
+        <p class="body muted" data-sc-in>Every guest draws an original blueprint of something they believe matters when building a business. A framework, a metaphor, a machine that turns attention into customers. It doesn’t need to look like a business diagram.</p>
+        <figure class="drawing" data-sc-parallax="-0.06" aria-label="Sketch of a guest blueprint: a hopper of attention feeding two gears that turn out customers.">
+          <svg viewBox="0 0 440 260" role="img" aria-label="A machine that turns attention into customers">
+            <path class="ln" d="M40 30 H150 L118 92 H72 Z"/><path class="ln dash" d="M60 12 v12 M95 6 v18 M130 12 v12"/>
+            <path class="ln" d="M95 92 V128"/>
+            <circle class="ln" cx="150" cy="168" r="40"/><circle class="ln" cx="150" cy="168" r="10"/>
+            <circle class="ln" cx="234" cy="150" r="30"/><circle class="ln" cx="234" cy="150" r="8"/>
+            <path class="ln" d="M95 128 Q100 160 120 168"/>
+            <path class="ln" d="M264 150 H330"/><rect class="ln" x="330" y="128" width="64" height="44"/>
+            <path class="ln dash" d="M330 196 H394 M362 172 V220"/>
+            <text x="330" y="244" font-family="Note" font-size="9" letter-spacing="1.5" fill="currentColor">CUSTOMERS</text>
+            <text x="40" y="22" font-family="Note" font-size="9" letter-spacing="1.5" fill="currentColor" dy="-10">ATTENTION</text>
+          </svg>
+        </figure>
+      </div>
+      <div class="pane evi">
+        <p class="note muted" data-sc-in>The sculpture</p>
+        <h2 class="h2" data-sc-in>The block represents the person who contributed it.</h2>
+        <p class="body muted" data-sc-in>Each guest signs an acrylic building block and adds it to a sculpture in the studio. It starts small and grows with every episode.</p>
+        <figure class="drawing" aria-label="Isometric drawing of acrylic blocks, with a new signed block being lowered onto the stack.">
+          <svg viewBox="0 0 440 300" role="img" aria-label="A stack of acrylic blocks with one more arriving">
+            <g>
+              <path class="blk" d="M120 220 l60 -30 l60 30 l-60 30 z"/><path class="blk" d="M120 220 v30 l60 30 v-30 z M240 220 v30 l-60 30 v-30 z"/>
+              <path class="blk" d="M240 220 l60 -30 l60 30 l-60 30 z"/><path class="blk" d="M240 220 v30 l60 30 v-30 z M360 220 v30 l-60 30 v-30 z"/>
+              <path class="blk top" d="M180 190 l60 -30 l60 30 l-60 30 z"/><path class="blk" d="M180 190 v30 l60 30 v-30 z M300 190 v30 l-60 30 v-30 z"/>
+            </g>
+            <g class="drop"><g>
+              <path class="blk top" d="M180 160 l60 -30 l60 30 l-60 30 z"/>
+              <path class="blk" d="M180 160 v30 l60 30 v-30 z M300 160 v30 l-60 30 v-30 z"/>
+              <path d="M222 176 q8 -10 14 0 t16 -2" fill="none" stroke="var(--paper)" stroke-width="1"/>
+            </g></g>
+          </svg>
+        </figure>
+      </div>
+      <div class="seam" aria-hidden="true"><span class="side l note">Advice</span><span class="side r note">Evidence</span></div>
+    </div>
+  </section>
+
+  <!-- 7 · CLOSE: the seam sweeps away; evidence takes the page -->
+  <section class="close" id="watch" data-sc-act="pin" data-sc-span="1.2" aria-labelledby="h-close">
+    <div data-sc-stage class="stage">
+      <div class="pane adv"><p class="h2">That’s the advice.</p></div>
+      <div class="ground">
+        <p class="note muted" style="color:var(--paper-60)">Season 01 · In progress</p>
+        <h2 id="h-close" class="h2" style="margin-top:14px">Episode 01 is out, results and all.</h2>
+        <p class="lede">Watch the advice being given, then the follow-up where we say what happened. A new floor goes up every few weeks.</p>
+        <div class="actions">
+          <a class="cta" href="#watch">Watch Episode 01</a>
+          <p class="platforms note"><span>YouTube</span><span>Spotify</span><span>Apple Podcasts</span><span style="color:var(--paper)">Links TBC</span></p>
+        </div>
+        <footer class="foot note"><b>GROUND ZERO</b><span>Business under construction · Following RITON from zero to one</span></footer>
+      </div>
+      <div class="seam" aria-hidden="true"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+/* Bespoke page code: the season list follows the film, and the redline (signature move). Engine untouched. */
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clamp01 = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var ease = function (x) { x = clamp01(x); return reduce ? (x >= 0.5 ? 1 : 0) : 1 - Math.pow(1 - x, 3); };
+  var win = function (p, a, b) { return ease((p - a) / (b - a)); };
+  var prog = function (el) { return parseFloat(el.style.getPropertyValue('--sc-p')) || 0; };
+
+  // ---- season: highlight the floor the film is drawing (frame map mirrors v2/film floorStart) ----
+  var season = document.querySelector('.season');
+  var rows = season.querySelectorAll('.floors li');
+  var video = season.querySelector('video');
+  var lastOn = -1;
+  function syncSeason() {
+    var frame = video && video.readyState > 1 && video.currentTime > 0 ? video.currentTime * 30 : prog(season) * 240;
+    var on = 0;
+    for (var i = 0; i < rows.length; i++) if (frame >= 52 + i * 13 + 6) on = i;
+    if (on !== lastOn) { if (lastOn >= 0) rows[lastOn].classList.remove('on'); rows[on].classList.add('on'); lastOn = on; }
+  }
+
+  // ---- results: the redline ----
+  var act = document.getElementById('results');
+  var stage = act.querySelector('[data-sc-stage]');
+  var svg = act.querySelector('.ink');
+  var pen = svg.querySelector('.pen'), cloud = svg.querySelector('.cloud'), strikesG = svg.querySelector('.strikes'), delta = svg.querySelector('.delta');
+  var target = act.querySelector('#a3 .t span'), source = act.querySelector('#r3 .fig span');
+  var vHeld = act.querySelector('.verdict.held'), vUn = act.querySelector('.verdict.untested'), vRev = act.querySelector('.verdict.revised');
+  var strikes = [], L = {};
+
+  function scallops(x, y, w, h, r) {
+    // revision cloud: clockwise around the box, every arc bulging outward
+    var d = 'M' + x + ' ' + y, n, i, s;
+    n = Math.max(2, Math.round(w / (r * 2))); s = w / n; for (i = 1; i <= n; i++) d += ' A' + r + ' ' + r + ' 0 0 1 ' + (x + s * i) + ' ' + y;
+    n = Math.max(2, Math.round(h / (r * 2))); s = h / n; for (i = 1; i <= n; i++) d += ' A' + r + ' ' + r + ' 0 0 1 ' + (x + w) + ' ' + (y + s * i);
+    n = Math.max(2, Math.round(w / (r * 2))); s = w / n; for (i = 1; i <= n; i++) d += ' A' + r + ' ' + r + ' 0 0 1 ' + (x + w - s * i) + ' ' + (y + h);
+    n = Math.max(2, Math.round(h / (r * 2))); s = h / n; for (i = 1; i <= n; i++) d += ' A' + r + ' ' + r + ' 0 0 1 ' + x + ' ' + (y + h - s * i);
+    return d;
+  }
+  function dash(el) { var l = el.getTotalLength(); el.style.strokeDasharray = l + ' ' + l; return l; }
+
+  function layout() {
+    var S = stage.getBoundingClientRect();
+    var range = document.createRange(); range.selectNodeContents(target);
+    var lines = Array.prototype.filter.call(range.getClientRects(), function (r) { return r.width > 2; });
+    // merge rects that sit on the same line
+    var merged = [];
+    lines.forEach(function (r) { var m = merged[merged.length - 1]; if (m && Math.abs(m.top - r.top) < 4) { m.right = Math.max(m.right, r.right); m.left = Math.min(m.left, r.left); } else merged.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom }); });
+    var src = source.getBoundingClientRect();
+    var last = merged[merged.length - 1];
+    var mobile = innerWidth <= 860;
+    var sx = (mobile ? src.right + 10 : src.left - 14) - S.left, sy = src.top + src.height / 2 - S.top;
+    var ex = last.right + 10 - S.left, ey = (last.top + last.bottom) / 2 - S.top;
+    var W = S.width - 14;
+    var c1x = mobile ? W : sx - (sx - ex) * 0.35, c1y = mobile ? sy - 60 : sy - 80;
+    var c2x = mobile ? W : ex + 90, c2y = mobile ? ey + 60 : ey + 10;
+    if (mobile) {
+      // phone: a drafted leader up the right margin, so the pen never crosses the evidence text
+      var lab = act.querySelector('#r3 .note').getBoundingClientRect();
+      var lx = lab.right + 10 - S.left, ly = (lab.top + lab.bottom) / 2 - S.top, R = 10;
+      pen.setAttribute('d', 'M' + lx + ' ' + ly + ' H' + (W - R) + ' Q' + W + ' ' + ly + ' ' + W + ' ' + (ly - R) + ' V' + (ey + R) + ' Q' + W + ' ' + ey + ' ' + (W - R) + ' ' + ey + ' H' + ex);
+    } else pen.setAttribute('d', 'M' + sx + ' ' + sy + ' C' + c1x + ' ' + c1y + ' ' + c2x + ' ' + c2y + ' ' + ex + ' ' + ey);
+    L.pen = dash(pen);
+    strikesG.innerHTML = '';
+    strikes = merged.slice().reverse().map(function (r, i) {
+      var y = (r.top + r.bottom) / 2 - S.top + 1;
+      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('class', 'strike');
+      // last line is struck right to left, continuing the pen; earlier lines left to right
+      p.setAttribute('d', i === 0 ? 'M' + (r.right + 10 - S.left) + ' ' + y + ' L' + (r.left - 4 - S.left) + ' ' + (y + 1.5) : 'M' + (r.left - 4 - S.left) + ' ' + y + ' L' + (r.right + 6 - S.left) + ' ' + (y - 1.5));
+      strikesG.appendChild(p);
+      return { el: p, len: dash(p) };
+    });
+    var box = target.parentNode.getBoundingClientRect();
+    var bx = Math.min.apply(null, merged.map(function (m) { return m.left; })) - 12 - S.left;
+    var bw = Math.max.apply(null, merged.map(function (m) { return m.right; })) - S.left + 12 - bx;
+    var by = box.top - 10 - S.top, bh = box.height + 20;
+    cloud.setAttribute('d', scallops(bx, by, bw, bh, 9));
+    L.cloud = dash(cloud);
+    delta.setAttribute('transform', 'translate(' + (bx + bw + 4) + ' ' + (by - 4) + ')');
+    draw(true);
+  }
+
+  var lastP = -1;
+  function draw(force) {
+    var p = prog(act);
+    if (!force && p === lastP) return; lastP = p;
+    vHeld.style.opacity = win(p, 0.2, 0.28);
+    vUn.style.opacity = win(p, 0.26, 0.34);
+    pen.style.strokeDashoffset = L.pen * (1 - win(p, 0.5, 0.66));
+    var n = strikes.length || 1;
+    strikes.forEach(function (s, i) { var a = 0.66 + (0.08 / n) * i; s.el.style.strokeDashoffset = s.len * (1 - win(p, a, a + 0.08 / n)); });
+    cloud.style.strokeDashoffset = L.cloud * (1 - win(p, 0.73, 0.85));
+    var d = win(p, 0.84, 0.89);
+    delta.style.opacity = d;
+    delta.style.transformBox = 'fill-box';
+    vRev.style.opacity = win(p, 0.87, 0.95);
+    vRev.style.transform = reduce ? 'none' : 'translateY(' + (1 - win(p, 0.87, 0.95)) * 6 + 'px)';
+  }
+
+  var live = { season: false, results: false };
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { live[e.target === season ? 'season' : 'results'] = e.isIntersecting; }); });
+  io.observe(season); io.observe(act);
+  (function loop() { if (live.season) syncSeason(); if (live.results) draw(); requestAnimationFrame(loop); })();
+
+  var t; addEventListener('resize', function () { clearTimeout(t); t = setTimeout(layout, 120); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(layout);
+})();
+</script>
+</body>
+</html>

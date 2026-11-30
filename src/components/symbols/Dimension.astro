@@ -1,0 +1,16 @@
+---
+/** Dimension string: |←— LABEL VALUE —→| */
+interface Props { label?: string; value: string; class?: string }
+const { label, value, class: cls } = Astro.props;
+---
+<span class:list={['dim note', cls]}>
+  <span class="line" aria-hidden="true"></span>
+  <span class="txt">{label && <span class="muted">{label} </span>}{value}</span>
+  <span class="line" aria-hidden="true"></span>
+</span>
+<style>
+  .dim { display: flex; align-items: center; gap: 10px; color: inherit; }
+  .line { flex: 1; min-width: 16px; height: 9px; position: relative; border-inline: var(--pen-025) solid currentColor; }
+  .line::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; border-top: var(--pen-025) solid currentColor; }
+  .txt { white-space: nowrap; }
+</style>

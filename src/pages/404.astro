@@ -1,0 +1,23 @@
+---
+import Sheet from '../layouts/Sheet.astro';
+---
+<Sheet title="Not on drawing" sheet="—" description="This sheet is not in the drawing set.">
+  <div class="void">
+    <h1>NOT YET BUILT</h1>
+    <p class="note">THIS SHEET IS NOT IN THE DRAWING SET.</p>
+    <a class="link" href="/">Back to the index</a>
+  </div>
+</Sheet>
+
+<style>
+  .void {
+    min-height: 60vh; display: grid; place-content: center; justify-items: center; gap: var(--s-3);
+    padding: var(--s-8) var(--s-3); text-align: center;
+    border: var(--pen-070) dashed var(--ink-60);
+  }
+  .void h1 { font-size: var(--fs-176); overflow-wrap: anywhere; }
+  .void .note { color: var(--ink-60); margin: 0; }
+  @media (max-width: 767px) {
+    .void { min-height: 50vh; padding: var(--s-6) var(--s-2); }
+  }
+</style>

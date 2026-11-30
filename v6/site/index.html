@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ground Zero · Business Under Construction</title>
+<meta name="description" content="A show where experts help build a real company, RITON, on camera. Weeks later we check whether their advice worked.">
+<meta name="theme-color" content="#1C110A">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='3' fill='%23E6D8BC'/><circle cx='16' cy='15' r='9' stroke='%232E1F16' stroke-width='1.6' fill='none'/><path d='M8.2 24h15.6V8.4H8.2z' stroke='%232E1F16' stroke-width='1.6' fill='none'/><path d='M5 27h22' stroke='%239E3E28' stroke-width='2'/></svg>">
+<link rel="preload" href="fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-garamond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/lenis.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+<style>
+@font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda-latin.woff2) format("woff2"); font-weight: 400 900; font-display: block; }
+@font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda-italic-latin.woff2) format("woff2"); font-weight: 400 900; font-style: italic; font-display: block; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fonts/cormorant-garamond-latin.woff2) format("woff2"); font-weight: 300 700; font-display: block; }
+@font-face { font-family: "Cormorant Garamond"; src: url(fonts/cormorant-garamond-italic-latin.woff2) format("woff2"); font-weight: 300 700; font-style: italic; font-display: block; }
+:root {
+  --paper: #E6D8BC; --ink: #2E1F16; --chalk: #9E3E28; --desk: #1C110A; --brass: #B48A4E;
+  --display: "Bodoni Moda", "Didot", serif; --text: "Cormorant Garamond", "Garamond", serif;
+  --gut: clamp(16px, 3vw, 40px);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+}
+html { scroll-behavior: auto; background: var(--desk); }
+body { margin: 0; background: var(--desk); color: var(--paper); font-family: var(--text); font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--chalk); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; border-radius: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#gl { position: fixed; inset: 0 auto auto 0; width: 100%; height: 100vh; height: 100lvh; display: block; z-index: 0; }
+
+/* chrome: a wordmark and one action, lettered like a drawing-office title block */
+.bar { position: fixed; z-index: 3; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center;
+  padding: max(var(--gut), env(safe-area-inset-top)) var(--gut) 0; pointer-events: none; }
+.bar > * { pointer-events: auto; }
+.mark { font: 900 1.02rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--paper); text-decoration: none; display: flex; gap: 12px; align-items: center;
+  text-shadow: 0 1px 12px rgba(0,0,0,.5); }
+.mark svg { width: 30px; height: 30px; }
+.btn { display: inline-flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 20px 1px; border-radius: 2px; border: 1px solid rgba(46,31,22,.55);
+  background: var(--paper); color: var(--ink); font: 600 .98rem/1 var(--display); letter-spacing: .01em; text-decoration: none; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,.35), 0 12px 28px -12px rgba(0,0,0,.7);
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background-color 160ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.btn svg { width: 18px; height: 18px; transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-1px); background: #EEE2C8; box-shadow: 0 2px 4px rgba(0,0,0,.35), 0 18px 34px -12px rgba(0,0,0,.75); }
+  .btn:hover svg { transform: translateX(3px); }
+}
+.btn:active { transform: scale(.98); }
+
+/* chapters: a strip of sheet tabs along the bottom edge */
+.chapters { position: fixed; z-index: 3; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: flex; gap: 2px; padding: 4px; border-radius: 3px; background: rgba(22,13,8,.72); border: 1px solid rgba(230,216,188,.14);
+  box-shadow: 0 10px 30px -12px rgba(0,0,0,.8); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.chapters button { appearance: none; border: 0; background: none; color: rgba(230,216,188,.7); font: 500 .9rem/1 var(--display); letter-spacing: .01em;
+  min-height: 40px; padding: 0 13px 1px; border-radius: 2px; white-space: nowrap; cursor: pointer; position: relative; transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.chapters button[aria-current="step"] { color: var(--ink); background: var(--paper); }
+@media (hover: hover) { .chapters button:not([aria-current]):hover { color: var(--paper); background: rgba(230,216,188,.08); } }
+.chapters button:active { transform: scale(.97); }
+.chapters .fill { position: absolute; left: 13px; right: 13px; bottom: 3px; height: 1.5px; background: var(--chalk); transform-origin: left; transform: scaleX(0); }
+
+.hint { position: fixed; z-index: 2; left: var(--gut); bottom: max(24px, env(safe-area-inset-bottom)); margin: 0; font: italic 600 1.05rem/1 var(--text); color: var(--paper);
+  display: flex; gap: 8px; align-items: center; transition: opacity 400ms var(--ease-out); text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+.hint svg { width: 16px; height: 16px; animation: nudge 1.6s var(--ease-out) infinite; }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+/* the close: a real button sits on the desk once the hand has lettered the last sheet */
+.cta { position: fixed; z-index: 3; left: 50%; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 70px); transform: translate(-50%, 10px);
+  display: grid; justify-items: center; gap: 10px; opacity: 0.001; pointer-events: none; transition: opacity 360ms var(--ease-out), transform 360ms var(--ease-out); text-align: center; }
+.cta.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.cta .btn { min-height: 56px; font-size: 1.12rem; padding: 0 26px 1px; background: var(--ink); color: var(--paper); border-color: rgba(230,216,188,.35); }
+@media (hover: hover) and (pointer: fine) { .cta .btn:hover { background: #3A281D; } }
+.cta small { font: italic 600 1rem/1.2 var(--text); color: var(--ink); background: var(--paper); padding: 4px 10px 5px; border-radius: 2px; }
+
+main { position: relative; z-index: 1; pointer-events: none; }
+main section { position: relative; }
+
+@media (max-width: 720px) {
+  .mark span { display: none; }
+  .bar .btn { min-height: 44px; padding: 0 14px 1px; font-size: .92rem; }
+  .chapters button { padding: 0 10px 1px; font-size: .86rem; }
+  .chapters button:not([aria-current]) span { display: none; }
+  .chapters button:not([aria-current])::before { content: attr(data-n); font-variant-numeric: lining-nums; }
+  .hint { display: none; }
+  .cta { width: calc(100% - 2 * var(--gut)); }
+}
+
+/* No WebGL: the story reads as a plain sheet of vellum. */
+.no-gl #gl, .no-gl .chapters, .no-gl .hint { display: none; }
+.no-gl main { pointer-events: auto; max-width: 720px; margin: 90px auto 160px; padding: 32px var(--gut); background: var(--paper); color: var(--ink); border-radius: 2px; font-size: 1.25rem; line-height: 1.45; }
+.no-gl main section { height: auto !important; }
+.no-gl main .sr-only { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+.no-gl main h1, .no-gl main h2 { font-family: var(--display); font-weight: 900; font-size: 2.2rem; line-height: 1.1; margin: 1.4em 0 .3em; } .no-gl .cta { opacity: 1; position: static; transform: none; pointer-events: auto; margin: 0 auto 60px; }
+
+@media (prefers-reduced-motion: reduce) { .hint svg { animation: none; } .btn, .cta { transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Ground Zero, back to the start">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="14.5" r="10" stroke="#E6D8BC" stroke-width="1.4" fill="none"/><path d="M7.4 23.2h17.2V6H7.4z" stroke="#E6D8BC" stroke-width="1.4" fill="none"/><path d="M16 2v26M3 14.5h26" stroke="#E6D8BC" stroke-width=".7" opacity=".6"/><path d="M4 28h24" stroke="#C25A3E" stroke-width="1.8"/></svg>
+    <span>Ground Zero</span>
+  </a>
+  <a class="btn" href="#watch">Watch EP01
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</header>
+
+<nav class="chapters" aria-label="Chapters">
+  <button data-go="0" data-n="1"><span>Title</span><i class="fill"></i></button>
+  <button data-go="1" data-n="2"><span>The company</span><i class="fill"></i></button>
+  <button data-go="2" data-n="3"><span>Season 01</span><i class="fill"></i></button>
+  <button data-go="3" data-n="4"><span>Follow-up</span><i class="fill"></i></button>
+  <button data-go="4" data-n="5"><span>Watch</span><i class="fill"></i></button>
+</nav>
+
+<p class="hint" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3v13M5 11l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Scroll to keep drawing</p>
+
+<!-- The canvas draws this copy by hand; the same words live here for screen readers, search and the no-WebGL page. -->
+<main id="top">
+  <section data-page="0"><div class="sr-only">
+    <h1>Ground Zero</h1>
+    <p>Business under construction.</p>
+    <p>A show. Experts help build a real company on camera. Weeks later, we check whether they were right.</p>
+  </div></section>
+  <section data-page="1"><div class="sr-only">
+    <h2>One real company: RITON</h2>
+    <p>Zero customers, so far. Eleven episodes, one goal: its first paying customer.</p>
+  </div></section>
+  <section data-page="2"><div class="sr-only">
+    <h2>Season 01</h2>
+    <p>Every episode adds a floor.</p>
+    <ol>
+      <li>Episode 1, out now: Who would actually pay for this?</li><li>Episode 2: How do you make people care about what you’re building?</li>
+      <li>Episode 3: Can posting on LinkedIn actually build a business?</li><li>Episode 4: How do you get people talking about your business?</li>
+      <li>Episode 5: How do you get into rooms you’re not invited to?</li><li>Episode 6: Can you get customers by messaging strangers?</li>
+      <li>Episode 7: What makes someone say yes?</li><li>Episode 8: How much should you charge?</li>
+      <li>Episode 9: What should a founder actually spend their time on?</li><li>Episode 10: Can we get someone to pay for this?</li>
+      <li>Finale: Did we make it?</li>
+    </ol>
+  </div></section>
+  <section data-page="3"><div class="sr-only">
+    <h2>The follow-up</h2>
+    <p>Weeks later: did Episode 01’s advice work?</p>
+    <ul>
+      <li>Interview people who already pay to solve it. Worked: we held 14.</li>
+      <li>Ask about the last time it happened, never the future. Not tested yet.</li>
+      <li>Twenty conversations before any copy. Revised to twelve: the patterns repeated after twelve.</li>
+    </ul>
+    <p>Episode 01 results shown are sample content.</p>
+  </div></section>
+  <section data-page="4" id="watch"><div class="sr-only">
+    <h2>Episode 01 is out.</h2>
+    <p>Follow RITON from zero to its first paying customer.</p>
+  </div></section>
+</main>
+
+<div class="cta" id="cta">
+  <a class="btn" href="#watch">Watch Episode 01
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <small>YouTube, Spotify and Apple Podcasts links coming soon.</small>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

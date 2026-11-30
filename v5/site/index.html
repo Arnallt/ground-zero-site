@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ground Zero · Business Under Construction</title>
+<meta name="description" content="A show where experts help build a real company, RITON, on camera. Weeks later we check whether their advice worked.">
+<meta name="theme-color" content="#0F4F4A">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23F3ECDD'/><path d='M7 22c4-9 9-13 18-14' stroke='%2324222B' stroke-width='3.2' fill='none' stroke-linecap='round'/><path d='M8 26h17' stroke='%23E5352B' stroke-width='2.6' stroke-linecap='round'/></svg>">
+<link rel="preload" href="fonts/shantell.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/lenis.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+<style>
+@font-face { font-family: "Shantell"; src: url(fonts/shantell.woff2) format("woff2"); font-weight: 300 800; font-display: block; }
+:root {
+  --paper: #F3ECDD; --graphite: #24222B; --red: #E5352B; --mat: #0F4F4A; --mat-line: #2F7D72; --yellow: #FFC627;
+  --gut: clamp(16px, 3vw, 40px);
+  --ease-out: cubic-bezier(.23, 1, .32, 1);
+}
+html { scroll-behavior: auto; background: var(--mat); }
+body { margin: 0; background: var(--mat); color: var(--paper); font-family: "Shantell", ui-rounded, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--yellow); color: var(--graphite); }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#gl { position: fixed; inset: 0 auto auto 0; width: 100%; height: 100vh; height: 100lvh; display: block; z-index: 0; }
+
+/* chrome: a wordmark and one action, sitting on the cutting mat like stickers */
+.bar { position: fixed; z-index: 3; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center;
+  padding: max(var(--gut), env(safe-area-inset-top)) var(--gut) 0; pointer-events: none; }
+.bar > * { pointer-events: auto; }
+.mark { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; color: var(--paper); text-decoration: none; display: flex; gap: 10px; align-items: center; }
+.mark svg { width: 30px; height: 30px; }
+.btn { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 20px 2px; border-radius: 14px; border: 2.5px solid var(--graphite);
+  background: var(--yellow); color: var(--graphite); font: 700 1rem/1 "Shantell", system-ui, sans-serif; text-decoration: none; cursor: pointer;
+  box-shadow: 0 3px 0 var(--graphite), 0 10px 24px -10px rgba(0,0,0,.5);
+  transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.btn svg { width: 18px; height: 18px; transition: transform 200ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--graphite), 0 14px 28px -10px rgba(0,0,0,.5); }
+  .btn:hover svg { transform: translateX(3px); }
+}
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--graphite), 0 6px 16px -10px rgba(0,0,0,.5); }
+
+/* chapters: tabs along the bottom edge, like index tabs on a sketchbook */
+.chapters { position: fixed; z-index: 3; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: flex; gap: 4px; padding: 5px; border-radius: 16px; background: rgba(15, 30, 32, .62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.chapters button { appearance: none; border: 0; background: none; color: rgba(243,236,221,.72); font: 600 .86rem/1 "Shantell", system-ui, sans-serif;
+  min-height: 40px; padding: 0 12px 2px; border-radius: 11px; white-space: nowrap; cursor: pointer; position: relative; transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.chapters button[aria-current="step"] { color: var(--graphite); background: var(--paper); }
+@media (hover: hover) { .chapters button:not([aria-current]):hover { color: var(--paper); background: rgba(243,236,221,.1); } }
+.chapters button:active { transform: scale(.97); }
+.chapters .fill { position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 2px; background: var(--red); transform-origin: left; transform: scaleX(0); }
+
+.hint { position: fixed; z-index: 2; left: var(--gut); bottom: max(22px, env(safe-area-inset-bottom)); margin: 0; font-weight: 600; font-size: .9rem; color: var(--paper);
+  display: flex; gap: 8px; align-items: center; transition: opacity 400ms var(--ease-out); }
+.hint svg { width: 18px; height: 18px; animation: nudge 1.4s var(--ease-out) infinite; }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+/* the close: a real button sits on the desk once the hand has written the last page */
+.cta { position: fixed; z-index: 3; left: 50%; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 70px); transform: translate(-50%, 12px);
+  display: grid; justify-items: center; gap: 10px; opacity: 0.001; pointer-events: none; transition: opacity 360ms var(--ease-out), transform 360ms var(--ease-out); text-align: center; }
+.cta.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.cta .btn { min-height: 58px; font-size: 1.2rem; padding: 0 26px 2px; }
+.cta small { font-size: .85rem; font-weight: 500; color: var(--graphite); background: var(--paper); padding: 4px 10px 5px; border-radius: 8px; }
+
+main { position: relative; z-index: 1; pointer-events: none; }
+main section { position: relative; }
+
+@media (max-width: 720px) {
+  .mark span { display: none; }
+  .bar .btn { min-height: 44px; padding: 0 14px 2px; font-size: .92rem; }
+  .chapters button { padding: 0 9px 2px; font-size: .78rem; }
+  .chapters button:not([aria-current]) span { display: none; }
+  .chapters button:not([aria-current])::before { content: attr(data-n); }
+  .hint { display: none; }
+  .cta { width: calc(100% - 2 * var(--gut)); }
+}
+
+/* No WebGL: the story reads as a plain sheet of paper. */
+.no-gl #gl, .no-gl .chapters, .no-gl .hint { display: none; }
+.no-gl main { pointer-events: auto; max-width: 720px; margin: 90px auto 160px; padding: 32px var(--gut); background: var(--paper); color: var(--graphite); border-radius: 6px; }
+.no-gl main section { height: auto !important; }
+.no-gl main .sr-only { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+.no-gl main h2 { font-size: 2rem; margin: 1.4em 0 .3em; } .no-gl .cta { opacity: 1; position: static; transform: none; pointer-events: auto; margin: 0 auto 60px; }
+
+@media (prefers-reduced-motion: reduce) { .hint svg { animation: none; } .btn, .cta { transition: none; } }
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="mark" href="#top" aria-label="Ground Zero, back to the start">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#F3ECDD"/><path d="M7 22c4-9 9-13 18-14" stroke="#24222B" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M8 26h17" stroke="#E5352B" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <span>Ground Zero</span>
+  </a>
+  <a class="btn" href="#watch">Watch EP01
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</header>
+
+<nav class="chapters" aria-label="Chapters">
+  <button data-go="0" data-n="1"><span>Title</span><i class="fill"></i></button>
+  <button data-go="1" data-n="2"><span>The company</span><i class="fill"></i></button>
+  <button data-go="2" data-n="3"><span>Season 01</span><i class="fill"></i></button>
+  <button data-go="3" data-n="4"><span>Follow-up</span><i class="fill"></i></button>
+  <button data-go="4" data-n="5"><span>Watch</span><i class="fill"></i></button>
+</nav>
+
+<p class="hint" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3v13M5 11l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Scroll to keep drawing</p>
+
+<!-- The canvas draws this copy by hand; the same words live here for screen readers, search and the no-WebGL page. -->
+<main id="top">
+  <section data-page="0"><div class="sr-only">
+    <h1>Ground Zero</h1>
+    <p>Business under construction.</p>
+    <p>A show. Experts help build a real company on camera. Weeks later, we check whether they were right.</p>
+  </div></section>
+  <section data-page="1"><div class="sr-only">
+    <h2>One real company: RITON</h2>
+    <p>Zero customers, so far. Eleven episodes, one goal: its first paying customer.</p>
+  </div></section>
+  <section data-page="2"><div class="sr-only">
+    <h2>Season 01</h2>
+    <p>Every episode adds a floor.</p>
+    <ol>
+      <li>Episode 1, out now: Who would actually pay for this?</li><li>Episode 2: How do you make people care about what you’re building?</li>
+      <li>Episode 3: Can posting on LinkedIn actually build a business?</li><li>Episode 4: How do you get people talking about your business?</li>
+      <li>Episode 5: How do you get into rooms you’re not invited to?</li><li>Episode 6: Can you get customers by messaging strangers?</li>
+      <li>Episode 7: What makes someone say yes?</li><li>Episode 8: How much should you charge?</li>
+      <li>Episode 9: What should a founder actually spend their time on?</li><li>Episode 10: Can we get someone to pay for this?</li>
+      <li>Finale: Did we make it?</li>
+    </ol>
+  </div></section>
+  <section data-page="3"><div class="sr-only">
+    <h2>The follow-up</h2>
+    <p>Weeks later: did Episode 01’s advice work?</p>
+    <ul>
+      <li>Interview people who already pay to solve it. Worked: we held 14.</li>
+      <li>Ask about the last time it happened, never the future. Not tested yet.</li>
+      <li>Twenty conversations before any copy. Revised to twelve: the patterns repeated after twelve.</li>
+    </ul>
+    <p>Episode 01 results shown are sample content.</p>
+  </div></section>
+  <section data-page="4" id="watch"><div class="sr-only">
+    <h2>Episode 01 is out.</h2>
+    <p>Follow RITON from zero to its first paying customer.</p>
+  </div></section>
+</main>
+
+<div class="cta" id="cta">
+  <a class="btn" href="#watch">Watch Episode 01
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <small>YouTube, Spotify and Apple Podcasts links coming soon.</small>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

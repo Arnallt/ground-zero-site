@@ -1,0 +1,18 @@
+---
+/** Section callout bubble: episode number over sheet. Dashed = not yet built. */
+interface Props { n: string | number; sheet?: string; size?: number; dashed?: boolean; delta?: boolean }
+const { n, sheet = 'S01', size = 48, dashed = false, delta = false } = Astro.props;
+const num = typeof n === 'number' ? String(n).padStart(2, '0') : n;
+---
+<svg class="callout" viewBox="0 0 48 48" width={size} height={size} role="img" aria-label={`Episode ${num}, sheet ${sheet}${dashed ? ', upcoming' : ''}`}>
+  <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray={dashed ? '4 3' : undefined} />
+  <path d="M2 24 H46" stroke="currentColor" stroke-width="1" />
+  <text x="24" y="19" text-anchor="middle" class="n">{num}{delta ? 'Δ' : ''}</text>
+  <text x="24" y="36" text-anchor="middle" class="s">{sheet}</text>
+</svg>
+<style>
+  .callout { flex: none; overflow: visible; }
+  text { fill: currentColor; font-family: var(--font-note); letter-spacing: .04em; }
+  .n { font-size: 13px; }
+  .s { font-size: 8px; }
+</style>

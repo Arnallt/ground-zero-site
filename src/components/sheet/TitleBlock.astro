@@ -1,0 +1,139 @@
+---
+import { SHEETS } from '../../lib/nav';
+import Datum from '../symbols/Datum.astro';
+interface Props { sheet: string; rev?: string; status?: string }
+const { sheet, rev = 'A', status = 'UNDER CONSTRUCTION' } = Astro.props;
+const path = Astro.url.pathname;
+---
+<header class="topbar">
+  <a href="/" class="brand" aria-label="Ground Zero, cover sheet">
+    <Datum size={20} label={false} />
+    <span class="wordmark">GROUND ZERO</span>
+  </a>
+  <span class="note muted sheet-no">SHEET {sheet}</span>
+  <div class="top-actions">
+    <button class="cmd-trigger note" type="button" data-command-open aria-keyshortcuts="/ Control+K">
+      <span class="muted long">Command:</span><span class="short" aria-hidden="true">CMD:</span><span class="caret" aria-hidden="true"></span><span class="sr-only">Search the drawing set</span>
+    </button>
+    <button class="index-btn note" type="button" data-index-open aria-haspopup="dialog">Index</button>
+  </div>
+</header>
+
+<aside class={`titleblock note${sheet === 'G-001' ? '' : ' collapsed'}`} data-sheet={sheet} aria-label="Title block">
+  <dl class="cells">
+    <div><dt>Project</dt><dd>RITON</dd></div>
+    <div><dt>Sheet</dt><dd>{sheet}</dd></div>
+    <div><dt>Rev</dt><dd>{rev}</dd></div>
+    <div><dt>Scale</dt><dd>0 → 1</dd></div>
+    <div class="wide"><dt>Status</dt><dd>{status}</dd></div>
+  </dl>
+  <nav aria-label="Drawing set">
+    <ul>
+      {SHEETS.map((s) => (
+        <li><a href={s.href} aria-current={path === s.href ? 'page' : undefined}>{s.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <button class="print-toggle" type="button" data-print-toggle aria-label="Toggle print: positive or negative">Print: <span data-print-label>Positive</span></button>
+</aside>
+
+<dialog class="index-dialog" data-index aria-label="Drawing index">
+  <div class="index-head">
+    <span class="note muted">Drawing index</span>
+    <button class="btn" type="button" data-index-close>Close</button>
+  </div>
+  <table class="register">
+    <thead><tr><th>Sheet</th><th>Title</th></tr></thead>
+    <tbody>
+      {SHEETS.map((s) => (
+        <tr><td class="note">{s.sheet}</td><td><a class="display idx-link" href={s.href}>{s.title}</a></td></tr>
+      ))}
+    </tbody>
+  </table>
+</dialog>
+
+<script>
+  const root = document.documentElement;
+  const tb = document.querySelector<HTMLElement>('.titleblock');
+  const home = tb?.dataset.sheet === 'G-001';
+  let ticking = false;
+  const update = () => {
+    const y = scrollY, nearEnd = y + innerHeight >= document.documentElement.scrollHeight - 320;
+    tb?.classList.toggle('collapsed', !(nearEnd || (y <= 120 && home)));
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+
+  const dlg = document.querySelector<HTMLDialogElement>('[data-index]');
+  document.querySelector('[data-index-open]')?.addEventListener('click', () => dlg?.showModal());
+  document.querySelector('[data-index-close]')?.addEventListener('click', () => dlg?.close());
+
+  // Print positive / negative (dark). Preference stored per viewer.
+  const label = document.querySelector('[data-print-label]');
+  const isNeg = () => root.dataset.print === 'negative' || (!root.dataset.print && matchMedia('(prefers-color-scheme: dark)').matches);
+  const sync = () => { if (label) label.textContent = isNeg() ? 'Negative' : 'Positive'; };
+  sync();
+  document.querySelector('[data-print-toggle]')?.addEventListener('click', () => {
+    root.dataset.print = isNeg() ? 'positive' : 'negative';
+    try { localStorage.setItem('gz-print', root.dataset.print); } catch {}
+    sync();
+  });
+</script>
+
+<style>
+  .topbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: var(--s-3); padding: 22px calc(var(--gutter) + 16px) 14px; background: color-mix(in srgb, var(--vellum) 92%, transparent); backdrop-filter: blur(6px); }
+  .brand { display: inline-flex; align-items: flex-end; gap: 10px; }
+  .wordmark { font: 500 22px/0.8 var(--font-display); letter-spacing: .04em; }
+  .sheet-no { margin-right: auto; }
+  .top-actions { display: flex; gap: var(--s-2); align-items: center; }
+  .cmd-trigger { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; background: none; border: 0; border-bottom: var(--pen-025) solid var(--ink-15); cursor: text; min-width: 180px; }
+  .cmd-trigger:hover { border-bottom-color: var(--ink); }
+  .caret { width: 7px; height: 13px; background: var(--ink); animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .index-btn { display: none; min-height: 44px; padding: 0 14px; background: none; border: var(--pen-050) solid var(--ink); cursor: pointer; }
+
+  .titleblock { position: fixed; right: 16px; bottom: 16px; z-index: 45; width: 360px; background: var(--vellum); border: var(--pen-050) solid var(--ink); }
+  .cells { margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .cells > div { padding: 6px 8px; border-right: var(--pen-025) solid var(--ink); border-bottom: var(--pen-025) solid var(--ink); }
+  .cells > div:nth-child(4), .cells .wide { border-right: 0; }
+  .cells .wide { grid-column: 1 / -1; }
+  dt { font-size: 8px; color: var(--ink-60); }
+  dd { margin: 2px 0 0; font-size: 11px; }
+  nav ul { display: flex; flex-wrap: wrap; }
+  nav li { flex: 1 1 25%; }
+  nav a { display: block; padding: 7px 8px; font-size: 9.5px; white-space: nowrap; border-right: var(--pen-025) solid var(--ink-15); border-bottom: var(--pen-025) solid var(--ink-15); transition: background-color var(--t-fast) var(--ease-out); }
+  nav a:hover { background: var(--vellum-2); }
+  nav a[aria-current='page'] { background: var(--ink); color: var(--vellum); }
+  .print-toggle { width: 100%; text-align: left; padding: 8px; background: none; border: 0; font: inherit; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-60); cursor: pointer; min-height: 32px; }
+  .print-toggle:hover { color: var(--ink); }
+  .short { display: none; }
+  @media (min-width: 1280px) {
+    .titleblock.collapsed:not(:hover, :focus-within) { width: auto; }
+    .titleblock.collapsed:not(:hover, :focus-within) :is(.cells, .print-toggle) { display: none; }
+    .titleblock.collapsed:not(:hover, :focus-within) nav ul { flex-wrap: nowrap; }
+  }
+
+  .index-dialog { width: min(720px, 100vw - 32px); max-height: 85vh; padding: var(--s-4); background: var(--vellum); color: var(--ink); border: var(--pen-050) solid var(--ink); }
+  .index-dialog::backdrop { background: color-mix(in srgb, var(--night) 60%, transparent); }
+  .index-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--s-3); }
+  .idx-link { font-size: var(--fs-28); }
+
+  @media (max-width: 1279px) {
+    .titleblock { left: 10px; right: 10px; bottom: 10px; width: auto; display: grid; grid-template-columns: 1fr; }
+    .cells { display: none; }
+    nav li { flex: 1 1 auto; }
+    .print-toggle { display: none; }
+  }
+  @media (max-width: 767px) {
+    .topbar { padding: 14px 16px; gap: var(--s-2); }
+    .sheet-no { display: none; }
+    .brand { margin-right: auto; }
+    .cmd-trigger { min-width: 0; }
+    .cmd-trigger { border-bottom: 0; }
+    .cmd-trigger > .long { display: none; }
+    .short { display: inline; }
+    .index-btn { display: inline-block; }
+    .titleblock { display: none; }
+  }
+</style>

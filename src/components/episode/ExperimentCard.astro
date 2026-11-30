@@ -1,0 +1,22 @@
+---
+interface Props { hypothesis: string; actions: string[]; metric: string; upcoming?: boolean }
+const { hypothesis, actions, metric, upcoming = false } = Astro.props;
+---
+<div class="exp" data-upcoming={upcoming || undefined}>
+  <p class="note head"><span>EXPERIMENT · NOTE 1</span><span>{upcoming ? 'NOT YET RUN' : 'RUN'}</span></p>
+  <div class="row"><p class="note muted">HYPOTHESIS</p><p>{hypothesis}</p></div>
+  <div class="row"><p class="note muted">ACTIONS</p>
+    {actions.length ? <ol>{actions.map((a) => <li>{a}</li>)}</ol> : <p class="muted">TBC — set after recording.</p>}
+  </div>
+  <div class="row"><p class="note muted">METRIC</p><p>{metric}</p></div>
+</div>
+<style>
+  .exp { border: var(--pen-050) solid var(--ink); max-width: 760px; }
+  .exp[data-upcoming] { border-style: dashed; }
+  .head { max-width: none; display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: var(--pen-025) solid var(--ink); margin: 0; }
+  .row { display: grid; grid-template-columns: 120px 1fr; gap: var(--s-2); padding: 14px 16px; border-top: var(--pen-025) solid var(--ink-15); }
+  .row:first-of-type { border-top: 0; }
+  .row p { margin: 0; } .row .note { padding-top: 4px; }
+  ol { margin: 0; padding-left: 20px; }
+  @media (max-width: 767px) { .row { grid-template-columns: 1fr; gap: 4px; } }
+</style>

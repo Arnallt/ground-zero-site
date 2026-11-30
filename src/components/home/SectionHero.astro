@@ -1,0 +1,176 @@
+---
+/** "The Section": hero elevation drawing. One floor per episode; geometry from drawing/section.ts. */
+import { getEntry } from 'astro:content';
+import { floors, guestOf, epHref, pad, DEPARTMENTS } from '../../lib/data';
+import { buildSection, wrap, DESKTOP, MOBILE } from '../../drawing/section';
+
+const season = await getEntry('seasons', 's01');
+const eps = await floors('s01');
+const progress = season?.data.progress ?? 0;
+const guests = await Promise.all(eps.map(guestOf));
+const label = (i: number) => (eps[i].data.type === 'finale' ? 'FN' : pad(eps[i].data.number));
+const ins = eps.map((e) => ({ number: e.data.number, status: e.data.status, question: e.data.question }));
+const level = `+${progress.toFixed(2)}`;
+
+const variants = [
+  { k: 'd', mobile: false, g: buildSection(ins, progress, DESKTOP), fs: 11, r: 14, wrapAt: 30, tx0: DESKTOP.bx0 - 230, right: 360 },
+  { k: 'm', mobile: true, g: buildSection(ins, progress, MOBILE), fs: 9, r: 11, wrapAt: 17, tx0: 8, right: 0 },
+];
+
+// Hover callout per floor (:has keeps it CSS-only; the floors are real links so focus works too).
+const d = variants[0].g;
+const tipCss = eps
+  .map((_, i) => `.gzh-stage:has(.floor[data-i="${i}"]:is(:hover,:focus-visible)) .gzh-tip[data-i="${i}"]{opacity:1;visibility:visible;transform:translate(-6px,-50%)}`)
+  .join('');
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="copy">
+    <h1 id="hero-title" class="wordmark">Ground<br />Zero</h1>
+    <p class="note tagline">Business under construction.</p>
+  </div>
+
+  <div class="gzh-stage">
+    {variants.map(({ k, mobile, g, fs, r, wrapAt, tx0, right }) => (
+      <svg class={mobile ? 'dwg mob' : 'dwg desk'} viewBox={`0 0 ${g.w} ${g.h}`} preserveAspectRatio="xMaxYMax meet" role="img" aria-labelledby={`t-${k} d-${k}`} style={`--fs:${fs}px`}>
+        <title id={`t-${k}`}>The Section: Season 01 as a building elevation</title>
+        <desc id={`d-${k}`}>A building section with one floor per episode, {eps.filter((e) => e.data.status === 'released').length} built so far and the rest dashed as upcoming, rising from the datum towards the objective: first paying customer. Progress stands at {level}.</desc>
+
+        {/* ground + datum */}
+        <path class="draw ground" d={`M -1200 ${g.groundY} H 2400`} pathLength="1" style="--d:0s;--t:.7s" />
+        <g class="fade" style="--d:.55s">
+          <path d={`M ${g.datum.x - 10} ${g.groundY - 18} H ${g.datum.x + 10} L ${g.datum.x} ${g.groundY - 2} Z`} fill="currentColor" />
+          <text class="t" x={tx0} y={g.groundY - 8}>±0.00 DATUM</text>
+        </g>
+
+        {/* columns */}
+        {g.columns.map((c) => (
+          <path class="draw line" d={`M ${c.x} ${c.y0} V ${c.y1}`} pathLength="1" style="--d:.5s;--t:.9s" />
+        ))}
+
+        {/* floors */}
+        <g class="floors">
+          {g.slabs.map((s) => {
+            const e = eps[s.i];
+            const x = s.x1 + 30;
+            const lines = s.released ? wrap(s.question, wrapAt) : [];
+            return (
+              <a class="floor" data-i={s.i} href={epHref(e)} aria-label={`Episode ${label(s.i)}: ${s.question}. ${s.released ? 'Released' : 'Upcoming, not yet built'}`}>
+                <rect class="hit" x={s.x0 - r * 3} y={s.y} width={s.x1 - s.x0 + r * 3 + (mobile ? 130 : 330)} height={g.floorH} fill="transparent" />
+                <path class={s.released ? 'draw slab' : 'clip slab dashed'} d={`M ${s.x0} ${s.y} H ${s.x1}`} pathLength="1" style={`--d:${(0.8 + s.i * 0.08).toFixed(2)}s;--t:.5s`} />
+                <g class="fade" style={`--d:${(1.0 + s.i * 0.08).toFixed(2)}s`}>
+                  <circle class={s.released ? 'bub' : 'bub dashed'} cx={s.x0 - r - 8} cy={s.cy} r={r} fill="none" />
+                  <text class="t num" x={s.x0 - r - 8} y={s.cy} text-anchor="middle" dominant-baseline="central">{label(s.i)}</text>
+                  <path class={s.released ? 'ldr' : 'ldr dashed'} d={`M ${s.x1} ${s.cy} H ${x - 6}`} />
+                  {s.released ? (
+                    <text class="t q" x={x} y={s.cy - ((lines.length - 1) * (fs + 3)) / 2} dominant-baseline="central">
+                      {lines.map((l, j) => <tspan x={x} dy={j ? fs + 3 : 0}>{l}</tspan>)}
+                    </text>
+                  ) : (
+                    <text class="t muted-t" x={x} y={s.cy} dominant-baseline="central">TBC · UPCOMING</text>
+                  )}
+                </g>
+              </a>
+            );
+          })}
+        </g>
+
+        {/* objective: dash-dot centre line */}
+        <g class="fade" style="--d:1.5s">
+          <path class="obj" d={`M ${tx0} ${g.objectiveY} H ${g.w - right * 0 - 8}`} />
+          <text class="t" x={tx0} y={g.objectiveY - 8}>+1.00 FIRST PAYING CUSTOMER</text>
+        </g>
+
+        {/* progress level */}
+        <g class="fade" style="--d:1.7s">
+          <path class="lvl" d={`M ${tx0} ${g.progressY} H ${g.bx0 - 48}`} />
+          <path d={`M ${g.bx0 - 48} ${g.progressY} l -9 -5 v 10 Z`} fill="currentColor" />
+          <text class="t" x={tx0} y={g.progressY - 8}>{level} NOW</text>
+        </g>
+      </svg>
+    ))}
+
+    {/* Hover callouts (desktop only) */}
+    <div class="gzh-tips" aria-hidden="true">
+      {d.slabs.map((s) => {
+        const e = eps[s.i];
+        const g = guests[s.i];
+        return (
+          <div class="gzh-tip" data-i={s.i} style={`right:${(((d.w - (s.x0 - 40 - variants[0].r * 2)) / d.w) * 100).toFixed(2)}%;top:${((s.cy / d.h) * 100).toFixed(2)}%`}>
+            <span class="note muted">EP {label(s.i)} · {DEPARTMENTS[e.data.department]}</span>
+            <span class="display q">{e.data.question}</span>
+            <span class="note">{g ? g.data.name : 'Guest TBC'}</span>
+            <span class="note teal">{s.released ? '▶ Watch' : 'Not yet built'}</span>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+
+  <ol class="sr-only">
+    {eps.map((e, i) => (
+      <li>Episode {label(i)}: {e.data.question}, {e.data.status === 'released' ? 'released' : 'upcoming'}{guests[i] ? `, with ${guests[i]!.data.name}` : ', guest to be confirmed'}.</li>
+    ))}
+  </ol>
+</section>
+
+<style is:global set:html={tipCss}></style>
+
+<style>
+  .hero { position: relative; display: grid; min-height: calc(100svh - 96px); overflow-x: clip; }
+  .copy { grid-area: 1 / 1; align-self: center; justify-self: start; position: relative; z-index: 2; pointer-events: none; padding-block: var(--s-6); }
+  .wordmark { font-family: var(--font-display); font-weight: 350; font-size: var(--fs-176); line-height: .9; letter-spacing: .02em; animation: clip .9s var(--ease-plot) .7s both; }
+  .tagline { margin: var(--s-3) 0 0; animation: fade .5s var(--ease-out) 1.4s both; }
+  .gzh-stage { grid-area: 1 / 1; position: relative; align-self: end; justify-self: end; width: min(66%, calc((100svh - 96px) * 1.5789)); aspect-ratio: 1200 / 760; }
+  .dwg { width: 100%; height: 100%; overflow: visible; color: var(--ink); }
+  .mob { display: none; }
+
+  .t { font-family: var(--font-note); font-size: var(--fs); text-transform: uppercase; letter-spacing: .08em; fill: currentColor; }
+  .muted-t { fill: var(--ink-60); }
+  .num { font-size: calc(var(--fs) - 1px); }
+  path, circle { fill: none; stroke: currentColor; }
+  path[fill="currentColor"] { fill: currentColor; stroke: none; }
+  .ground { stroke-width: var(--pen-070); }
+  .line, .slab, .bub { stroke-width: var(--pen-050); }
+  .ldr, .lvl { stroke-width: var(--pen-025); }
+  .obj { stroke-width: var(--pen-025); stroke-dasharray: 18 4 2 4; stroke: var(--teal); }
+  .dashed { stroke-dasharray: 6 4; stroke: var(--ink-60); }
+  .hit { cursor: pointer; }
+  .floor { transition: color var(--t-fast) var(--ease-out); }
+  .floor:is(:hover, :focus-visible) { color: var(--teal-text); }
+  .floor:is(:hover, :focus-visible) :is(.slab, .bub, .ldr) { stroke: var(--teal); stroke-width: var(--pen-070); }
+  .floor:focus-visible { outline: none; }
+  .floor:focus-visible .hit { stroke: var(--teal); stroke-dasharray: 6 4; stroke-width: 1px; }
+
+  .gzh-tips { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+  .gzh-tip { position: absolute; width: 260px; transform: translate(-6px, calc(-50% + 4px)); margin-top: 0; padding: 12px 14px; display: grid; gap: 6px; background: var(--vellum); border: var(--pen-025) solid var(--ink);
+    opacity: 0; visibility: hidden; transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out); }
+  .gzh-tip::after { content: ""; position: absolute; left: 100%; top: 50%; width: 40px; border-top: var(--pen-025) solid var(--ink); }
+  .gzh-tip .q { font-size: var(--fs-21); line-height: 1; }
+  .gzh-tip .teal { color: var(--teal-text); }
+
+  /* plotting: pen draws, lettering fades in; the resting state is the finished drawing */
+  .draw { stroke-dasharray: 1; animation: draw var(--t, .6s) var(--ease-plot) var(--d, 0s) both; }
+  .clip { animation: clip var(--t, .6s) var(--ease-plot) var(--d, 0s) both; }
+  .fade { animation: fade .4s var(--ease-out) var(--d, 0s) both; }
+  .draw.dashed { stroke-dasharray: 1; }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes clip { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .draw, .clip, .fade, .wordmark, .tagline { animation: none !important; }
+  }
+
+  @media (min-width: 1280px) {
+    .hero { padding-bottom: 232px; }
+    .gzh-stage { width: min(66%, calc((100svh - 96px - 232px) * 1.5789)); }
+  }
+
+  @media (max-width: 767px) {
+    .hero { display: block; min-height: 0; }
+    .copy { padding-block: var(--s-4) var(--s-2); }
+    .wordmark { font-size: clamp(4.5rem, 22vw, 6rem); }
+    .gzh-stage { width: 100%; aspect-ratio: 360 / 820; }
+    .desk, .gzh-tips { display: none; }
+    .mob { display: block; }
+  }
+</style>

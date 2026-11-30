@@ -1,0 +1,102 @@
+---
+import { getCollection } from 'astro:content';
+import Sheet from '../../layouts/Sheet.astro';
+import Callout from '../../components/symbols/Callout.astro';
+import { floors, pad, seasonCode } from '../../lib/data';
+
+const seasons = (await getCollection('seasons')).sort((a, b) => a.data.number - b.data.number);
+const guests = await getCollection('guests');
+const drawers = await Promise.all(seasons.map(async (season) => ({ season, eps: await floors(season.id) })));
+const planned = [2, 3, 4].filter((n) => !seasons.some((s) => s.data.number === n));
+const sheetFor = (id: string) => `B-1${pad(guests.findIndex((g) => g.id === id) + 1)}`;
+---
+<Sheet title="Plan Chest" sheet="B-100" description="The blueprint archive: one drawer per season, one sheet per guest.">
+  <header class="head">
+    <h1 class="display">Plan Chest</h1>
+    <p class="intro">Each season is a drawer. Open one to lay out its blueprints, one sheet per floor.</p>
+  </header>
+
+  <div class="drawers">
+    {drawers.map(({ season, eps }) => (
+      <details class="drawer">
+        <summary>
+          <span class="holder note">{seasonCode(season.id)} · {season.data.title.replace(/\s/g, '')} · {eps.length} SHEETS</span>
+        </summary>
+        <div class="tray">
+          {eps.map((ep) => {
+            const g = ep.data.guest ? guests.find((x) => x.id === ep.data.guest!.id) : undefined;
+            const n = ep.data.type === 'finale' ? 'FN' : ep.data.number;
+            return g?.data.blueprint ? (
+              <a class="tile" href={`/plan-chest/${g.id}/`}>
+                <img src={g.data.blueprint} alt={g.data.blueprintTitle ?? `Blueprint by ${g.data.name}`} loading="lazy" />
+                <span class="note cap">{sheetFor(g.id)} · {g.data.blueprintTitle ?? g.data.name}</span>
+              </a>
+            ) : (
+              <div class="tile ph">
+                <Callout n={n} sheet={seasonCode(season.id)} dashed size={40} />
+                <span class="note">Pinned after recording</span>
+              </div>
+            );
+          })}
+        </div>
+      </details>
+    ))}
+
+    {planned.map((n) => (
+      <div class="drawer locked" aria-disabled="true">
+        <span class="holder note">S{pad(n)} · PLANNED</span>
+      </div>
+    ))}
+  </div>
+</Sheet>
+
+<style>
+  .head { padding-top: var(--s-8); }
+  .head h1 { font-size: var(--fs-112); }
+  .intro { font-size: var(--fs-21); max-width: 40ch; margin-top: var(--s-2); line-height: 1.4; }
+  .drawers { display: grid; gap: var(--s-4); margin: var(--s-8) 0 var(--s-12); }
+  .drawer {
+    border: var(--pen-050) solid var(--ink);
+    interpolate-size: allow-keywords;
+    background: var(--vellum);
+  }
+  .drawer summary {
+    list-style: none; cursor: pointer; min-height: 88px; padding: var(--s-2);
+    display: flex; align-items: center; justify-content: center;
+    border-bottom: var(--pen-025) solid transparent;
+  }
+  .drawer summary::-webkit-details-marker { display: none; }
+  .drawer summary:focus-visible { outline-offset: -6px; }
+  .drawer[open] summary { border-bottom-color: var(--ink); }
+  .holder {
+    border: var(--pen-050) solid var(--ink); padding: 10px 18px; background: var(--vellum);
+    text-align: center;
+  }
+  .tray {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--s-3); padding: var(--s-4) var(--s-3);
+    transform: translateY(-16px); opacity: 0;
+    transition: transform var(--t-slow) var(--ease-out), opacity var(--t-mid) var(--ease-out);
+  }
+  .drawer[open] .tray { transform: none; opacity: 1; }
+  .drawer::details-content {
+    block-size: 0; overflow: hidden;
+    transition: block-size var(--t-slow) var(--ease-out), content-visibility var(--t-slow) allow-discrete;
+  }
+  .drawer[open]::details-content { block-size: auto; }
+  .tile { display: flex; flex-direction: column; gap: var(--s-1); aspect-ratio: 1.414 / 1; min-height: 44px; color: inherit; }
+  .tile img { width: 100%; height: calc(100% - 28px); object-fit: contain; border: var(--pen-025) solid var(--ink-15); }
+  .tile .cap { line-height: 1.3; }
+  a.tile:hover img { border-color: var(--ink); }
+  .ph {
+    align-items: center; justify-content: center; text-align: center;
+    border: var(--pen-050) dashed var(--ink); padding: var(--s-2);
+  }
+  .locked { border-style: dashed; background: transparent; color: var(--ink-60); }
+  .locked .holder { display: inline-block; margin: var(--s-2); border-style: dashed; color: var(--ink-60); }
+  .locked { display: flex; justify-content: center; align-items: center; min-height: 88px; padding: var(--s-2); }
+  @media (max-width: 767px) { .head h1 { font-size: var(--fs-64); } }
+  @media (prefers-reduced-motion: reduce) {
+    .tray { transform: none; opacity: 1; }
+  }
+</style>

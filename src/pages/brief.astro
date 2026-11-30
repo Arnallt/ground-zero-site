@@ -1,0 +1,137 @@
+---
+import Sheet from '../layouts/Sheet.astro';
+
+// Minutes per part from the main episode format (concept.txt, section 04). Working session uses 12 of 10–15.
+const parts = [
+  { key: 'A', name: 'Challenge', min: 5, text: 'The host sets out the problem, where things stand and what has already been learned.' },
+  { key: 'B', name: 'Principles', min: 10, text: 'The guest explains what founders need to understand about the topic, in practical terms.' },
+  { key: 'C', name: 'Audit', min: 15, text: 'The guest examines a real part of RITON and says what they would do differently.' },
+  { key: 'D', name: 'Working session', min: 12, text: 'Host and guest make something tangible together, ideally with a clear before and after.' },
+  { key: 'E', name: 'Experiment', min: 5, text: 'A few realistic actions to test. Recommendations are hypotheses, not guarantees.' },
+  { key: 'F', name: 'Guest rituals', min: 5, text: 'The guest adds a blueprint to the Blueprint Wall and signs a block for the sculpture.' },
+];
+
+const roadmap = [
+  { no: '01', stage: '0→1', objective: 'First paying customer', status: 'IN PROGRESS', planned: false },
+  { no: '02', stage: '1→10', objective: 'Find a repeatable way to acquire customers', status: 'PLANNED', planned: true },
+  { no: '03', stage: '10→100', objective: 'Build and improve a scalable growth engine', status: 'PLANNED', planned: true },
+  { no: '04', stage: 'Beyond 100', objective: 'Develop the systems, team and operations needed to scale', status: 'PLANNED', planned: true },
+];
+---
+<Sheet title="The Brief" sheet="G-002" description="The premise of Ground Zero: a business show where experts are invited to work, not just talk, and their advice is tested in follow-up episodes.">
+  <header class="intro">
+    <h1>The Brief</h1>
+    <p class="lead">Most business shows ask successful people how they built their companies. Ground Zero asks them to help build one.</p>
+  </header>
+
+  <section class="block" aria-labelledby="premise">
+    <h2 id="premise">The premise</h2>
+    <p>Ground Zero is a founder-led, video-first show that follows the real build of RITON, an employee-insights product. RITON is the real business at the centre of the show, but the show isn't about employee insights. It's about the universal challenge of building a company: finding a first customer, getting people interested, writing a sales email that works, deciding what to charge.</p>
+    <p>Each episode brings in an experienced expert, founder or operator to answer one of those questions. Guests aren't invited to discuss their careers. They're invited to work: to examine real parts of the business, challenge assumptions and help develop practical solutions the host can put into practice.</p>
+    <p>Several weeks later, a follow-up episode reports what happened: what worked, what didn't and what the business learned. Advice is a hypothesis until it has been tested.</p>
+  </section>
+
+  <section class="block" aria-labelledby="structure">
+    <h2 id="structure">How an episode works</h2>
+    <p class="muted">Each main episode has six parts. Segment widths are proportional to minutes, about 52 in total.</p>
+    <ol class="parts">
+      {parts.map((p) => (
+        <li class="part" style={`--m:${p.min}`}>
+          <div class="part-body">
+            <span class="note">{p.key} {p.name.toUpperCase()} {p.min} MIN</span>
+            <p class="muted">{p.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="block" aria-labelledby="followups">
+    <h2 id="followups">Follow-up episodes</h2>
+    <p>Three to six weeks after a main episode, a follow-up of 15 to 30 minutes reports what happened. It shows what was tried, what changed and what the business learned, including the advice that didn't hold.</p>
+  </section>
+
+  <section class="block" aria-labelledby="rituals">
+    <h2 id="rituals">The rituals</h2>
+    <p><span class="note">A. The Blueprint Wall.</span> Each guest draws an original blueprint of something they believe matters when building a business, then signs and stamps it. It can be a framework, an illustration or a metaphor. <a class="link" href="/plan-chest/">Browse the Plan Chest</a></p>
+    <p><span class="note">B. The Acrylic Sculpture.</span> Each guest signs a block that joins an evolving studio installation. <a class="link" href="/blocks/">See the Sculpture</a></p>
+  </section>
+
+  <section class="block" aria-labelledby="host">
+    <h2 id="host">The host</h2>
+    <div class="host">
+      <div class="portrait" role="img" aria-label="Host portrait, to come"></div>
+      <p class="note">HOST · NAME TBC</p>
+    </div>
+    <p>The founder of RITON, who puts the advice to the test in public.</p>
+  </section>
+
+  <section class="block" aria-labelledby="roadmap">
+    <h2 id="roadmap">Season roadmap</h2>
+    <div class="table-wrap">
+      <table class="register">
+        <caption class="sr-only">Season roadmap</caption>
+        <thead>
+          <tr>
+            <th scope="col">Season</th>
+            <th scope="col">Stage</th>
+            <th scope="col">Objective</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {roadmap.map((r) => (
+            <tr class:list={[{ planned: r.planned }]}>
+              <td class="note">{r.no}</td>
+              <td class="note">{r.stage}</td>
+              <td>{r.objective}</td>
+              <td class="status">
+                <span class:list={['swatch', { dashed: r.planned }]} aria-hidden="true"></span>
+                <span class="note">{r.status}</span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Sheet>
+
+<style>
+  .intro { padding-top: var(--s-8); }
+  .intro h1 { font-size: var(--fs-112); margin-bottom: var(--s-3); }
+  .lead { font-family: var(--font-body); font-size: var(--fs-21); line-height: 1.4; max-width: 40ch; margin-bottom: var(--s-8); }
+  .block { margin-bottom: var(--s-12); }
+  .block h2 { font-size: var(--fs-40); margin-bottom: var(--s-3); }
+  .block > p { font-size: var(--fs-17); }
+
+  /* Desktop: dimension string. Segment widths come from --m (minutes). */
+  .parts { position: relative; display: flex; margin-top: var(--s-6); }
+  .parts::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; border-top: var(--pen-025) solid var(--ink); }
+  .part { flex: var(--m) 1 0; min-width: 0; position: relative; }
+  .part::before { content: ""; position: absolute; left: 0; top: 0; height: 16px; border-left: var(--pen-025) solid var(--ink); }
+  .part:last-child::after { content: ""; position: absolute; right: 0; top: 0; height: 16px; border-left: var(--pen-025) solid var(--ink); }
+  .part-body { padding: 40px 12px 0 10px; }
+  .part-body .note { display: block; margin-bottom: var(--s-1); }
+  .part-body p { font-size: var(--fs-14); margin: 0; }
+
+  .host { display: grid; gap: var(--s-2); justify-items: start; margin-bottom: var(--s-3); }
+  .portrait { width: min(240px, 100%); aspect-ratio: 3 / 4; border: var(--pen-025) dashed var(--ink-60); }
+
+  .table-wrap { overflow-x: auto; }
+  .planned td { color: var(--ink-60); }
+  .status { white-space: nowrap; }
+  .swatch { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border: var(--pen-025) solid var(--ink); }
+  .swatch.dashed { border-style: dashed; border-color: var(--ink-60); }
+
+  @media (max-width: 767px) {
+    .intro h1 { font-size: var(--fs-64); }
+    .lead { font-size: var(--fs-21); }
+    .block { margin-bottom: var(--s-8); }
+    /* Mobile: vertical list on a left rule */
+    .parts { flex-direction: column; margin-top: var(--s-3); padding-left: 16px; border-left: var(--pen-025) solid var(--ink); }
+    .parts::before, .part::before, .part:last-child::after { display: none; }
+    .part { flex: none; }
+    .part-body { padding: 0 0 var(--s-3); }
+  }
+</style>

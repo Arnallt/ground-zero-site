@@ -1,0 +1,59 @@
+@import '@fontsource-variable/big-shoulders-display';
+@import '@fontsource-variable/martian-mono';
+@import '@fontsource-variable/atkinson-hyperlegible-next';
+
+:root {
+  --vellum: #F3F0E8;
+  --vellum-2: #EAE5DA;
+  --ink: #0E2433;
+  --ink-60: color-mix(in srgb, var(--ink) 64%, var(--vellum));
+  --ink-15: color-mix(in srgb, var(--ink) 15%, var(--vellum));
+  --teal: #1F8A8A;
+  --teal-text: #17696A;
+  --redline: #C2462E;
+  --redline-text: #A63A24;
+  --brass: #B08D57;
+  --night: #0B1C28;
+  --paper: var(--vellum);
+
+  --pen-013: 0.5px;
+  --pen-025: 1px;
+  --pen-050: 1.5px;
+  --pen-070: 2px;
+  --pen-100: 3px;
+  --dash: 6 4;
+
+  --font-display: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
+  --font-note: 'Martian Mono Variable', ui-monospace, monospace; /* Osifont spike pending (plan §2.2) */
+  --font-body: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+
+  --fs-12: 0.75rem;
+  --fs-14: 0.875rem;
+  --fs-17: 1.0625rem;
+  --fs-21: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  --fs-28: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+  --fs-40: clamp(1.75rem, 1.2rem + 2.2vw, 2.5rem);
+  --fs-64: clamp(2.5rem, 1.4rem + 4.4vw, 4rem);
+  --fs-112: clamp(3.5rem, 1.5rem + 8vw, 7rem);
+  --fs-176: clamp(4.5rem, 1rem + 14vw, 11rem);
+
+  --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 32px; --s-6: 48px; --s-8: 64px; --s-12: 96px; --s-20: 160px;
+  --gutter: clamp(16px, 3vw, 32px);
+  --measure: 68ch;
+
+  --ease-out: cubic-bezier(.22,1,.36,1);
+  --ease-plot: cubic-bezier(.65,0,.35,1);
+  --t-fast: 180ms; --t-mid: 320ms; --t-slow: 520ms;
+}
+
+/* Cyanotype negative */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-print="positive"]) {
+    --vellum: #0B1C28; --vellum-2: #12293A; --ink: #E8E4D8;
+    --teal: #4FC1BC; --teal-text: #6FD0CB; --redline: #E5735C; --redline-text: #EE8B76;
+  }
+}
+:root[data-print="negative"] {
+  --vellum: #0B1C28; --vellum-2: #12293A; --ink: #E8E4D8;
+  --teal: #4FC1BC; --teal-text: #6FD0CB; --redline: #E5735C; --redline-text: #EE8B76;
+}

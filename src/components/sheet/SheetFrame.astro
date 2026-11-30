@@ -1,0 +1,25 @@
+---
+/** Drawing-sheet border with grid references (A–F, 1–8). Desktop only. */
+const cols = [1, 2, 3, 4, 5, 6, 7, 8];
+const rows = ['A', 'B', 'C', 'D', 'E', 'F'];
+---
+<div class="frame" aria-hidden="true">
+  <div class="refs top">{cols.map((c) => <span>{c}</span>)}</div>
+  <div class="refs bottom">{cols.map((c) => <span>{c}</span>)}</div>
+  <div class="refs left">{rows.map((r) => <span>{r}</span>)}</div>
+  <div class="refs right">{rows.map((r) => <span>{r}</span>)}</div>
+</div>
+<style>
+  .frame { --in: 16px; position: fixed; inset: var(--in); border: var(--pen-025) solid var(--ink); pointer-events: none; z-index: 40; }
+  .refs { position: absolute; display: flex; font: 400 9px/1 var(--font-note); color: var(--ink-60); }
+  .refs span { flex: 1; display: grid; place-items: center; }
+  .top, .bottom { left: 0; right: 0; height: var(--in); }
+  .top { bottom: 100%; } .bottom { top: 100%; }
+  .left, .right { top: 0; bottom: 0; width: var(--in); flex-direction: column; }
+  .left { right: 100%; } .right { left: 100%; }
+  .top span + span, .bottom span + span { border-left: var(--pen-013) solid var(--ink-15); }
+  .left span + span, .right span + span { border-top: var(--pen-013) solid var(--ink-15); }
+  @media (min-width: 768px) { .frame { outline: var(--in) solid var(--vellum); } }
+  @media (max-width: 1279px) { .refs { display: none; } .frame { --in: 10px; } }
+  @media (max-width: 767px) { .frame { display: none; } }
+</style>

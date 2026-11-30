@@ -1,0 +1,48 @@
+---
+/** CAD layer panel. Advice is always on (indicator); Evidence flips html[data-layer-evidence]. */
+interface Props { defaultEvidence?: boolean }
+const { defaultEvidence = false } = Astro.props;
+---
+<gz-layers data-default-evidence={defaultEvidence ? '' : undefined}>
+  <p class="note muted lab">LAYERS</p>
+  <button type="button" class="lyr" aria-pressed="true" disabled>
+    <svg width="28" height="8" aria-hidden="true"><path d="M0 4H28" stroke="currentColor" stroke-width="2" /></svg>
+    <span class="note">A-ADVICE <span class="st">ON</span></span>
+  </button>
+  <button type="button" class="lyr" data-evidence aria-pressed="false">
+    <svg width="28" height="8" aria-hidden="true"><path d="M0 4H28" stroke="var(--redline)" stroke-width="2" stroke-dasharray="6 4" /></svg>
+    <span class="note">A-EVIDENCE <span class="st">OFF</span></span>
+  </button>
+</gz-layers>
+<style>
+  gz-layers { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); }
+  .lyr { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 16px; background: transparent; color: var(--ink); border: var(--pen-025) solid var(--ink); font: inherit; cursor: pointer; }
+  .lyr:disabled { color: inherit; cursor: default; }
+  .lyr[aria-pressed="false"] { border-style: dashed; color: var(--ink-60); }
+  .lyr:not(:disabled):hover { border-color: var(--teal); }
+</style>
+<script>
+  class GzLayers extends HTMLElement {
+    connectedCallback() {
+      const root = document.documentElement;
+      const btn = this.querySelector<HTMLButtonElement>('[data-evidence]')!;
+      let stored: string | null = null;
+      try { stored = localStorage.getItem('gz-layer-evidence'); } catch {}
+      if (stored === null && this.hasAttribute('data-default-evidence')) root.setAttribute('data-layer-evidence', '');
+      const sync = () => {
+        const on = root.hasAttribute('data-layer-evidence');
+        btn.setAttribute('aria-pressed', String(on));
+        btn.querySelector('.st')!.textContent = on ? 'ON' : 'OFF';
+      };
+      sync();
+      new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-layer-evidence'] });
+      btn.addEventListener('click', () => {
+        const on = !root.hasAttribute('data-layer-evidence');
+        root.toggleAttribute('data-layer-evidence', on);
+        try { localStorage.setItem('gz-layer-evidence', on ? '1' : '0'); } catch {}
+        sync();
+      });
+    }
+  }
+  if (!customElements.get('gz-layers')) customElements.define('gz-layers', GzLayers);
+</script>

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ground Zero · Business Under Construction</title>
+<meta name="description" content="Experts help build a real company, RITON, on camera. Weeks later we inspect whether their advice held.">
+<meta name="theme-color" content="#0D2F5C">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230D2F5C'/><path d='M7 26V9h18v17M7 15h18M7 21h18M16 9v17' stroke='%23EAF2FF' stroke-width='1.6' fill='none'/><rect x='7' y='21' width='18' height='5' fill='%23F2B705'/></svg>">
+<link rel="preload" href="fonts/stencil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
+<link rel="stylesheet" href="vendor/lenis.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/" } }</script>
+<style>
+@font-face { font-family: "Stencil"; src: url(fonts/stencil.woff2) format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Mono"; src: url(fonts/mono.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+/* Cyanotype paper, white linework, safety yellow, red-oxide primer. */
+:root {
+  --blue: #0D2F5C; --blue-deep: #082247; --line: #EAF2FF; --line-60: #A9BDD8; --line-20: rgba(234,242,255,.22);
+  --yellow: #F2B705; --oxide: #A8431F; --ink: #0B1626;
+  --gut: clamp(18px, 3.6vw, 56px);
+  --sc-canvas: var(--blue); --sc-ink: var(--line); --sc-ink-soft: var(--line-60);
+  --sc-accent: var(--yellow); --sc-accent-ink: var(--ink);
+  --sc-font-display: "Stencil", sans-serif; --sc-font-text: "Archivo", system-ui, sans-serif;
+}
+html { scroll-behavior: auto !important; }
+body { background: var(--blue); color: var(--line); font-family: "Archivo", system-ui, sans-serif; font-stretch: 92%; }
+h1, h2, p, ol, ul { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#scene { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; display: block; }
+
+/* paper: grain, fold creases, uneven exposure. Static, no blend modes, so it costs one composited layer. */
+.paper { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    var(--grain, none),
+    linear-gradient(90deg, transparent calc(33.3% - 1px), rgba(255,255,255,.05) 33.3%, rgba(0,0,0,.10) calc(33.3% + 2px), transparent calc(33.3% + 3px)),
+    linear-gradient(90deg, transparent calc(66.6% - 1px), rgba(255,255,255,.05) 66.6%, rgba(0,0,0,.10) calc(66.6% + 2px), transparent calc(66.6% + 3px)),
+    linear-gradient(180deg, transparent calc(50% - 1px), rgba(255,255,255,.04) 50%, rgba(0,0,0,.09) calc(50% + 2px), transparent calc(50% + 3px)),
+    radial-gradient(120% 90% at 40% 35%, transparent 55%, rgba(4,18,40,.55) 100%);
+}
+main { position: relative; z-index: 2; }
+.stage { padding: var(--gut); padding-right: calc(var(--gut) + 170px); }
+.mono { font-family: "Mono", ui-monospace, monospace; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; line-height: 1.5; }
+.stencil { font-family: "Stencil", sans-serif; font-weight: 800; text-transform: uppercase; line-height: .82; letter-spacing: .005em; }
+.lead { font-size: clamp(1.05rem, .95rem + .45vw, 1.3rem); line-height: 1.38; max-width: 30ch; font-weight: 450; text-wrap: pretty; }
+.muted { color: var(--line-60); }
+
+.btn { display: inline-flex; align-items: center; gap: 16px; min-height: 60px; padding: 0 26px; background: var(--yellow); color: var(--ink); text-decoration: none; position: relative;
+  font: 800 1.35rem/1 "Stencil", sans-serif; text-transform: uppercase; letter-spacing: .03em; transition: transform 240ms cubic-bezier(.22,1,.36,1); }
+.btn::before { content: ""; position: absolute; inset: auto 0 -8px 0; height: 8px; background: repeating-linear-gradient(-45deg, var(--ink) 0 8px, var(--yellow) 8px 16px); }
+.btn i { width: 24px; height: 3px; background: currentColor; transition: transform 240ms cubic-bezier(.22,1,.36,1); transform-origin: left; }
+.btn:hover { transform: translateY(-3px); } .btn:hover i { transform: scaleX(1.5); } .btn:active { transform: translateY(1px); }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
+
+/* title block: the drawing's own nameplate */
+.tblock { border: 2px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; font-family: "Mono", monospace; font-size: .68rem; letter-spacing: .07em; text-transform: uppercase; background: rgba(8,34,71,.72); width: 340px; }
+.tblock > div { padding: 7px 10px; border: 1px solid var(--line-20); display: grid; gap: 2px; }
+.tblock > div span { color: var(--line-60); font-size: .6rem; }
+.tblock .wide { grid-column: 1 / -1; }
+.tblock .hz { background: repeating-linear-gradient(-45deg, var(--yellow) 0 10px, var(--ink) 10px 20px); min-height: 12px; padding: 0; }
+
+/* rail: the drawing register, and the scroll control */
+.rail { position: fixed; right: var(--gut); top: 50%; transform: translateY(-50%); z-index: 3; display: grid; gap: 2px; width: 150px; }
+.rail button { all: unset; cursor: pointer; display: grid; grid-template-columns: 54px 1fr; gap: 8px; padding: 8px 10px; font: .66rem/1.3 "Mono", monospace; letter-spacing: .07em; text-transform: uppercase; color: var(--line-60);
+  border-left: 2px solid var(--line-20); transition: color 200ms, background-color 200ms, border-color 200ms; }
+.rail button:hover { color: var(--line); border-color: var(--line); }
+.rail button:focus-visible { outline: 2px solid var(--yellow); }
+.rail button[aria-current="true"] { color: var(--ink); background: var(--yellow); border-color: var(--yellow); }
+.rail .bar { height: 2px; background: var(--line-20); margin-top: 10px; overflow: hidden; }
+.rail .bar i { display: block; height: 100%; background: var(--yellow); transform-origin: left; transform: scaleX(0); }
+
+/* level markers projected from 3D */
+.marks { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.marks span { position: absolute; left: 0; top: 0; white-space: nowrap; font: .62rem/1 "Mono", monospace; letter-spacing: .08em; color: var(--line); opacity: 0.001; display: flex; will-change: transform; align-items: center; gap: 6px; }
+.marks span::before { content: ""; width: 9px; height: 9px; background: linear-gradient(to bottom right, transparent 50%, currentColor 50%); transform: rotate(45deg) translateY(-3px); }
+.marks span.built { color: var(--yellow); }
+
+/* 1 hero */
+.hero .stage { display: grid; grid-template-rows: 1fr auto; }
+.hero h1 { font-size: clamp(5rem, 16.5vw, 17rem); align-self: start; margin-top: -0.04em; }
+.hero h1 span { display: block; }
+.hero .bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.hero .left { display: grid; gap: 22px; }
+/* 2 drawing */
+.draw .stage { display: grid; grid-template-rows: auto 1fr auto; }
+.draw .top { display: grid; gap: 10px; max-width: 34ch; }
+.ep { display: grid; gap: 12px; max-width: 640px; }
+.ep-no { display: flex; gap: 12px; align-items: center; }
+.ep-no b { font: 800 1.6rem/1 "Stencil", sans-serif; color: var(--yellow); }
+.ep-st { font: .66rem/1 "Mono", monospace; letter-spacing: .08em; text-transform: uppercase; padding: 5px 8px; border: 1px dashed var(--line); }
+.ep-st.out { border: 1px solid var(--yellow); background: var(--yellow); color: var(--ink); }
+.ep-q { font-size: clamp(2.2rem, 1rem + 3.6vw, 4.4rem); min-height: 1.64em; text-wrap: balance; }
+/* 3 built */
+.built .stage { display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 18px; }
+.built h2 { font-size: clamp(3.4rem, 1rem + 7vw, 8rem); max-width: 9ch; }
+/* 4 inspection */
+.insp .stage { display: flex; align-items: center; }
+.report { background: #EDEAE1; color: var(--ink); width: min(600px, 100%); position: relative; }
+.report::before { content: ""; position: absolute; left: 22px; top: 18px; width: 18px; height: 18px; border-radius: 50%; background: var(--blue); box-shadow: inset 0 0 0 4px #c9c4b6; }
+.report header { padding: 18px 22px 14px 56px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; border-bottom: 2px solid var(--ink); }
+.report header h2 { font: 800 1.7rem/1 "Stencil", sans-serif; text-transform: uppercase; }
+.report .hz { height: 14px; background: repeating-linear-gradient(-45deg, var(--yellow) 0 12px, var(--ink) 12px 24px); }
+.report ol { display: grid; }
+.report li { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 16px 22px; border-bottom: 1px solid #c9c4b6; }
+.report .t { font-size: 1.08rem; line-height: 1.3; font-weight: 560; position: relative; width: fit-content; }
+.report .why { font-size: .9rem; color: #4b5563; margin-top: 4px; line-height: 1.35; }
+.report li.untested .t { color: #6b7280; }
+.stamp { font: 800 1.15rem/1 "Stencil", sans-serif; text-transform: uppercase; letter-spacing: .04em; padding: 7px 10px 5px; border: 3px solid currentColor; transform: rotate(-7deg) scale(1.7); opacity: 0; white-space: nowrap;
+  -webkit-mask: var(--rough, none) 0 0 / 120px 60px; mask: var(--rough, none) 0 0 / 120px 60px; }
+.stamp.pass { color: #1E6B3A; } .stamp.none { color: #6b7280; } .stamp.rev { color: #B3261E; }
+.hit .stamp { animation: stamp 420ms cubic-bezier(.2,1.6,.4,1) forwards; }
+@keyframes stamp { 0% { opacity: 0; transform: rotate(-7deg) scale(1.7); } 60% { opacity: 1; } 100% { opacity: .92; transform: rotate(-7deg) scale(1); } }
+.strike { position: absolute; left: -3px; right: -3px; top: 50%; height: 3px; background: #B3261E; transform: scaleX(0); transform-origin: left; transition: transform 360ms cubic-bezier(.22,1,.36,1) 120ms; }
+.hit .strike { transform: scaleX(1); }
+.report .foot { padding: 12px 22px; display: flex; justify-content: space-between; gap: 12px; color: #4b5563; }
+/* 5 close */
+.close .stage { display: flex; flex-direction: column; justify-content: flex-end; gap: 22px; }
+.close h2 { font-size: clamp(3.4rem, 1rem + 8vw, 9rem); }
+.close .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .stage { padding-right: var(--gut); }
+  .rail { top: auto; bottom: 0; right: 0; left: 0; transform: none; width: auto; grid-template-columns: repeat(5, 1fr); gap: 0; background: rgba(8,34,71,.9); padding-bottom: env(safe-area-inset-bottom); }
+  .rail button { grid-template-columns: 1fr; border-left: 0; border-top: 2px solid var(--line-20); padding: 10px 4px; text-align: center; min-height: 28px; }
+  .rail button span:last-child { display: none; }
+  .rail .bar { display: none; }
+  .stage { padding-bottom: calc(var(--gut) + 52px); }
+  .hero h1 { font-size: 24vw; }
+  .tblock { width: 100%; }
+  .hero .tblock { display: none; }
+  .ep-q { font-size: 2.1rem; }
+  .insp .stage { align-items: flex-start; padding-top: 28px; }
+  .report li { padding: 12px 14px; gap: 10px; }
+  .report .t { font-size: .98rem; }
+  .report .why { font-size: .84rem; }
+  .stamp { font-size: .95rem; }
+  .report header { padding-left: 48px; }
+  .report header h2 { font-size: 1.35rem; }
+  .marks span { font-size: .56rem; }
+}
+.no-gl .paper { display: none; }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="paper" aria-hidden="true"></div>
+<div class="marks" aria-hidden="true"></div>
+
+<nav class="rail" aria-label="Chapters">
+  <button data-go="0" aria-current="true"><span>A-001</span><span>Site</span></button>
+  <button data-go="1"><span>A-100</span><span>Section</span></button>
+  <button data-go="2"><span>A-101</span><span>Ground floor</span></button>
+  <button data-go="3"><span>Q-001</span><span>Inspection</span></button>
+  <button data-go="4"><span>A-900</span><span>Issue</span></button>
+  <div class="bar" aria-hidden="true"><i></i></div>
+</nav>
+
+<main>
+  <section class="hero" data-sc-act="pin" data-sc-span="1.3" aria-labelledby="h1">
+    <div data-sc-stage class="stage">
+      <h1 id="h1" class="stencil" data-sc-cue="0 0.8 0"><span>Ground</span><span>Zero</span></h1>
+      <div class="bottom">
+        <div class="left" data-sc-cue="0 0.8 0">
+          <p class="lead">Experts help build a real company on camera. Weeks later, we inspect whether their advice held.</p>
+          <p><a class="btn" href="#watch">Watch Episode 01 <i></i></a></p>
+        </div>
+        <div class="tblock" data-sc-cue="0 0.8 0">
+          <div class="hz wide"></div>
+          <div class="wide"><span>Project</span>RITON · employee insights</div>
+          <div><span>Show</span>Ground Zero</div><div><span>Season</span>01 · 0 → 1</div>
+          <div><span>Sheet</span>A-001 Site</div><div><span>Status</span>Under construction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="draw" data-sc-act="pin" data-sc-span="3.2" aria-labelledby="h-draw">
+    <div data-sc-stage class="stage">
+      <div class="top" data-sc-cue="0.02 1 0.08 0.02">
+        <p class="mono muted">A-100 · Section</p>
+        <h2 id="h-draw" class="lead">Season 01 is drawn before it’s built. One floor per episode, from an empty site to the first paying customer.</h2>
+      </div>
+      <div></div>
+      <div class="ep" aria-hidden="true" data-sc-cue="0.02 1 0.08 0.02">
+        <p class="ep-no"><b>EP01</b><span class="ep-st out">Built</span></p>
+        <p class="ep-q stencil">Who would actually pay for this?</p>
+      </div>
+      <ol class="sr-only">
+        <li>Episode 1, released: Who would actually pay for this?</li><li>Episode 2: How do you make people care about what you’re building?</li>
+        <li>Episode 3: Can posting on LinkedIn actually build a business?</li><li>Episode 4: How do you get people talking about your business?</li>
+        <li>Episode 5: How do you get into rooms you’re not invited to?</li><li>Episode 6: Can you get customers by messaging strangers?</li>
+        <li>Episode 7: What makes someone say yes?</li><li>Episode 8: How much should you charge?</li>
+        <li>Episode 9: What should a founder actually spend their time on?</li><li>Episode 10: Can we get someone to pay for this?</li>
+        <li>Finale: Did we make it?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="built" data-sc-act="pin" data-sc-span="2" aria-labelledby="h-built">
+    <div data-sc-stage class="stage">
+      <p class="mono muted" data-sc-cue="0.25 1 0.15 0.02">A-101 · Ground floor</p>
+      <h2 id="h-built" class="stencil" data-sc-cue="0.3 1 0.15 0.02">One floor is real.</h2>
+      <p class="lead" data-sc-cue="0.38 1 0.15 0.02">Episode 01 is out and its advice has been tested. Everything above it is still a drawing.</p>
+    </div>
+  </section>
+
+  <section class="insp" data-sc-act="pin" data-sc-span="2" aria-labelledby="h-insp">
+    <div data-sc-stage class="stage">
+      <article class="report" data-sc-cue="0 1 0.12 0.02">
+        <header><h2 id="h-insp">Inspection report</h2><span class="mono">EP01 · Follow-up</span></header>
+        <div class="hz" aria-hidden="true"></div>
+        <ol>
+          <li data-at="0.22"><div><p class="t">Interview people who already pay to solve the problem.</p><p class="why">14 interviews. Existing buyers gave the sharpest objections.</p></div><span class="stamp pass">Passed</span></li>
+          <li data-at="0.42" class="untested"><div><p class="t">Ask about the last time it happened, never the future.</p><p class="why">Not checked this round.</p></div><span class="stamp none">Not inspected</span></li>
+          <li data-at="0.62"><div><p class="t">Twenty conversations before writing any copy.<span class="strike"></span></p><p class="why">Patterns repeated after twelve. Revised to twelve.</p></div><span class="stamp rev">Revised</span></li>
+        </ol>
+        <p class="foot mono"><span>Results are sample content</span><span>Q-001</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="close" id="watch" data-sc-act="pin" data-sc-span="1.2" aria-labelledby="h-close">
+    <div data-sc-stage class="stage">
+      <h2 id="h-close" class="stencil" data-sc-cue="0.1">Episode 01<br>is out.</h2>
+      <div class="row" data-sc-cue="0.15">
+        <div style="display:grid;gap:18px">
+          <p class="lead">Follow RITON from an empty site to its first paying customer. A new floor every few weeks.</p>
+          <p><a class="btn" href="#watch">Watch Episode 01 <i></i></a></p>
+          <p class="mono muted">YouTube · Spotify · Apple Podcasts: links coming soon</p>
+        </div>
+        <div class="tblock">
+          <div class="hz wide"></div>
+          <div class="wide"><span>Issued for</span>Construction</div>
+          <div><span>Sheet</span>A-900 Issue</div><div><span>Revision</span>A · 24 Nov 2026</div>
+          <div class="wide"><span>Ground Zero</span>Business under construction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

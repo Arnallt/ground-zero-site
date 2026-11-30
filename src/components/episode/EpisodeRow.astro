@@ -1,0 +1,38 @@
+---
+/** Drawing-register row for an episode. Use inside <table class="register episodes"> */
+import Callout from '../symbols/Callout.astro';
+import { epHref, guestOf, minutes, seasonCode, type Episode } from '../../lib/data';
+interface Props { ep: Episode }
+const { ep } = Astro.props;
+const d = ep.data;
+const released = d.status === 'released';
+const guest = await guestOf(ep);
+const deltas = (d.results ?? []).filter((r) => r.outcome !== 'held').length;
+---
+<tr class:list={['ep-row', { upcoming: !released }]}>
+  <td class="c-callout"><Callout n={d.type === 'finale' ? 'FN' : d.number} sheet={seasonCode(d.season.id)} dashed={!released} delta={d.type === 'followup'} size={44} /></td>
+  <td class="c-q">
+    <a href={epHref(ep)} class="display q">{d.question}</a>
+    <span class="note muted dept">{d.department} · {d.topic}</span>
+  </td>
+  <td class="c-guest note muted">{guest ? guest.data.name : 'Guest TBC'}</td>
+  <td class="c-dur note muted">{minutes(d.duration)}</td>
+  <td class="c-status note"><span class:list={['swatch', { dashed: !released }]} aria-hidden="true"></span>{released ? 'Released' : 'Upcoming'}</td>
+  <td class="c-delta note">{deltas ? <span class="redline">Δ {deltas}</span> : <span class="muted">—</span>}</td>
+</tr>
+<style>
+  .ep-row { position: relative; transition: background-color var(--t-fast) var(--ease-out); }
+  .ep-row:hover { background: var(--vellum-2); }
+  .ep-row:has(.q:focus-visible) { background: var(--vellum-2); }
+  .q { font-size: var(--fs-28); display: block; }
+  .q::after { content: ""; position: absolute; inset: 0; } /* whole row clickable */
+  .upcoming .q { color: var(--ink-60); }
+  .dept { display: block; margin-top: 6px; }
+  .c-callout { width: 64px; }
+  .c-guest, .c-dur, .c-status, .c-delta { white-space: nowrap; }
+  .swatch { display: inline-block; width: 22px; margin-right: 8px; vertical-align: middle; border-top: var(--pen-070) solid currentColor; }
+  .swatch.dashed { border-top-style: dashed; }
+  .redline { color: var(--redline-text); }
+  @media (max-width: 767px) { .c-guest, .c-dur, .c-delta { display: none; } .q { font-size: var(--fs-21); } }
+  @container (max-width: 720px) { .c-guest, .c-dur, .c-delta { display: none; } .q { font-size: var(--fs-21); } }
+</style>

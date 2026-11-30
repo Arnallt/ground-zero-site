@@ -1,0 +1,89 @@
+---
+import Sheet from '../layouts/Sheet.astro';
+import RevisionDelta from '../components/symbols/RevisionDelta.astro';
+import { DEPARTMENTS, epHref, isoDate, revisionSchedule, sheetNo, type DeptCode } from '../lib/data';
+
+const rows = await revisionSchedule();
+const codes = Object.keys(DEPARTMENTS) as DeptCode[];
+---
+<Sheet title="Revision Schedule" sheet="R-100" description="Every decision and every result that changed the plan, logged like a drawing revision table.">
+  <header class="head">
+    <h1 class="display">Revision Schedule</h1>
+    <p class="intro">Every decision and every result that changed the plan, logged like a drawing revision table.</p>
+  </header>
+
+  <div class="filter" data-filter hidden>
+    <span class="note muted">Department</span>
+    <div class="toggles">
+      <button type="button" class="tog note" aria-pressed="true" data-dept="">All</button>
+      {codes.map((c) => (
+        <button type="button" class="tog note" aria-pressed="false" data-dept={c} title={DEPARTMENTS[c]} aria-label={`${c} ${DEPARTMENTS[c]}`}>
+          {c}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="reg-wrap">
+    <table class="register">
+      <thead>
+        <tr>
+          <th scope="col">Rev</th>
+          <th scope="col">Date</th>
+          <th scope="col">Description</th>
+          <th scope="col">Episode</th>
+          <th scope="col">By</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr data-dept={r.department ?? ''}>
+            <td class="c-rev">{r.evidence ? <RevisionDelta rev={r.rev} /> : <span class="note">{r.rev}</span>}</td>
+            <td class="note muted nowrap">{r.date.getTime() ? isoDate(r.date) : 'TBC'}</td>
+            <td class="c-desc">{r.description}</td>
+            <td class="note nowrap">{r.episode ? <a class="link" href={epHref(r.episode)}>{sheetNo(r.episode)}</a> : '—'}</td>
+            <td class="note muted">{r.by}</td>
+          </tr>
+        ))}
+        <tr class="empty" data-empty hidden><td colspan="5" class="note">NO REVISIONS IN THIS DEPARTMENT YET</td></tr>
+      </tbody>
+    </table>
+  </div>
+</Sheet>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter] button'));
+  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('tr[data-dept]'));
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  document.querySelector<HTMLElement>('[data-filter]')!.hidden = false;
+  buttons.forEach((btn) => btn.addEventListener('click', () => {
+    const dept = btn.dataset.dept ?? '';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    rows.forEach((row) => { row.hidden = dept !== '' && row.dataset.dept !== dept; });
+    empty.hidden = rows.some((row) => !row.hidden);
+  }));
+</script>
+
+<style>
+  .head { padding-top: var(--s-8); }
+  .head h1 { font-size: var(--fs-64); }
+  @media (min-width: 768px) { .head h1 { font-size: var(--fs-112); } }
+  .intro { font-size: var(--fs-21); max-width: 40ch; margin-top: var(--s-2); line-height: 1.4; }
+  .filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin: var(--s-8) 0 var(--s-3); }
+  .nowrap { white-space: nowrap; }
+  .filter[hidden] { display: none; }
+  .toggles { display: flex; flex-wrap: wrap; gap: 4px; }
+  .tog { min-width: 44px; min-height: 44px; padding: 0 12px; border: var(--pen-025) solid transparent; background: transparent; cursor: pointer; }
+  .tog:hover { border-color: var(--ink); }
+  .tog[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--vellum); }
+  .reg-wrap { container-type: inline-size; width: 100%; margin-bottom: var(--s-12); }
+  .c-rev { width: 64px; }
+  .c-desc { min-width: 16ch; }
+  tr[hidden] { display: none; }
+  @container (max-width: 600px) {
+    thead { display: none; }
+    tr { display: grid; grid-template-columns: 48px 1fr; column-gap: 12px; padding: 14px 0; border-bottom: var(--pen-025) solid var(--ink-15); }
+    td { border: 0; padding: 2px 0; }
+    td:nth-child(n+2) { grid-column: 2; }
+  }
+</style>

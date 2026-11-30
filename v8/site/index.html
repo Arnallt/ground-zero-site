@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ground Zero · Business Under Construction</title>
+<meta name="description" content="A show where experts help build a real company, RITON, on camera. Weeks later we check whether their advice worked.">
+<meta name="theme-color" content="#174F8C">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M0 0h32v32H0z' fill='%23174F8C'/><path d='M6 8h20L16 24z' fill='none' stroke='white' stroke-width='2.6'/></svg>">
+<link rel="preload" href="fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="film/A-land.webp" media="(min-width: 761px) and (min-aspect-ratio: 1001/1000)" fetchpriority="high">
+<link rel="preload" as="image" href="film/A-port.webp" media="(max-width: 760px), (max-aspect-ratio: 1/1)" fetchpriority="high">
+<script>document.documentElement.classList.toggle('js', !matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<style>
+@font-face { font-family: "Mona Sans"; src: url(fonts/mona.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+:root { --blue: #174F8C; --deep: #0C2A50; --ink: #0A1A31; --white: #F3F6F9; --orange: #F26A21; --gut: clamp(18px, 3vw, 52px); --vh: 1vh; --out: cubic-bezier(.23, 1, .32, 1); }
+@supports (height: 1lvh) { :root { --vh: 1lvh; } }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: #05101f; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--white); font: 450 clamp(17px, 1.35vw, 22px)/1.42 "Mona Sans", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, p, ol, ul, li { margin: 0; padding: 0; list-style: none; font-weight: inherit; }
+::selection { background: var(--orange); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- bar ---- */
+.bar { position: fixed; z-index: 20; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 76px; padding: 0 var(--gut); pointer-events: none; transition: color 200ms ease; }
+.bar.pale { color: var(--ink); }
+.bar > * { pointer-events: auto; }
+.mark { justify-self: start; color: inherit; text-decoration: none; font-weight: 780; font-stretch: 118%; letter-spacing: -.01em; padding: 12px 0; }
+.nav { display: flex; }
+.nav button { appearance: none; border: 0; background: none; color: inherit; font: 520 15px/1 "Mona Sans", Arial, sans-serif; padding: 15px 13px; min-height: 44px; cursor: pointer; opacity: .82; }
+.nav button[aria-current] { opacity: 1; box-shadow: inset 0 -3px 0 var(--orange); }
+@media (hover: hover) and (pointer: fine) { .nav button:hover { opacity: 1; } .btn:hover svg { transform: translateX(4px); } }
+.btn { display: inline-flex; align-items: center; gap: .6em; min-height: 46px; padding: 0 20px; background: var(--orange); color: var(--ink); font: 720 16px/1 "Mona Sans", Arial, sans-serif; text-decoration: none; white-space: nowrap; transition: transform 160ms var(--out); -webkit-tap-highlight-color: transparent; }
+.bar .btn { justify-self: end; }
+.btn svg { width: 1em; height: 1em; transition: transform 200ms var(--out); }
+.btn:active { transform: scale(.97); }
+
+/* ---- shots: one fixed screen each; the next is lowered over it like a slab ---- */
+.ch { position: relative; }
+.js .ch { height: calc(var(--len) * 100 * var(--vh)); }
+.stage { position: relative; height: calc(100 * var(--vh)); overflow: hidden; background: var(--bg, #05101f); }
+.js .stage { position: fixed; inset: 0 0 auto; transform: translateY(-112%); will-change: transform; overflow: visible; }
+.js #top .stage { transform: none; }
+.js .stage::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; background: linear-gradient(#565b60, #2b2e31 34%, #17191b); box-shadow: 0 18px 40px #0009; }
+.film { position: absolute; inset: 0; overflow: hidden; }
+.film img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block; }
+.film video { opacity: 0; } .film video.on { opacity: 1; }
+.copy { position: absolute; inset: 0; }
+.film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--scrim, #0000), #0000 52%); }
+#season { --scrim: #cfd8e0e8; } #followup { --scrim: #06080bf2; } #watch { --scrim: #101a34d9; }
+.copy > * { position: absolute; left: var(--gut); }
+.big { font-weight: 800; font-stretch: 112%; letter-spacing: -.035em; line-height: .93; text-wrap: balance; }
+.mid { font-weight: 620; font-stretch: 104%; letter-spacing: -.02em; line-height: 1.12; text-wrap: balance; }
+.beat { will-change: transform, opacity; }
+
+#top { --len: 4; --bg: var(--blue); }
+#top .intro { top: calc(50 * var(--vh)); width: min(24.5vw, 30em); transform: translateY(-50%); }
+#top .tag { font-size: min(3.3vw, calc(8 * var(--vh))); }
+#top .intro p + p { margin-top: 1.2em; text-wrap: pretty; }
+#company { --len: 3; }
+#company .say { top: 0; left: 0; width: 100%; height: 100%; }
+#company .say > * { position: absolute; left: var(--gut); }
+#company h2 { top: calc(13 * var(--vh)); }
+#company .big { font-size: min(4.8vw, calc(8.4 * var(--vh))); }
+#company .mid { bottom: calc(11 * var(--vh)); font-size: min(2.3vw, 38px); max-width: 18em; text-shadow: 0 0 24px #0c2a5099; }
+#season { --len: 7; --bg: #C6CDD4; color: var(--ink); }
+#season .head { top: calc(15 * var(--vh)); }
+#season .big { font-size: min(6vw, calc(11 * var(--vh))); }
+#season .head p { margin-top: .6em; }
+#season ol { top: 0; left: 0; width: 100%; height: 100%; }
+#season ol li { position: absolute; left: var(--gut); top: calc(48 * var(--vh)); width: min(33vw, 17em); font-size: min(2.9vw, calc(5.2 * var(--vh))); }
+#season ol b { display: block; font-size: 2.3em; line-height: .9; font-weight: 820; font-stretch: 112%; letter-spacing: -.04em; margin-bottom: .16em; }
+#season em { font-style: normal; display: inline-block; vertical-align: middle; margin-left: .7em; font: 720 16px/1 "Mona Sans", Arial, sans-serif; letter-spacing: 0; background: var(--orange); padding: 9px 12px; }
+.lv { z-index: 1; position: absolute; left: 0; top: 0; width: 92px; margin: -1px 0 0 -100px; border-top: 2px solid var(--blue); font: 640 14px/1 "Mona Sans", Arial, sans-serif; color: var(--deep); opacity: 0; }
+.lv span { position: absolute; left: 0; bottom: 5px; }
+.lv::after { content: ""; position: absolute; right: -1px; top: -8px; width: 2px; height: 14px; background: var(--blue); transform: rotate(45deg); }
+#followup { --len: 5; --bg: #06080b; }
+#followup .head { top: calc(15 * var(--vh)); width: 36vw; }
+#followup .big { font-size: min(4.6vw, calc(9 * var(--vh))); white-space: nowrap; }
+#followup .head p { margin-top: .7em; }
+#followup ul { left: 0; top: 0; width: 100%; height: 100%; }
+#followup li { position: absolute; left: var(--gut); top: calc(50 * var(--vh)); width: min(31vw, 18em); font-size: min(2.3vw, calc(4.2 * var(--vh))); }
+#followup .ver { margin-top: .55em; font-weight: 800; font-size: 1.22em; line-height: 1.08; }
+.ok { color: #93D07A; } .wait { color: #A9C7E8; } .rev { color: #FF8A4A; }
+.strike { position: relative; display: inline-block; } .strike i { position: absolute; left: -.05em; right: -.05em; top: 54%; height: .1em; background: #FF8A4A; transform-origin: left; }
+#followup .plate { bottom: 76px; font-size: 14px; opacity: .86; }
+#watch { --len: 3; --bg: #14233b; }
+#watch .end { top: calc(18 * var(--vh)); width: 46vw; }
+#watch .big { white-space: nowrap; font-size: min(6.6vw, calc(12.5 * var(--vh))); }
+#watch .mid { margin: .8em 0 1.3em; font-size: min(1.9vw, 30px); }
+#watch .btn { min-height: 62px; padding: 0 28px; font-size: 20px; }
+#watch small { display: block; margin-top: 1.1em; font-size: 15px; }
+
+/* level mark: the height the camera is working at */
+.level { position: fixed; z-index: 15; left: var(--gut); bottom: max(22px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 9px; font: 640 16px/1 "Mona Sans", Arial, sans-serif; pointer-events: none; transition: color 200ms ease; }
+.level.pale { color: var(--ink); }
+.level svg { width: 18px; height: 16px; }
+html:not(.js) .level { display: none; }
+
+@media (min-width: 761px) and (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 3/2) { :is(#top, #company) { --bg: var(--deep); } :is(#top, #company) .film { bottom: auto; height: 56.25vw; } #top .intro { top: auto; bottom: 0; left: 0; transform: none; padding: 24px 30vw 64px var(--gut); width: 100vw; background: var(--deep); border-top: 2px solid #ffffffb0; } #top .intro p + p { margin-top: .5em; } }
+/* ---- phones: film on top, copy in a solid title block ---- */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  :root { --pan: max(calc(34 * var(--svh, 1vh)), 268px); --stage: calc(100 * var(--svh, 1vh)); }
+  @supports (height: 1svh) { :root { --svh: 1svh; } }
+  .bar { height: 62px; grid-template-columns: 1fr auto; } .nav { display: none; } .bar .btn { min-height: 44px; padding: 0 15px; }
+  .stage { height: calc(100 * var(--svh, 1vh)); display: block; }
+  .film { bottom: auto; height: calc(100% - var(--pan)); }
+  .film img, .film video { object-position: 50% 50%; }
+  .copy { top: auto; height: var(--pan); background: var(--deep); border-top: 2px solid #ffffffb0; color: var(--white); }
+  .copy::before { content: ""; position: absolute; inset: 8px; border: 1px solid #ffffff40; pointer-events: none; }
+  .copy > *, #season ol li, #followup li { left: 26px; right: 26px; width: auto !important; top: 28px !important; bottom: auto !important; }
+  #season ol, #followup ul { left: 0; right: 0; top: 0 !important; }
+  #top .intro { transform: none; left: 26px; right: 26px; padding: 0; background: none; border: 0; }
+  .film::after { display: none; }
+  #company .say { inset: 0 !important; height: auto; } #company .say > * { position: static; } #company .say { padding: 28px 26px; }
+  #top .tag, #company .big, #season .big, #followup .big, #watch .big { font-size: min(9vw, 46px); }
+  #company .mid, #watch .mid { font-size: min(5vw, 25px); margin: .6em 0; } #top .intro p + p { margin-top: .8em; }
+  #company .big { font-size: min(7.6vw, 46px); }
+  #season ol li { font-size: min(6vw, 30px); } #season ol b { font-size: 1.9em; }
+  #followup li { font-size: min(5.4vw, 28px); } #followup .plate { top: auto !important; bottom: 22px !important; font-size: 13px; }
+  #watch .btn { min-height: 54px; font-size: 18px; } #watch small { font-size: 14px; margin-top: .8em; max-width: 24em; }
+  .lv { display: none; }
+  .level { bottom: calc(var(--pan) + 14px); left: 20px; text-shadow: 0 0 10px #0008; } .level.pale { text-shadow: none; }
+}
+@media (max-width: 760px) and (max-height: 640px) { body { font-size: 16px; } .copy > *, #season ol li, #followup li { top: 22px !important; } #watch .big, #company .big { font-size: 30px; } #watch .mid { font-size: 17px; margin: .4em 0 .6em; } #watch .btn { min-height: 46px; } }
+
+/* ---- reduced motion or no script: stacked finished frames ---- */
+html:not(.js) #season .stage { height: auto; min-height: calc(100 * var(--vh)); padding: calc(44 * var(--vh)) var(--gut) 60px; }
+html:not(.js) #followup .stage { height: auto; min-height: calc(100 * var(--vh)); padding: calc(42 * var(--vh)) var(--gut) 60px; }
+html:not(.js) :is(#season, #followup) .copy { position: static; background: none; border: 0; height: auto; }
+html:not(.js) :is(#season ol, #followup ul, #season ol li, #followup li, #followup .plate) { position: relative; inset: auto !important; left: 0 !important; width: min(40vw, 30em) !important; height: auto; opacity: 1; }
+html:not(.js) #season ol li { font-size: 17px; margin-bottom: 10px; } html:not(.js) #season ol b { font-size: 1.15em; margin: 0; }
+html:not(.js) #followup li { margin-bottom: 26px; font-size: 20px; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  html:not(.js) :is(#season, #followup) .stage { padding: calc(100 * var(--svh, 1vh) - var(--pan) + 24px) 26px 40px; background: var(--deep); color: var(--white); }
+  html:not(.js) :is(#season, #followup) .film { height: calc(100 * var(--svh, 1vh) - var(--pan)); }
+  html:not(.js) :is(#season ol, #followup ul, #season ol li, #followup li, #followup .plate) { width: auto !important; }
+  html:not(.js) :is(#season, #followup) .head { position: relative; top: 0 !important; left: 0; right: 0; margin-bottom: 24px; } html:not(.js) :is(#season, #followup) .copy::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="#top">Ground Zero</a>
+  <nav class="nav" aria-label="Chapters">
+    <button data-go="top">Title</button><button data-go="company">The company</button><button data-go="season">Season 01</button><button data-go="followup">Follow-up</button><button data-go="watch">Watch</button>
+  </nav>
+  <a class="btn" href="#watch">Watch EP01 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+</header>
+
+<main>
+  <section class="ch" id="top" data-shot="A"><div class="stage"><div class="film"></div><div class="copy">
+    <h1 class="sr">Ground Zero</h1>
+    <div class="intro beat" data-out=".07 .15"><p class="tag big">Business under construction.</p><p>A show. Experts help build a real company on camera. Weeks later, we check whether they were right.</p></div>
+  </div></div></section>
+
+  <section class="ch" id="company" data-shot="B"><div class="stage"><div class="film"></div><div class="copy">
+    <div class="say beat" data-in=".6 .72"><h2 class="big">One real company: <span class="sr">RITON. </span><br>zero customers, so far.</h2><p class="mid">Eleven episodes, one goal: its first paying customer.</p></div>
+  </div></div></section>
+
+  <section class="ch" id="season" data-shot="C"><div class="stage"><div class="film"></div><div class="copy">
+    <div class="head beat" data-phone-out=".03 .05"><h2 class="big">Season 01</h2><p>Every episode adds a floor.</p></div>
+    <ol>
+      <li><b>EP01</b>Who would actually pay for this? <em>Out now</em></li>
+      <li><b>EP02</b>How do you make people care about what you’re building?</li>
+      <li><b>EP03</b>Can posting on LinkedIn actually build a business?</li>
+      <li><b>EP04</b>How do you get people talking about your business?</li>
+      <li><b>EP05</b>How do you get into rooms you’re not invited to?</li>
+      <li><b>EP06</b>Can you get customers by messaging strangers?</li>
+      <li><b>EP07</b>What makes someone say yes?</li>
+      <li><b>EP08</b>How much should you charge?</li>
+      <li><b>EP09</b>What should a founder actually spend their time on?</li>
+      <li><b>EP10</b>Can we get someone to pay for this?</li>
+      <li><b>Finale</b>Did we make it?</li>
+    </ol>
+  </div></div></section>
+
+  <section class="ch" id="followup" data-shot="D"><div class="stage"><div class="film"></div><div class="copy">
+    <div class="head beat" data-phone-out=".08 .12"><h2 class="big">The follow-up</h2><p>Weeks later: did Episode 01’s advice hold up under load?</p></div>
+    <ul>
+      <li class="beat" data-in=".12 .16" data-out=".42 .46"><p class="mid">Interview people who already pay to solve it.</p><p class="ver ok beat" data-in=".22 .25">Worked: we held 14.</p></li>
+      <li class="beat" data-in=".47 .51" data-out=".69 .73"><p class="mid">Ask about the last time it happened, never the future.</p><p class="ver wait beat" data-in=".56 .59">Not tested yet.</p></li>
+      <li class="beat" data-in=".74 .78"><p class="mid"><span class="strike">Twenty<i></i></span> conversations before any copy.</p><p class="ver rev beat" data-in=".87 .9">Revised to twelve: the patterns repeated.</p></li>
+    </ul>
+    <p class="plate">Results shown are sample content.</p>
+  </div></div></section>
+
+  <section class="ch" id="watch" data-shot="E"><div class="stage"><div class="film"></div><div class="copy">
+    <div class="end beat" data-in=".2 .4"><h2 class="big">Episode 01<br>is out.</h2><p class="mid">Follow RITON from zero to its first paying customer.</p><a class="btn" href="#watch">Watch Episode 01 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a><small>YouTube, Spotify and Apple Podcasts links coming soon.</small></div>
+  </div></div></section>
+</main>
+<p class="level" aria-hidden="true"><svg viewBox="0 0 18 16"><path d="M1 1.5h16L9 14.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>±0.00</span></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>

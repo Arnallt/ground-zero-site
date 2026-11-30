@@ -93,9 +93,9 @@ def A(port):
     obj('marks', marks, ink)
     world('kloofendal_48d_partly_cloudy_puresky', .42, 40, horizon=[(.10, (.016, .062, .17)), (.6, (.004, .015, .05))])
     sun(118, 24, 5.2, (1., .84, .64), .5)
-    p0 = ((0., -33., 0.), 173., 0., 90., 85.) if port else ((-14.5, -1., 0.), 252., 0., 90., 85.)   # plan view; copy sits left (landscape) or below (portrait)
-    K = [(0, *p0), (16, *p0), (62, (6., -2., 3.), 120. if port else 92., 22., 46., 40.),
-         (100, (6., -4., 4.), 78. if port else 58., 52., 17., 30. if port else 28.),
+    p0 = ((-1., 0., 0.), 205., 0., 90., 85.) if port else ((-14.5, -1., 0.), 252., 0., 90., 85.)   # plan view; on phones the copy has its own panel, so the plan is centred
+    K = [(0, *p0), (16, *p0), (62, (6., -2., 3.), 92., 22., 46., 40.),
+         (100, (6., -4., 4.), 58., 52., 17., 28.),
          (128, (cx - 2, cy, 5.), 42., 30., 34., 26.), (150, (cx, cy, 2.), 24., 8., 78., 24.), (172, (cx, cy, -20.), 24., 0., 90., 22.)]
     def state(f):
         for i, (o, l) in enumerate(zip(obs, L)):
@@ -105,11 +105,11 @@ def A(port):
 
 # ---------------------------------------------------------------- B: RITON lands at the bottom of the shaft
 def B(port):
-    cam = Cam(); hw, hh, r = (9., 16., 3.) if port else (17., 13.5, 3.); ring = []
+    cam = Cam(); hw, hh, r = 18., 19., 3.; ring = []
     for sx, sy, a0 in ((1, -1, -90), (1, 1, 0), (-1, 1, 90), (-1, -1, 180)):
         for k in range(9): a = math.radians(a0 + k * 11.25); ring.append((sx * (hw - r) + r * math.cos(a), sy * (hh - r) + r * math.sin(a)))
     walls(ring, 0, 46, concrete(4.2, .9)); sheet(60, None, paper(None, 1.))
-    ink = ink_(); W = 12.4 if port else 21.; steel = tex_mat('steel', 'metal_plate_02', 3.2, .3, 1.35, .04, (.3, .6), .2); tint(steel, (2.3, .36, .12))
+    ink = ink_(); W = 21.; steel = tex_mat('steel', 'metal_plate_02', 3.2, .3, 1.35, .04, (.3, .6), .2); tint(steel, (2.3, .36, .12))
     g, cap = glyphs('RITON', 'mona100', W, .05, 1.1, .05); y0 = -cap / 2; marks = bmesh.new()
     for y in (y0, y0 + cap): flatline(marks, [(-W / 2 - 1.2, y), (W / 2 + 1.2, y)], .016)
     for s, f, x, gw in g:
@@ -117,10 +117,10 @@ def B(port):
         outline(f, .04, ink).location = (x - W / 2, y0, 0)
     obj('marks', marks, ink); ob = [obj('R', s, steel, (x - W / 2, y0, 40)) for s, f, x, gw in g]; hits = [26 + i * 8 for i in range(5)]
     chips = [Debris(26, [(x - W / 2 + gw * u, y0 + cap * v, .05) for u in (0, .5, 1) for v in (0, .5, 1)], h, steel, (.015, .06), 2.6, 2.8, 5 + i) for i, (h, (s, f, x, gw)) in enumerate(zip(hits, g))]
-    world('kloofendal_48d_partly_cloudy_puresky', .30); spot((15, 5, 44), (-1, 0, 0), 190000, (1., .84, .62), 40, .5); area((0, 0, 45), (0, 0, 0), (24, 18), 2600, (.5, .72, 1.)); air((0, 0, 22), (60, 60, 43.9), .004)
+    world('kloofendal_48d_partly_cloudy_puresky', .30); spot((15, 5, 44), (-1, 0, 0), 190000, (1., .84, .62), 35, .5); area((0, 0, 45), (0, 0, 0), (24, 18), 2600, (.5, .72, 1.)); air((0, 0, 22), (60, 60, 43.9), .004)
     o3 = (0., 0., 0.)
-    K = [(0, o3, 44., -10., 90., 24.), (30, o3, 24. if port else 20., -4., 90., 22.), (66, o3, 20. if port else 17.5, 0., 87., 24.),
-         (92, (0., .2, .3), 19. if port else 14.6, 8., 50., 22.), (120, (0., -.3, .9), 18. if port else 15.6, 13., 24., 20.)]
+    K = [(0, o3, 44., -10., 90., 24.), (30, o3, 20., -4., 90., 22.), (66, o3, 18.5 if port else 17.5, 0., 87., 24.),
+         (92, (0., .2, .3), 15.8 if port else 14.6, 6., 52., 20.), (120, (0., -.2, .9), 17. if port else 16., 11., 25., 20.)]
     def state(f):
         for o, h in zip(ob, hits):
             t = (h - f) / 24.; o.location.z = .55 + (16.7 * t * t if t > 0 else .10 * math.exp(-(f - h) / 2.) * abs(math.sin((f - h) * 1.1)))
@@ -130,12 +130,12 @@ def B(port):
     return 120, state
 
 # ---------------------------------------------------------------- C: a floor per episode
-FH, TX, TY, NF = 3.8, 15., 10., 11
-def netting(a, c):
+FH, TX, TY, NF = 3.8, 15., 10., 11; MIST = (.50, .57, .64)
+def netting(a, c, fog):
     """Debris mesh: half-transparent woven sheet."""
     m, n, l, b = new_mat('net'); b.inputs['Base Color'].default_value = (.06, .16, .34, 1); b.inputs['Roughness'].default_value = .9
     t = n.new('ShaderNodeBsdfTransparent'); tr = n.new('ShaderNodeBsdfTranslucent'); tr.inputs[0].default_value = (.10, .24, .46, 1); m1 = n.new('ShaderNodeMixShader'); m1.inputs[0].default_value = .5; l.new(b.outputs[0], m1.inputs[1]); l.new(tr.outputs[0], m1.inputs[2])
-    m2 = n.new('ShaderNodeMixShader'); m2.inputs[0].default_value = .42; l.new(t.outputs[0], m2.inputs[1]); l.new(m1.outputs[0], m2.inputs[2]); l.new(m2.outputs[0], out_of(n).inputs[0]); return haze(m, a, c)
+    m2 = n.new('ShaderNodeMixShader'); m2.inputs[0].default_value = .42; l.new(t.outputs[0], m2.inputs[1]); l.new(m1.outputs[0], m2.inputs[2]); l.new(m2.outputs[0], out_of(n).inputs[0]); return haze(m, a, c, fog)
 def floor_mesh(red, conc, orange, dark, k, net):
     bm = bmesh.new(); X, Y = TX / 2, TY / 2; z = FH - .48
     for x in (-X + .3, 0, X - .3):
@@ -159,13 +159,13 @@ def floor_mesh(red, conc, orange, dark, k, net):
     o3 = obj('rail', rl, orange); o2.parent = o3.parent = o1; R = random.Random(k * 7 + 1)
     # loads left on the deck, deck ribs under it, and netting over some bays
     ld = bmesh.new()
-    if k:
+    if k < NF - 1:
         for i in range(R.randint(2, 4)):
             x, y = R.uniform(-5.5, 5.5), R.uniform(-2.6, 2.6)
             if R.random() < .5:
-                for j in range(5): ibeam(ld, (x - 2, y + j * .32, .16 + (j % 2) * .02), (x + 2, y + j * .32, .16 + (j % 2) * .02), .26, .24, .03)
+                for j in range(5): ibeam(ld, (x - 2, y + j * .32, FH + .14 + (j % 2) * .02), (x + 2, y + j * .32, FH + .14 + (j % 2) * .02), .26, .24, .03)
             else:
-                for j in range(R.randint(1, 3)): box(ld, (x, y, .16 + j * .62), (1.15, 1., .5), 1)
+                for j in range(R.randint(1, 3)): box(ld, (x, y, FH + .27 + j * .56), (1.15, 1., .5), 1)
         nt = bmesh.new()
         for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
             if R.random() < .3:
@@ -205,14 +205,14 @@ def studio_floor(k):
     for x in (-4.5, -1.5, 1.5, 4.5):
         for y in (-2.2, 1.4): area((x, y, z1 - .25), (x, y, 0), (1.2, .5), 46 * k, (1., .68, .36)); box(bm, (x, y, z1 - .2), (1.2, .12, .06))
     obj('tubes', bm, tube)
-def build_tower(a=140, c=420):
-    red = haze(paint('red', (.30, .052, .026), .55, .25, .35), a, c); conc = haze(tex_mat('slab', 'concrete_wall_008', 3., .2, .66, .03), a, c); orange = haze(paint('orange', (.80, .17, .015), .5), a, c); dark = paint('dark', (.06, .06, .06), .4, .9)
+def build_tower(a, c, fog):
+    red = haze(paint('red', (.30, .052, .026), .55, .25, .35), a, c, fog); conc = haze(tex_mat('slab', 'concrete_wall_008', 3., .2, .66, .03), a, c, fog); orange = haze(paint('orange', (.80, .17, .015), .5), a, c, fog); dark = paint('dark', (.06, .06, .06), .4, .9)
     pad = bmesh.new(); box(pad, (0, 0, -.35), (TX + 3, TY + 3, .7)); obj('pad', pad, conc, bevel=.03)
-    net = netting(a, c)
+    net = netting(a, c, fog)
     return [floor_mesh(red, conc, orange, dark, k, net) for k in range(NF)], conc, orange, dark
 def C(port):
-    cam = Cam(); floors, conc, orange, dark = build_tower(900, 2000); line = glow('wire', (.42, .70, 1.), .9); ghosts = [ghost_floor(line, k) for k in range(NF)]
-    sheet(1500, None, paper((45, 190), fogcol=(.008, .030, .080)), -.3); studio_floor(1.6)
+    cam = Cam(); floors, conc, orange, dark = build_tower(90, 620, MIST); line = glow('wire', (.012, .075, .36), 1.); ghosts = [ghost_floor(line, k) for k in range(NF)]
+    sheet(1500, None, paper((38, 210), fogcol=MIST), -.3); studio_floor(1.6)
     hb = bmesh.new(); box(hb, (0, 0, 6.2), (.7, .5, 1.1)); box(hb, (0, 0, 5.4), (.3, .3, .7))          # hook block and slings
     cb = bmesh.new()
     for x in (-.11, .11): rod(cb, (x, 0, 0), (x, 0, 1), .04)
@@ -220,12 +220,11 @@ def C(port):
     for x in (-TX / 2 + .4, TX / 2 - .4):
         for y in (-TY / 2 + .4, TY / 2 - .4): rod(hb, (0, 0, 5.1), (x, y, 0), .04)
     hook = obj('hook', hb, dark); tower_crane(64, 36, orange, -41.2, (-16, 14, -.3))
-    night = (.008, .030, .080); world('qwantani_dusk_1_puresky', .15, 200, sky=night, horizon=[(.2, (.007, .026, .075)), (.6, (.0015, .006, .02))])
-    for x, y, tx, ty, z, e in ((-38, -26, -2, -2, 14, 120000), (34, -36, 3, -2, 26, 90000), (30, 34, 2, 2, 20, 150000)): spot((x, y, .6), (tx, ty, z), e, (1., .74, .44), 56, .5)
-    sun(-120, 34, .55, (.40, .62, 1.), 2.); air((0, 0, 40), (160, 160, 90), .0005, aniso=.6)
+    world('kloofendal_48d_partly_cloudy_puresky', .9, 200, sky=MIST, horizon=[(.22, (.40, .50, .62)), (.8, (.16, .28, .46))])
+    sun(-52, 30, 3.0, (1., .84, .66), 4.)
     LEAD, STEP, END = 14, 18, 44; hits = [LEAD + 8 + k * STEP for k in range(1, NF)]; total = LEAD + 8 + NF * STEP + END
     dust = [Debris(16, [(sx * TX / 2 * u, -TY / 2, k * FH + .1) for u in (.2, .6, 1) for sx in (-1, 1)], h, conc, (.02, .07), 2.2, 1.8, 30 + k, floor=max(0, k * FH - 6)) for k, h in zip(range(1, NF), hits)]
-    shift = (0., -.10) if port else (-.20, 0.)
+    shift = (0., .06) if port else (-.20, 0.)
     def state(f):
         u = clamp((f - LEAD) / (NF * STEP)); lvl = u * NF
         for k, (o, slab, rail) in enumerate(floors):
@@ -240,9 +239,9 @@ def C(port):
         hook.location.z = floors[cur][0].location.z + FH + max(0, f - hits[cur - 1]) * .5 if cur else NF * FH + (f - hits[-1]) * .9
         cable.location = (0, 0, hook.location.z + 6.6); cable.scale.z = max(.1, 64.5 - hook.location.z - 6.6); hook.location.z = min(hook.location.z, 56)
         for d in dust: d.at(f)
-        end = smooth(span(f, total - END - 4, total - 4)); base = smooth(span(f, 0, LEAD + 10)); m = 1.45 if port else 1
+        end = smooth(span(f, total - END - 4, total - 4)); base = smooth(span(f, 0, LEAD + 10)); m = 1
         z = 2.6 + lvl * FH * .93; dist = (27 + lvl * .9 + (1 - base) * 12) * m
-        cam.orbit((0, 0, z + (NF * FH * .52 - z) * end), dist + (88 * (1.35 if port else 1) - dist) * end, -24 + lvl * 8.2 + 12 * end, 9 + 3 * math.sin(u * 3.1) + 2 * end, 30, shift, thud(f, hits, .075, 2.4), f)
+        cam.orbit((0, 0, z + (NF * FH * .52 - z) * end), dist + ((50 if port else 74) - dist) * end, -24 + lvl * 8.2 + 12 * end, 9 + 3 * math.sin(u * 3.1) + 2 * end, 30, shift, thud(f, hits, .075, 2.4), f)
     # left edge of each floor's slab on screen, for the level marks drawn in HTML
     state.anchors = lambda f: [min(cam.px((x * TX / 2, y * TY / 2, (k + 1) * FH)) for x in (-1, 1) for y in (-1, 1)) for k in range(NF)]
     return total, state
@@ -286,7 +285,7 @@ def D(port):
     world('empty_warehouse_01', .16, 60, sky=(.004, .006, .010)); area((-6, -7, 9), (0, 0, 2), (5, 5), 620, (.62, .76, 1.)); area((9, 6, 6), (0, 0, 3), (3, 6), 1500, (1., .62, .30)); area((-13, 3, 3), (0, 0, 2), (1.5, 6), 520, (.45, .66, 1.))
     for x in XS: spot((x - 1.2, -4.2, 6.2), (x, 0, 2), 620, (1., .9, .78), 40)
     air((0, 0, 5), (40, 24, 9.9), .0035)
-    shift = (0., -.06) if port else (-.17, 0.); d = 13.5 if port else 8.6
+    shift = (0., 0.) if port else (-.17, 0.); d = 8.4 if port else 8.6
     K = [(0, (XS[0], 0., 3.4), d + 5, -26., 14., 35.), (24, (XS[0], 0., 2.35), d, -20., 7., 35.), (62, (XS[0], 0., 2.2), d - .9, -10., 5., 35.), (88, (XS[1], 0., 2.4), d - .3, -8., 7., 35.),
          (118, (XS[1], 0., 2.4), d - .6, 2., 6., 35.), (140, (XS[2], 0., 2.2), d - .7, 12., 5., 35.), (176, (XS[2], 0., 2.0), d - 1.6, 24., 5., 35.)]
     def state(f):
@@ -303,14 +302,14 @@ def D(port):
 
 # ---------------------------------------------------------------- E: the site at dusk
 def E(port):
-    cam = Cam(); fog = (.215, .125, .095); floors, conc, orange, dark = build_tower(60, 620)
+    cam = Cam(); fog = (.36, .20, .13); floors, conc, orange, dark = build_tower(60, 620, fog)
     for k, (o, slab, rail) in enumerate(floors): o.location.z = k * FH; rail.hide_render = k < NF - 1
-    studio_floor(2.2); sheet(2500, None, paper((60, 520), fogcol=fog), -.3); cm = haze(concrete(5, .95), 60, 900); ink = haze(ink_(), 70, 520); rust = paint('rust', (.16, .06, .025), .8, .2)
+    studio_floor(2.2); sheet(2500, None, paper((60, 520), fogcol=fog), -.3); cm = haze(concrete(5, .95), 60, 900, fog); ink = haze(ink_(), 70, 520, fog); rust = paint('rust', (.16, .06, .025), .8, .2)
     for s, f, x, y, w, cap, h in city(): starters(f, 8.05, rust).parent = obj('L', s, cm, (x - 6, y - 52, h - 8.95)); outline(f, .13, ink).location = (x - 6, y - 52, -.3)
     tower_crane(58, 36, orange, 200, (17, 10, -.3))
     for x, y, r in ((-10, -10, 0), (-6.5, -10.3, 4), (-3, -9.8, -3), (10.5, -8, 80)): prop('concrete_road_barrier_02', (x, y, -.3), r)
-    world('qwantani_dusk_1_puresky', .30, 200, sky=fog, horizon=[(.05, (.17, .12, .135)), (.15, (.07, .098, .19)), (.36, (.018, .055, .15)), (.7, (.006, .02, .07))])
+    world('qwantani_dusk_1_puresky', .30, 200, sky=fog, horizon=[(.05, (.27, .175, .165)), (.15, (.10, .125, .22)), (.36, (.018, .055, .15)), (.7, (.006, .02, .07))])
     sun(152, 7, 3.4, (1., .52, .26), 1.); area((-60, -90, 60), (0, 0, 15), (60, 60), 16000, (.5, .68, 1.))
-    shift = (0., -.16) if port else (-.13, .05)
-    K = [(0, (0., -4., 4.), 46. if port else 30., -14., 4., 30.), (46, (0., -10., 15.), 100. if port else 74., -20., 7., 30.), (100, (0., -24., 16.), 170. if port else 128., -27., 13., 30.)]
+    shift = (0., .04) if port else (-.13, .05)
+    K = [(0, (0., -4., 4.), 30., -14., 4., 30.), (46, (0., -10., 15.), 74., -20., 7., 30.), (100, (0., -24., 16.), 122. if port else 128., -27., 13., 30.)]
     return 100, lambda f: cam.orbit(*flow(f, K), shift)

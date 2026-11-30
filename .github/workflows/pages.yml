@@ -15,5 +15,6 @@ jobs:
       - run: node build-site.mjs
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
+      - run: sleep 10   # GitHub can take a moment to list the upload; deploying at once sometimes finds nothing
       - id: d
         uses: actions/deploy-pages@v4

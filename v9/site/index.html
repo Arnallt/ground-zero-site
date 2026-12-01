@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ground Zero · Business Under Construction</title>
+<meta name="description" content="A show where experts help build a real company, RITON, on camera. Weeks later we check whether their advice worked.">
+<meta name="theme-color" content="#174F8C">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M0 0h32v32H0z' fill='%23174F8C'/><path d='M6 8h20L16 24z' fill='none' stroke='white' stroke-width='2.6'/></svg>">
+<link rel="preload" href="fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="film/A-land.webp" media="(min-width: 761px) and (min-aspect-ratio: 1001/1000)" fetchpriority="high">
+<link rel="preload" as="image" href="film/A-port.webp" media="(max-width: 760px), (max-aspect-ratio: 1/1)" fetchpriority="high">
+<script>document.documentElement.classList.toggle('js', !matchMedia('(prefers-reduced-motion: reduce)').matches)</script>
+<style>
+@font-face { font-family: "Mona Sans"; src: url(fonts/mona.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+@font-face { font-family: "Stencil"; src: url(fonts/stencil.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --blue: #174F8C; --deep: #0C2A50; --ink: #0A1A31; --white: #F3F6F9; --orange: #F26A21; --gut: clamp(18px, 3vw, 52px); --vh: 1vh; --out: cubic-bezier(.23, 1, .32, 1); }
+@supports (height: 1lvh) { :root { --vh: 1lvh; } }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: #05101f; -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--white); font: 450 clamp(17px, 1.35vw, 22px)/1.42 "Mona Sans", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, p, ol, ul, li { margin: 0; padding: 0; list-style: none; font-weight: inherit; }
+::selection { background: var(--orange); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- bar ---- */
+.bar { position: fixed; z-index: 20; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 76px; padding: 0 var(--gut); pointer-events: none; transition: color 200ms ease; }
+.bar::before { content: ""; position: absolute; inset: 0 0 -24px; z-index: -1; background: linear-gradient(#06101dcc, #06101d00); }
+.bar > * { pointer-events: auto; }
+.mark { justify-self: start; color: inherit; text-decoration: none; font-weight: 780; font-stretch: 118%; letter-spacing: -.01em; padding: 12px 0; }
+.nav { display: flex; }
+.nav button { appearance: none; border: 0; background: none; color: inherit; font: 520 15px/1 "Mona Sans", Arial, sans-serif; padding: 15px 13px; min-height: 44px; cursor: pointer; opacity: .82; }
+.nav button[aria-current] { opacity: 1; box-shadow: inset 0 -3px 0 var(--orange); }
+@media (hover: hover) and (pointer: fine) { .nav button:hover { opacity: 1; } .btn:hover svg { transform: translateX(4px); } }
+.btn { display: inline-flex; align-items: center; gap: .6em; min-height: 46px; padding: 0 20px; background: var(--orange); color: var(--ink); font: 720 16px/1 "Mona Sans", Arial, sans-serif; text-decoration: none; white-space: nowrap; transition: transform 160ms var(--out); -webkit-tap-highlight-color: transparent; }
+.bar .btn { justify-self: end; }
+.btn svg { width: 1em; height: 1em; transition: transform 200ms var(--out); }
+.btn:active { transform: scale(.97); }
+
+/* ---- shots: one fixed screen each; the next is lowered over it like a slab ---- */
+.ch { position: relative; }
+.js .ch { height: calc(var(--len) * 100 * var(--vh)); }
+.stage { position: relative; height: calc(100 * var(--vh)); overflow: hidden; background: var(--bg, #05101f); }
+.js .stage { position: fixed; inset: 0 0 auto; transform: translateY(-112%); will-change: transform; overflow: visible; }
+.js #top .stage { transform: none; }
+.js .stage::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; background: linear-gradient(#565b60, #2b2e31 34%, #17191b); box-shadow: 0 18px 40px #0009; }
+.film { position: absolute; inset: 0; overflow: hidden; }
+.film img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block; }
+.film video { opacity: 0; } .film video.on { opacity: 1; }
+.copy { position: absolute; inset: 0; }
+.film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--scrim, #0000), #0000 52%); }
+#season { --scrim: #0b1017e0; } #followup { --scrim: #06080bb0; } #watch { --scrim: #101a34d9; }
+.copy > * { position: absolute; left: var(--gut); }
+.big { font-weight: 800; font-stretch: 112%; letter-spacing: -.035em; line-height: .93; text-wrap: balance; }
+.mid { font-weight: 620; font-stretch: 104%; letter-spacing: -.02em; line-height: 1.12; text-wrap: balance; }
+.beat { will-change: transform, opacity; }
+
+#top { --len: 4; --bg: var(--blue); }
+#top .intro { top: calc(50 * var(--vh)); width: min(24.5vw, 30em); transform: translateY(-50%); }
+#top .tag { font-size: min(3.3vw, calc(8 * var(--vh))); }
+#top .intro p + p { margin-top: 1.2em; text-wrap: pretty; }
+#company { --len: 3; }
+#company .say { top: 0; left: 0; width: 100%; height: 100%; }
+#company .say > * { position: absolute; left: var(--gut); }
+#company h2 { top: calc(13 * var(--vh)); }
+#company .big { font-size: min(4.8vw, calc(8.4 * var(--vh))); }
+#company .mid { bottom: calc(11 * var(--vh)); font-size: min(2.3vw, 38px); max-width: 18em; text-shadow: 0 0 24px #0c2a5099; }
+#season { --len: 9; --bg: #10141a; }
+#season .head { top: calc(13 * var(--vh)); }
+#season .big { font-size: min(4.4vw, calc(8 * var(--vh))); }
+#season .head p { margin-top: .5em; }
+#season ol { top: calc(30 * var(--vh)); width: min(26vw, 25em); font-size: min(1.08vw, calc(1.95 * var(--vh)), 19px); background: #0c1624e8; }
+#season ol li { border-top: 1px solid #ffffff3d; color: #BAC6D6; transition: color 160ms ease; }
+#season ol li:last-child { border-bottom: 1px solid #ffffff3d; }
+#season ol button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 4.2em 1fr; align-items: baseline; width: 100%; padding: calc(.82 * var(--vh)) 8px calc(.82 * var(--vh)) 10px; line-height: 1.25; cursor: pointer; box-shadow: inset 3px 0 0 #0000; }
+#season ol button:focus-visible { outline: 3px solid var(--orange); outline-offset: -3px; }
+#season ol b { font: 800 1.35em/1 "Stencil", "Mona Sans", sans-serif; letter-spacing: .01em; }
+#season ol li.on { color: var(--white); } #season ol li.on button { box-shadow: inset 4px 0 0 var(--orange); }
+@media (hover: hover) and (pointer: fine) { #season ol li:hover { color: var(--white); } }
+#season em { font-style: normal; display: inline-block; font: 720 .82em/1 "Mona Sans", Arial, sans-serif; background: var(--orange); color: var(--ink); padding: .3em .45em; white-space: nowrap; }
+#season .real { top: calc(34 * var(--vh)); width: 38vw; }
+#season .real .big { font-size: min(6.2vw, calc(11.5 * var(--vh))); }
+#season .real p { margin-top: .8em; max-width: 22em; }
+#followup { --len: 5; --bg: #06080b; }
+.report { top: 50%; width: min(39vw, 620px); transform: translateY(-50%); background: #EDEAE1; color: var(--ink); box-shadow: 0 26px 60px #000b; }
+.report header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 20px 24px 14px; }
+.report h2 { font: 800 min(2.9vw, 42px)/1 "Stencil", "Mona Sans", sans-serif; text-transform: uppercase; }
+.report .hz { height: 14px; background: var(--ink) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34'><path d='M0 17L17 0H34L0 34zM34 17V34H17z' fill='%23F26A21'/></svg>") 0 0 / 34px 34px; } /* a tile, not a gradient: Chrome stalls compiling that mid-scroll */
+.report li { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; padding: 18px 24px; border-bottom: 1px solid #c4bfb1; min-height: 5.6em; }
+.report .t { font-weight: 640; line-height: 1.25; text-wrap: balance; }
+.report .why { margin-top: 4px; font-size: .8em; line-height: 1.35; color: #3f4855; }
+.report .foot { padding: 12px 24px 14px; font-size: 14px; color: #3f4855; }
+.stamp { font: 800 1.3em/1 "Stencil", "Mona Sans", sans-serif; text-transform: uppercase; letter-spacing: .03em; padding: 8px 10px 6px; border: 4px solid; white-space: nowrap; transform: rotate(-7deg); mask: var(--rough, none) 0 0 / 120px 60px; }
+.stamp.ok { color: #1E6B3A; } .stamp.wait { color: #556070; } .stamp.rev { color: #B5301A; }
+.js .stamp { opacity: .001; } .js .hit .stamp { animation: stamp 200ms cubic-bezier(.5, 0, .9, .6) forwards; }
+@keyframes stamp { from { opacity: 0; transform: rotate(-7deg) scale(1.9); } 40% { opacity: 1; } to { opacity: 1; transform: rotate(-7deg); } }
+.strike { position: relative; display: inline-block; } .strike i { position: absolute; left: -.05em; right: -.05em; top: 54%; height: .12em; background: #B5301A; transform-origin: left; transition: transform 200ms var(--out); }
+.js li:not(.hit) .strike i { transform: scaleX(0); }
+#watch { --len: 3; --bg: #14233b; }
+#watch .end { top: calc(18 * var(--vh)); width: 46vw; }
+#watch .big { white-space: nowrap; font-size: min(6.6vw, calc(12.5 * var(--vh))); }
+#watch .mid { max-width: 15em; margin: .8em 0 1.3em; font-size: min(1.9vw, 30px); }
+#watch .btn { min-height: 62px; padding: 0 28px; font-size: 20px; }
+#watch small { display: block; margin-top: 1.1em; font-size: 15px; }
+
+/* level mark: the height the camera is working at */
+.level { position: fixed; z-index: 15; left: var(--gut); bottom: max(22px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 9px; font: 640 16px/1 "Mona Sans", Arial, sans-serif; pointer-events: none; transition: color 200ms ease; }
+.level svg { width: 18px; height: 16px; }
+html:not(.js) .level { display: none; }
+
+@media (min-width: 761px) and (min-aspect-ratio: 1001/1000) and (max-aspect-ratio: 3/2) { :is(#top, #company) { --bg: var(--deep); } :is(#top, #company) .film { bottom: auto; height: 56.25vw; } #top .intro { top: auto; bottom: 0; left: 0; transform: none; padding: 24px 30vw 64px var(--gut); width: 100vw; background: var(--deep); border-top: 2px solid #ffffffb0; } #top .intro p + p { margin-top: .5em; } }
+/* ---- phones: film on top, copy in a solid title block ---- */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  :root { --pan: max(calc(40 * var(--svh, 1vh)), 290px); --stage: calc(100 * var(--svh, 1vh)); }
+  @supports (height: 1svh) { :root { --svh: 1svh; } }
+  .bar { height: 62px; grid-template-columns: 1fr auto; } .nav { display: none; } .bar .btn { min-height: 44px; padding: 0 15px; }
+  .stage { height: calc(100 * var(--svh, 1vh)); display: block; }
+  .film { bottom: auto; height: calc(100% - var(--pan)); }
+  .film img, .film video { object-position: 50% 50%; }
+  .copy { top: auto; height: var(--pan); background: var(--deep); border-top: 2px solid #ffffffb0; color: var(--white); }
+  .copy::before { content: ""; position: absolute; inset: 8px; border: 1px solid #ffffff40; pointer-events: none; }
+  .copy > *, #season ol li { left: 26px; right: 26px; width: auto !important; top: 28px !important; bottom: auto !important; }
+  #season ol { left: 0; right: 0; top: 0 !important; height: 100%; background: none; } #season .real { width: auto; } #season .real .big { font-size: min(9vw, 46px); }
+  #top .intro { transform: none; left: 26px; right: 26px; padding: 0; background: none; border: 0; }
+  .film::after { display: none; }
+  #company .say { inset: 0 !important; height: auto; } #company .say > * { position: static; } #company .say { padding: 28px 26px; }
+  #top .tag, #company .big, #season .big, #watch .big { font-size: min(9vw, 46px); }
+  #company .mid, #watch .mid { font-size: min(5vw, 25px); margin: .6em 0; } #top .intro p + p { margin-top: .8em; }
+  #company .big { font-size: min(7.6vw, 46px); }
+  #season ol li { position: absolute; border: 0 !important; font-size: min(6vw, 30px); transition: none; opacity: 0; } #season ol li.on { opacity: 1; } #season ol li:not(.on) { visibility: hidden; }
+  #season ol button { display: block; padding: 0; line-height: 1.15; font-weight: 600; box-shadow: none !important; cursor: default; pointer-events: none; } #season ol b { display: block; font-size: 1.75em; margin-bottom: .12em; } #season em { font-size: 15px; }
+  .report { inset: 0 !important; top: 0 !important; transform: none; background: #EDEAE1; box-shadow: none; display: flex; flex-direction: column; } .report header { padding: 14px 20px 8px; } .report h2 { font-size: 26px; } .report .hz { height: 8px; flex: none; }
+  .report ol { flex: 1; display: grid; } .report li { padding: 4px 20px; min-height: 0; font-size: min(4vw, 17px); } .report .t { line-height: 1.2; } .report .why { font-size: .84em; margin-top: 1px; } .report .stamp { font-size: 1.1em; padding: 5px 7px 4px; border-width: 3px; } .report .foot { padding: 6px 20px 10px; font-size: 13px; }
+  #followup .copy::before { display: none; }
+  #watch .btn { min-height: 54px; font-size: 18px; } #watch small { font-size: 14px; margin-top: .8em; max-width: 24em; }
+  .level { bottom: calc(var(--pan) + 14px); left: 20px; text-shadow: 0 0 10px #0008; }
+}
+@media (max-width: 760px) and (max-height: 640px) { body { font-size: 16px; } .copy > :not(.report, ol), #season ol li { top: 22px !important; } #watch .big, #company .big { font-size: 30px; } #watch .mid { font-size: 17px; margin: .4em 0 .6em; } #watch .btn { min-height: 46px; } }
+
+/* ---- reduced motion or no script: stacked finished frames ---- */
+html:not(.js) #season .real { display: none; } html:not(.js) #season ol button { cursor: default; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  html:not(.js) #season .stage { height: auto; background: var(--deep); padding: calc(100 * var(--svh, 1vh) - var(--pan) + 24px) 26px 40px; }
+  html:not(.js) #season .film { height: calc(100 * var(--svh, 1vh) - var(--pan)); }
+  html:not(.js) #season .copy { position: static; height: auto; background: none; border: 0; } html:not(.js) #season .copy::before { display: none; }
+  html:not(.js) :is(#season ol, #season ol li, #season .head) { position: static; height: auto; opacity: 1; visibility: visible; }
+  html:not(.js) #season ol li { font-size: 17px; margin-top: 14px; } html:not(.js) #season ol b { font-size: 1.3em; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="#top">Ground Zero</a>
+  <nav class="nav" aria-label="Chapters">
+    <button data-go="top">Title</button><button data-go="company">The company</button><button data-go="season">Episodes</button><button data-go="followup">Follow-up</button><button data-go="watch">Watch</button>
+  </nav>
+  <a class="btn" href="#watch">Watch EP01 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+</header>
+
+<main>
+  <section class="ch" id="top" data-shot="A"><div class="stage"><div class="film"></div><div class="copy">
+    <h1 class="sr">Ground Zero</h1>
+    <div class="intro beat" data-out=".07 .15"><p class="tag big">Business under construction.</p><p>A show. Experts help build a real company on camera. Weeks later, we check whether they were right.</p></div>
+  </div></div></section>
+
+  <section class="ch" id="company" data-shot="B"><div class="stage"><div class="film"></div><div class="copy">
+    <div class="say beat" data-in=".6 .72"><h2 class="big">One real company: <span class="sr">RITON. </span><br>zero customers, so far.</h2><p class="mid">Eleven episodes, one goal: its first paying customer.</p></div>
+  </div></div></section>
+
+  <section class="ch" id="season" data-shot="F"><div class="stage"><div class="film"></div><div class="copy">
+    <div class="head beat" data-out=".83 .86" data-phone-out=".03 .05"><h2 class="big">Season 01</h2><p>Drawn first. Built one episode at a time.</p></div>
+    <ol class="beat" data-out=".83 .86">
+      <li><button type="button"><b>EP01</b><span>Who would actually pay for this? <em>Out now</em></span></button></li>
+      <li><button type="button"><b>EP02</b><span>How do you make people care about what you’re building?</span></button></li>
+      <li><button type="button"><b>EP03</b><span>Can posting on LinkedIn actually build a business?</span></button></li>
+      <li><button type="button"><b>EP04</b><span>How do you get people talking about your business?</span></button></li>
+      <li><button type="button"><b>EP05</b><span>How do you get into rooms you’re not invited to?</span></button></li>
+      <li><button type="button"><b>EP06</b><span>Can you get customers by messaging strangers?</span></button></li>
+      <li><button type="button"><b>EP07</b><span>What makes someone say yes?</span></button></li>
+      <li><button type="button"><b>EP08</b><span>How much should you charge?</span></button></li>
+      <li><button type="button"><b>EP09</b><span>What should a founder actually spend their time on?</span></button></li>
+      <li><button type="button"><b>EP10</b><span>Can we get someone to pay for this?</span></button></li>
+      <li><button type="button"><b>Finale</b><span>Did we make it?</span></button></li>
+    </ol>
+    <div class="real beat" data-in=".93 .97"><p class="big">One floor is real.</p><p>Episode 01 is out. Everything above it is still a drawing.</p></div>
+  </div></div></section>
+
+  <section class="ch" id="followup" data-shot="D"><div class="stage"><div class="film"></div><div class="copy">
+    <article class="report">
+      <header><h2>Follow-up</h2><span>Episode 01</span></header><div class="hz" aria-hidden="true"></div>
+      <ol>
+        <li data-at=".22"><div><p class="t">Interview people who already pay to solve it.</p><p class="why">We held 14.</p></div><span class="stamp ok">Worked</span></li>
+        <li data-at=".56"><div><p class="t">Ask about the last time it happened, never the future.</p><p class="why">Not checked this round.</p></div><span class="stamp wait">Not tested</span></li>
+        <li data-at=".87"><div><p class="t"><span class="strike">Twenty<i></i></span> conversations before any copy.</p><p class="why">Patterns repeated after twelve.</p></div><span class="stamp rev">Revised</span></li>
+      </ol>
+      <p class="foot">Results shown are sample content.</p>
+    </article>
+  </div></div></section>
+
+  <section class="ch" id="watch" data-shot="G"><div class="stage"><div class="film"></div><div class="copy">
+    <div class="end beat" data-in=".2 .4"><h2 class="big">Episode 01<br>is out.</h2><p class="mid">Follow RITON from zero to its first paying customer.</p><a class="btn" href="#watch">Watch Episode 01 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a><small>YouTube, Spotify and Apple Podcasts links coming soon.</small></div>
+  </div></div></section>
+</main>
+<p class="level" aria-hidden="true"><svg viewBox="0 0 18 16"><path d="M1 1.5h16L9 14.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>±0.00</span></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>

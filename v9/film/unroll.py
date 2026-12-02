@@ -139,6 +139,33 @@ def G(port):
     for k in range(1, NF): wires(line, k, .032).location.z = k * FH
     return end, state
 
+# RITON's logo, traced from the supplied file: 1600 x 350, y down. Each letter is a list of outlines (the O's second is its hole).
+def rr(x0, y0, x1, y1, r, n=10):
+    P = []
+    for cx, cy, a in ((x1 - r, y0 + r, -90), (x1 - r, y1 - r, 0), (x0 + r, y1 - r, 90), (x0 + r, y0 + r, 180)): P += [(cx + r * math.copysign(abs(math.cos(t)) ** .8, math.cos(t)), cy + r * math.copysign(abs(math.sin(t)) ** .8, math.sin(t))) for t in (math.radians(a + k * 90 / n) for k in range(n + 1))]
+    return P
+LOGO = [[[(2, 2), (268, 2), (335, 115), (267, 233), (334, 349), (201, 347), (135, 233), (203, 115), (69, 115)], [(69, 117), (135, 232), (3, 232)]], [[(425, 39), (494, 39), (494, 301), (425, 301)]],
+        [[(551, 39), (855, 39), (855, 102), (738, 102), (738, 301), (669, 301), (669, 102), (552, 102)]], [rr(896, 39, 1230, 301, 72), rr(966, 100, 1161, 245, 26)],
+        [[(1288, 39), (1377, 39), (1529, 219), (1529, 39), (1598, 39), (1598, 301), (1508, 301), (1358, 122), (1358, 301), (1288, 301)]]]
+def riton(text, face, width, gap=0., depth=1., bevel=.05):
+    """Stands in for kit.glyphs: same return, RITON's own letterforms."""
+    k = width / 1598; out = []
+    for polys in LOGO:
+        x0 = min(x for p in polys for x, _ in p); x1 = max(x for p in polys for x, _ in p)
+        def mesh(ext, bev):
+            c = bpy.data.curves.new('r', 'CURVE'); c.dimensions = '2D'; c.fill_mode = 'BOTH' if ext else 'FRONT'; c.extrude = ext; c.bevel_depth = bev; c.offset = -bev
+            for p in polys:
+                sp = c.splines.new('POLY'); sp.points.add(len(p) - 1); sp.use_cyclic_u = True
+                for q, (x, y) in zip(sp.points, p): q.co = ((x - x0) * k, (349 - y) * k, 0, 1)
+            return to_mesh(c)
+        out.append((mesh(depth / 2, bevel), mesh(0, 0), x0 * k, (x1 - x0) * k))
+    return out, 347 * k
+def B(port):
+    """v8's drop, with RITON's real logo in its own teal."""
+    shots.glyphs = riton; orig = shots.tint; shots.tint = lambda m, col: orig(m, (.002, .84, 1.75))
+    END = [(92, (0., 0., .3), 18.5 if port else 16.4, 5., 64., 24. if port else 20.), (120, (0., .5 if port else .2, .5), 19. if port else 17., 9., 50., 24. if port else 20.)]   # stays high enough to read the logo
+    shots.flow = lambda f, K: flow(f, K[:3] + END); r = shots.B8(port); shots.tint = orig; return r
+
 if __name__ == '__main__':
-    shots.F, shots.G = F, G
+    shots.F, shots.G, shots.B8, shots.B = F, G, shots.B, B
     src = V8 + '/render.py'; exec(compile(open(src, encoding='utf8').read(), src, 'exec'), {'__name__': '__main__', '__file__': src})

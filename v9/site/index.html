@@ -6,7 +6,7 @@
 <title>Ground Zero · Business Under Construction</title>
 <meta name="description" content="A show where experts help build a real company, RITON, on camera. Weeks later we check whether their advice worked.">
 <meta name="theme-color" content="#174F8C">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M0 0h32v32H0z' fill='%23174F8C'/><path d='M6 8h20L16 24z' fill='none' stroke='white' stroke-width='2.6'/></svg>">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='214 110 734 734'><path fill='%23174F8C' d='M214 110h734v734H214z'/><g fill='%23fff'><path d='M604 165 877 278 604 398 336 278Z' opacity='.45'/><path d='M336 278 604 398V489L387 398V571L505 623V580L446 557V486L604 545V783L319 652 272 602V341Z'/><path d='M604 398 877 278V365L711 627 890 544V640L604 783V661L755 420 604 489Z' opacity='.75'/></g></svg>">
 <link rel="preload" href="fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="film/A-land.webp" media="(min-width: 761px) and (min-aspect-ratio: 1001/1000)" fetchpriority="high">
 <link rel="preload" as="image" href="film/A-port.webp" media="(max-width: 760px), (max-aspect-ratio: 1/1)" fetchpriority="high">
@@ -28,7 +28,7 @@ h1, h2, p, ol, ul, li { margin: 0; padding: 0; list-style: none; font-weight: in
 .bar { position: fixed; z-index: 20; inset: 0 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 76px; padding: 0 var(--gut); pointer-events: none; transition: color 200ms ease; }
 .bar::before { content: ""; position: absolute; inset: 0 0 -24px; z-index: -1; background: linear-gradient(#06101dcc, #06101d00); }
 .bar > * { pointer-events: auto; }
-.mark { justify-self: start; color: inherit; text-decoration: none; font-weight: 780; font-stretch: 118%; letter-spacing: -.01em; padding: 12px 0; }
+.mark { justify-self: start; color: inherit; text-decoration: none; font-weight: 780; font-stretch: 118%; letter-spacing: -.01em; padding: 8px 0; display: flex; align-items: center; gap: 11px; }
 .nav { display: flex; }
 .nav button { appearance: none; border: 0; background: none; color: inherit; font: 520 15px/1 "Mona Sans", Arial, sans-serif; padding: 15px 13px; min-height: 44px; cursor: pointer; opacity: .82; }
 .nav button[aria-current] { opacity: 1; box-shadow: inset 0 -3px 0 var(--orange); }
@@ -152,7 +152,7 @@ html:not(.js) #season .real { display: none; } html:not(.js) #season ol button {
 </head>
 <body>
 <header class="bar">
-  <a class="mark" href="#top">Ground Zero</a>
+  <a class="mark" href="#top"><img src="gz.svg" alt="" width="45" height="46">Ground Zero</a>
   <nav class="nav" aria-label="Chapters">
     <button data-go="top">Title</button><button data-go="company">The company</button><button data-go="season">Episodes</button><button data-go="followup">Follow-up</button><button data-go="watch">Watch</button>
   </nav>
